@@ -1,0 +1,27 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <div style="display: flex; justify-content: flex-end; padding: 20px 13px">
+      <ion-icon
+        (click)="goBack()"
+        name="arrow-back"
+        color="blackColor"
+        style="font-size: 24px; position: absolute; left: 5px; margin-top: -7px;"
+      ></ion-icon>
+       <div color="blackColor" style="color: black;position:absolute;left:10%;font-size:1.1rem;top:40%;">Documentos Disponibles</div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <br><br><br><br><br><br>
+
+  <ion-chip *ngFor="let documento of documentosMEG">
+    <ion-icon [name]=documento.icon color="primary"></ion-icon>
+    <ion-label class="chip-label">
+      {{documento.categoria}}<br><br>
+      <!--small>{{school.slogan}}</!--small -->
+    </ion-label>
+    
+    <ion-icon name="chevron-forward" class="chip-icon"></ion-icon>
+  </ion-chip>
+</ion-content>

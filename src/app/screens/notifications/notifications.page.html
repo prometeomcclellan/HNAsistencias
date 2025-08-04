@@ -1,0 +1,157 @@
+<ion-header [translucent]="false" class="ion-no-border">
+  <ion-toolbar color="primary">
+    <div style="display: flex; justify-content: flex-end; padding: 6px 6px">
+      <ion-icon
+        (click)="goBack()"
+        name="arrow-back"
+        color="whiteColor"
+        style="font-size: 24px; position: absolute; left: 5px;margin-top:15px"
+      ></ion-icon>
+
+      <div class="rowAlignCenter" style="margin: 20px 0">
+        <ion-text
+          class="notification-button"
+          (click)="notificationsSelected=true"
+          [class]="notificationsSelected? 'whiteColor18Bold':'grayColor16Regular'"
+          style="margin: 0 10px"
+        >
+          Notificaciones
+        </ion-text>
+        <div style="position: relative">
+          <ion-text
+            class="notification-button"
+            (click)="notificationsSelected=false"
+            [class]="!notificationsSelected? 'whiteColor18Bold':'grayColor16Regular'"
+            style="margin: 0 10px"
+          >
+            Chats
+          </ion-text>
+          <div *ngIf="notificationsSelected" class="messageBedge"></div>
+        </div>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div *ngIf="notificationsSelected">
+
+    <div *ngFor="let notificacion of misNotificaciones;let i=index;">
+      <div class="divider"></div>
+      <div
+        (click)=" readNotification(i, notificacion.IdAtencion); goTo('notification-detail')"
+        class="rowAlignCenter"
+        style="
+          justify-content: space-between;
+          margin: 0 10px;
+          margin-bottom: 18px;
+        "
+      >
+        <div class="rowAlignCenter" style="flex: 1">
+          <!--ion-img
+            [src]="notificacion.profileImageOfOther"
+            class="imageOverflow"
+            style="width: 40px; height: 40px; border-radius: 20px"
+          >
+          </!--ion-img -->
+          <div class="column" style="flex: 1; margin: 0 10px">
+            <ion-text
+            [ngClass]="notificacion.Estado == 2 ? 'grayColorDefault' : 'blackColor14Bold'"
+              class="ellipseText linea-notificacion"
+              style="-webkit-line-clamp: 1"
+            >
+              {{notificacion.titulo}} {{notificacion.IdAtencion}}, {{notificacion.mensaje}}
+            </ion-text>
+            <!--ion-text
+              class="lightGrayColor13Regular ellipseText"
+              style="-webkit-line-clamp: 1; margin-top: 5px"
+            >
+              {{notificacion.isLiked ? 'liked' : 'commented'}} your video.
+              {{notificacion.timeOfResponse}}
+            </!--ion-text -->
+          </div>
+        </div>
+        <div style="position: relative">
+          <small>{{notificacion.Fecha.split('T')[0]}}</small><br>
+          <small style="float: right; color: gray;">{{notificacion.Hora.split('.')[0]}}</small>
+        </div>
+      </div>
+      
+    </div>
+    
+
+
+  </div>
+
+  <div *ngIf="!notificationsSelected">
+    <div *ngFor="let item of chatsFilter">
+      <div class="divider"></div>
+      <div
+        (click)="goChatMessage(item.chatAtencionId, 1)"
+        class="rowAlignCenter"
+        style="
+          justify-content: space-between;
+          margin: 0 10px;
+          margin-bottom: 18px;
+        "
+      >
+        <div class="rowAlignCenter" style="flex: 1">
+          <ion-img
+            [src]="supportAgentIcon"
+            class="imageOverflow"
+            style="width: 40px; height: 40px; border-radius: 20px"
+          >
+          </ion-img>
+          <div class="column" style="flex: 1; margin: 0 10px">
+            <div class="rowAlignCenter">
+              <ion-text
+                class="whiteColor14Bold ellipseText"
+                style="-webkit-line-clamp: 1; max-width: 90%"
+              >
+                Help Support
+              </ion-text>
+              <!--div *ngIf="item.isReadable" class="unreadBedge"></!--div -->
+            </div>
+            <ion-text
+              class="lightGrayColor13Regular ellipseText"
+              style="-webkit-line-clamp: 1; margin-top: 5px"
+            >
+              {{item.chatAtencionId}} : {{item.chatMessage}}
+            </ion-text>
+          </div>
+        </div>
+        <ion-text class="lightGrayColor13Regular"
+        style="margin-top: 18px">
+          {{item.chatFecha}} <small>{{item.chatHora}}</small>
+        </ion-text>
+      </div>
+    </div>
+  </div>
+
+  <!--ion-grid style="position: absolute;bottom:0;width:100%">
+    <ion-row style="width: 100%;">
+      <ion-col size="12">
+        <ion-chip (click)="'openShare()'">
+          <ion-label>Compartir más ...</ion-label>
+          <ion-icon style="position: absolute; right:15px" name="share-social"></ion-icon>
+        </ion-chip>
+      </ion-col>
+    </ion-row>
+  </!--ion-grid -->
+
+  <ion-footer #chatFooter id="chatFooter">
+    <ion-fab id="actionButtonsChat" style="position: absolute; bottom: 15%; right: 3%;"
+    *ngIf="!notificationsSelected">
+      <ion-fab-button (click)="handleNewChat()">
+        <ion-icon name="add" style="font-weight: bolder; font-size:2.1rem"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+  </ion-footer>
+
+  <ion-item>
+    <ion-select id="atencionesSelect" label="Número de atención" placeholder="Número de atención" style="display: none;"
+    cancelText="Cancelar" okText="Seleccionar" (ionChange)="selectAtencion($event)">
+      <ion-select-option *ngFor="let atencion of atenciones" value="{{atencion.IdAtencion}}" style="text-align: center;">{{atencion.IdAtencion}}</ion-select-option>
+    </ion-select>
+  </ion-item>
+</ion-content>

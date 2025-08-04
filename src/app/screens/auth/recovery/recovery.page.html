@@ -1,0 +1,187 @@
+<ion-content [fullscreen]="true" style="overflow: hidden;">
+  <br><br><br>
+  <ion-chip (click)="goBack()">Volver a Login</ion-chip>
+  <ion-card id="loaderCard" style="display: none;">
+    <ion-card-content>
+      <div id="loaderViewSubmit" 
+        [ngClass]="isIPAD == true ? 'loader-ipad' : 'loader'"
+        style="top: 0px;
+        z-index: 999;
+        display: none;"
+      ></div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-content class="whiteColor">
+    <div class="column" style="margin-left: 20px; margin-top: 20px">
+      <ion-text class="blackColor16Bold"> Recuperación<br *ngIf="isIPAD == false"> de Contraseña</ion-text>
+      <!--ion-text class="--blackColor" style="margin-top: 5px;"> Crea una cuenta </!--ion-text -->
+    </div>
+
+    <div id="warningRText" style="margin: 8px; overflow: hidden; margin-top: 20px; margin-bottom: 0;"
+    class="texto-info" [hidden]="isKeyboard==true">
+      <ion-chip color="danger" [style.width]="isIPAD == true ? '97%' : '94%'" style="height: 50px;">Todos los campos son requeridos</ion-chip>
+    </div>
+
+    
+
+    <br *ngIf="isIPAD == true"><br *ngIf="isIPAD == true">
+    <br *ngIf="isIPAD == true"><br *ngIf="isIPAD == true">
+    <br *ngIf="isIPAD == true"><br *ngIf="isIPAD == true">
+    <br *ngIf="isIPAD == true"><br *ngIf="isIPAD == true">
+    <br *ngIf="isIPAD == true"><br *ngIf="isIPAD == true">
+    <div style="margin:20px; overflow: hidden">
+      <ion-input
+        mode="ios"
+        placeholder="Correo electrónico"
+        type="email"
+        class="txtField whiteColor14Bold"
+        [ngClass]="isIPAD == true ? 'register-data-ipad' : 'register-data'"
+        color="primaryColor"
+        [(ngModel)]="recuperarEmail"
+      ></ion-input>
+    </div>
+
+    <div style="margin:20px; overflow: hidden;margin-top: 3">
+      <ion-input
+        mode="ios"
+        placeholder="Número telefónico (Ej. 99999999)"
+        type="tel"
+        maxlength="8"
+        minlength="8"
+        class="txtField whiteColor14Bold"
+        [ngClass]="isIPAD == true ? 'register-data-ipad' : 'register-data'"
+        color="primaryColor"
+        [(ngModel)]="recuperarTelefono"
+      ></ion-input>
+    </div>
+
+    <ion-card>
+      
+    </ion-card>
+
+    <!--div style="margin: 20px; overflow: hidden; margin-bottom: 0;">
+      <ion-input
+        mode="ios"
+        placeholder="Contraseña"
+        [type]="isVisible ? 'text' : 'password'"
+        class="txtField whiteColor14Bold register-data"
+        color="primaryColor"
+        [(ngModel)]="recuperarPassword"
+      >
+       <ion-icon [name]="isVisible ? 'eye-off' : 'eye'" aria-hidden="true" color="primary" style="position: absolute; right: 6px;font-size: 1.3rem;margin-top: 12px; z-index: 999;"
+          (click)="toggleVisual()">
+        </ion-icon>
+    </ion-input>
+    </!--div>
+
+    <div style="margin:20px; overflow: hidden">
+      <ion-input
+        mode="ios"
+        placeholder="Confirma la contraseña"
+        [type]="isVisible ? 'text' : 'password'"
+        class="txtField whiteColor14Bold register-data"
+        color="primaryColor"
+        [(ngModel)]="recuperarConfirmarPassword"
+      >
+       <ion-icon [name]="isVisible ? 'eye-off' : 'eye'" aria-hidden="true" color="primary" style="position: absolute; right: 6px;font-size: 1.3rem;margin-top: 12px; z-index: 999;"
+          (click)="toggleVisual()">
+        </ion-icon>
+    </ion-input>
+    </div -->
+
+    <ion-footer id="sendButtonFooterRecover"
+      style="position: fixed; bottom: 0;left:0; background: white;">
+      <div
+      (click)="validateForm()"
+      class="center margin20"
+      style="margin-top: 0px;background: var(--primaryColor);padding: 15px;border-radius: 40px;"
+      maxlength="13"
+      minlength="13"
+      >
+      <ion-text class="whiteColor16Bold"> Continuar </ion-text>
+    </div>
+    </ion-footer>
+
+  </ion-content>
+</ion-content>
+
+    <!--ion-header>
+  <ion-spinner color="primary" name="lines" *ngIf="load == true"></ion-spinner>
+  <ion-footer id="spinFooter" *ngIf="load == true"></ion-footer>
+  <ion-toolbar color="primary" mode="md">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Recuperar contraseña</ion-title>
+  </ion-toolbar>
+</!--ion-header>
+<ion-content>
+  <ion-grid class=" ion-no-padding" *ngIf="!isOtp">
+    <ion-row class="ion-align-items-center">
+      
+      <ion-col size="12">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title style="font-size: 0.9rem;">Enviaremos a tu correo un código para que recupere su contraseña</ion-card-title>
+            <ion-card-subtitle style="color: #0077c8; font-size: 0.9rem;">Ingresa tu correo</ion-card-subtitle>
+          </ion-card-header>
+        
+          <ion-card-content>
+            <ion-input label="Correo electrónico" label-placement="floating" placeholder="Correo"
+            style="border: 1px solid #0077c8;font-size:1rem;border-radius:30px; padding:5px" 
+            type="email"
+            pattern="[a-zA-Z0-9.-_]{1,}@[a-zA-Z.-]{2,}[.]{1}[a-zA-Z]{2,}"
+            required [(ngModel)]="item.email"
+            [ngModelOptions]="{standalone: true}"></ion-input><br>
+            <ion-input label="Número telefónico" label-placement="floating" placeholder="Celular"
+            style="border: 1px solid #0077c8;font-size:1rem;border-radius:30px; padding:5px" 
+            type="tel"
+            maxlength="8"
+            minlength="8"
+            required [(ngModel)]="item.celular"
+            [ngModelOptions]="{standalone: true}"></ion-input>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col class="ion-padding" size="12" size-md="10" push-md="1">
+        <ion-button class="ion-margin-top button-round ion-float-end"
+        shape="round" fill="outline" (click)="onSendFunc()" [disabled]="load">
+          Enviar
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <ion-grid class=" ion-no-padding">
+    <ion-row class="ion-align-items-center">
+      <ion-col size="12">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title style="font-size: 0.9rem;">Enviamos a tu correo un código para que recupere su contraseña</ion-card-title>
+            <ion-card-subtitle style="color: #0077c8; font-size: 0.9rem;">Ingresa el código</ion-card-subtitle>
+          </ion-card-header>
+        
+          <ion-card-content>
+            <div class="clearfix"></div>
+            <ion-item class="ion-no-padding transparent input" style="text-align:center;">
+              <ion-input class="x" #otp1 required="true" maxLength="1" [(ngModel)] ="oTP.first" (keyup)="otpController($event,otp2,'', 1)">
+              </ion-input>
+              <ion-input class="x" #otp2 required="true" maxLength="1" [(ngModel)]="oTP.second" (keyup)="otpController($event,otp3,otp1, 2)">
+              </ion-input>
+              <ion-input class="x" #otp3 required="true" maxLength="1" [(ngModel)]="oTP.third"  (keyup)="otpController($event,otp4,otp2, 3)">
+              </ion-input>
+        
+              <ion-input class="x" #otp4 required="true" maxLength="1" [(ngModel)]="oTP.forth"  (keyup)="otpController($event,'',otp3,4)">
+            </ion-input>
+            </ion-item>
+          </ion-card-content>
+          <ion-button class="ion-margin-top button-round ion-float-end"
+          shape="round" fill="outline" (click)="onSendFunc()">
+            Reenviar código
+          </ion-button>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content -->

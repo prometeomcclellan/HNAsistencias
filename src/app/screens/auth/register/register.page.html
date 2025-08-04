@@ -1,0 +1,119 @@
+<ion-content [fullscreen]="true" style="overflow: hidden;">
+  
+
+  <br><br><br>
+  <ion-chip (click)="goBack()">Volver a Login</ion-chip>
+  
+  <ion-card id="loaderCard" style="display: none;">
+    <ion-card-content>
+      <div id="loaderViewSubmit" 
+      [ngClass]="isIPAD == true ? 'loader-ipad' : 'loader'"
+        style="top: 0px;
+        z-index: 999;
+        display: none;"
+      ></div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-content class="whiteColor">
+    
+    <div class="column" style="margin-left: 20px; margin-top: 0px">
+      <ion-text class="blackColor16Bold"> Regístrate</ion-text>
+      <ion-text class="--blackColor" style="margin-top: 5px;"> Crea una cuenta </ion-text>
+
+    </div>
+
+    <div id="warningText" style="margin: 8px; overflow: hidden; margin-top: 20px; margin-bottom: 0;">
+      <ion-chip color="danger" [style.width]="isIPAD == true ? '97%' : '94%'" style="height: 50px;">Todos los campos son requeridos</ion-chip>
+    </div>
+
+
+    <br *ngIf="isIPAD == true"><br *ngIf="isIPAD == true">
+    <br *ngIf="isIPAD == true"><br *ngIf="isIPAD == true">
+    <br *ngIf="isIPAD == true"><br *ngIf="isIPAD == true">
+    <br *ngIf="isIPAD == true"><br *ngIf="isIPAD == true">
+    <br *ngIf="isIPAD == true"><br *ngIf="isIPAD == true">
+    <div style="margin:20px; overflow: hidden;margin-top: 3">
+      <ion-input
+        mode="ios"
+        placeholder="Número Identidad (Ej. 0801197500000)"
+        type="tel"
+        maxlength="13"
+        minlength="13"
+        class="txtField whiteColor14Bold"
+        [ngClass]="isIPAD == true ? 'register-data-ipad' : 'register-data'"
+        color="primaryColor"
+        [(ngModel)]="registrarIdentidad"
+      ></ion-input>
+    </div>
+
+    <div style="margin:20px; overflow: hidden">
+      <ion-input
+        mode="ios"
+        placeholder="Email"
+        type="email"
+        class="txtField whiteColor14Bold"
+        [ngClass]="isIPAD == true ? 'register-data-ipad' : 'register-data'"
+        color="primaryColor"
+        [(ngModel)]="registrarEmail"
+      ></ion-input>
+    </div>
+
+    <div style="margin: 20px; overflow: hidden; margin-bottom: 0;">
+      <ion-input
+        mode="ios"
+        placeholder="Contraseña"
+        [type]="isVisible ? 'text' : 'password'"
+        class="txtField whiteColor14Bold"
+        [ngClass]="isIPAD == true ? 'register-data-ipad' : 'register-data'"
+        color="primaryColor"
+        [(ngModel)]="registrarPassword"
+      >
+       <ion-icon [name]="isVisible ? 'eye-off' : 'eye'" aria-hidden="true" color="primary" style="position: absolute; right: 6px;font-size: 1.3rem;margin-top: 12px; z-index: 999;"
+          (click)="toggleVisual()">
+        </ion-icon>
+    </ion-input>
+    </div>
+
+    <div style="margin:20px; overflow: hidden">
+      <ion-input
+        mode="ios"
+        placeholder="Confirma la contraseña"
+        [type]="isVisible ? 'text' : 'password'"
+        class="txtField whiteColor14Bold"
+        [ngClass]="isIPAD == true ? 'register-data-ipad' : 'register-data'"
+        color="primaryColor"
+        [(ngModel)]="registrarConfirmarPassword"
+      >
+       <ion-icon [name]="isVisible ? 'eye-off' : 'eye'" aria-hidden="true" color="primary" style="position: absolute; right: 6px;font-size: 1.3rem;margin-top: 12px; z-index: 999;"
+          (click)="toggleVisual()">
+        </ion-icon>
+    </ion-input>
+    </div>
+
+    <div style="margin:20px; overflow: hidden; float: right;" (ionChange)="marcarSoyChofer($event)">
+      <ion-checkbox id="soyConductorCheckbox">Soy conductor</ion-checkbox>
+    </div>
+
+    <br><br>
+    <div *ngIf="confirmado" style="margin:20px; overflow: hidden;text-align: justify; border: 1px solid lightgray; border-radius: 30px; width: 90%;padding: 10px;">
+      Soy conductor para la empresa <strong>{{empresaSeleccionada}}</strong>, y estoy a cargo de la unidad <strong> {{registrarUnidad}}</strong>.
+    </div>
+
+
+    <br>
+    <ion-footer id="sendButtonFooter"
+      style="position: fixed; bottom: 0;left:0; background: white;">
+      <div
+      (click)="validateForm()"
+      class="center margin20"
+      style="margin-top: 0px;background: var(--primaryColor);padding: 15px;border-radius: 40px;"
+      maxlength="13"
+      minlength="13"
+      >
+      <ion-text class="whiteColor16Bold"> Continuar </ion-text>
+    </div>
+    </ion-footer>
+    
+  </ion-content>
+</ion-content>

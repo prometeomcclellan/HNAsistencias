@@ -1,0 +1,7 @@
+{
+  "name": "Asistencia Ficohsa Seguros",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

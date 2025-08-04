@@ -1,0 +1,40 @@
+ion-input:not(.country-search, .register-data-ipad) {
+  background-color: rgba(255, 255, 255, 0.6);
+  border-width: 0px;
+  padding: 15px 0;
+  outline-style: none;
+  caret-color: var(--primaryColor);
+  flex: 1;
+  border-radius: 30px;
+  border: 1px solid lightgray;
+  color: var(--blackColor);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.register-data-ipad{
+  background-color: rgba(255, 255, 255, 0.6);
+  border-width: 0px;
+  padding: 15px 0;
+  outline-style: none;
+  caret-color: var(--primaryColor);
+  flex: 1;
+  border-radius: 30px;
+  border: 1px solid lightgray;
+  color: var(--blackColor);
+  font-size: 15px;
+  font-weight: 700;
+  width: 80%;
+  margin-left: 10%;
+}
+
+ion-chip{
+    float: right;
+    z-index: 999;
+    margin-right: 15px;
+    margin-top: 15px;
+    --background: var(--primaryColor);
+    --color: white;
+    width: 42%;
+    padding-left: 13.5%;
+}

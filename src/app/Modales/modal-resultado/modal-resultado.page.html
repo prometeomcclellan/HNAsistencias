@@ -1,0 +1,29 @@
+<ion-content [fullscreen]="true" style="height: auto; width:100%" class="ion-no-padding">
+
+  <ion-card id="resultCard" class="ion-no-padding" style="height: auto;">
+    <ion-card-header>
+      <!--ion-card-subtitle style="margin-top: 15px;">El estado actual estado actual es <ion-text style="color: #ff9800;">Pendiente de asignación de un experto</ion-text> </!--ion-card-subtitle -->
+      <ion-card-title>
+        <img [src]=logoUrl alt="Logo" style="width: 180px; height: auto; margin-bottom: 8px;" /><br>
+        Su solicitud de servicio es la número : <strong style="border: 1px solid #ff9800; border-radius: 30px;">{{idAtencion}}</strong>
+      </ion-card-title>
+    </ion-card-header>
+  
+    <ion-card-content style="text-align: justify;">
+      En este momento estamos en búsqueda de asignar al experto más cercano. <br><br>
+      A través de mensajes de la aplicación
+      confirmaremos el progreso de la asistencia.
+    </ion-card-content>
+
+    <ion-card-subtitle style="padding-left:15px">Gracias por preferirnos!</ion-card-subtitle>
+    
+    <ion-chip color="primary" (click)="goInicio()">Ir a Inicio</ion-chip>
+    
+    <!--ion-chip color="primary" class="chip-confirm" (click)="'completeAccept()'"
+    >Ver Atención</!--ion-chip -->
+
+    <br><br>
+    <!--ion-toggle [enableOnOffLabels]="true" style="float: right;margin-right: 10px; color: grayzza;">No volver a mostrar esta configuración </!--ion-toggle -->
+  </ion-card>
+
+</ion-content>

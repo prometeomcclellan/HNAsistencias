@@ -1,0 +1,169 @@
+<ion-header mode="ios" [translucent]="false">
+  <ion-toolbar color="primary">
+    <div id="lawToolbar" class="center" style="position: relative; padding: 15px">
+      <ion-text
+        class="whiteColor ellipseText"
+        style="-webkit-line-clamp: 1; max-width: 80%"
+      >
+        Términos de Uso
+      </ion-text>
+      <ion-icon
+        (click)="goBack()"
+        name="arrow-back"
+        color="whiteColor"
+        style="font-size: 24px; position: absolute; left: 5px"
+      ></ion-icon>
+      <!--ion-icon
+        (click)="openSearchbar()"
+        name="search"
+        color="whiteColor"
+        style="font-size: 24px; position: absolute; right: 5px"
+      ></ion-icon -->
+
+      
+    </div>
+
+    <div #searchLaw id="searchLaw" class="rowAlignCenter searchFieldWrapper" [hidden]="isSearch==false" style="display: none;background: white;">
+      <ion-searchbar #resultsSearchLaw id="resultsSearchLaw" animated="true" placeholder="Qué quieres saber?" show-clear-button="focus"
+      show-cancel-button="focus" style="padding: 0;margin: 0;color: #7da1c4;" (ionCancel)="onCancel($event)" cancelButtonText="Cerrar"
+      [debounce]="1000" (ionInput)="handleInput($event)" (click)="hideSlider()" (ionBlur)="showSlider()" (change)="some()" (ionInput)="onInputChange($event)"
+      (ionChange)="validateSearch($event)" [searchIcon]="isFocused ? 'search' : 'arrow-back'" (ionFocus)="onFocus()" color="whiteColor"></ion-searchbar>
+    </div>
+    
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" color="whiteColor">
+
+  <div class="result-container" style="margin: 20px 0;display: none;">Mis resultados</div>
+<br>
+
+<ion-content *ngIf="results?.length">
+  <ion-card *ngFor="let term of results">
+    <ion-card-header>
+      <ion-card-title>{{ term.bigTitle }}</ion-card-title>
+      <ion-card-subtitle>{{ term.bigSubTitle }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <h2>{{ term.introTitle1 }}</h2>
+      <p>{{ term.introContent1 }}</p>
+
+      <h2>{{ term.introTitle2 }}</h2>
+      <p>{{ term.introContent2 }}</p>
+
+      <h2>{{ term.introTitle3 }}</h2>
+      <ul>
+        <li *ngFor="let item of term.introContent3">
+          {{ item.content3 }}
+        </li>
+      </ul>
+
+      <h2>{{ term.introTitle4 }}</h2>
+      <ul>
+        <li *ngFor="let item of term.introContent4">
+          <strong>{{ item.intro }}</strong>{{ item.texto }}
+        </li>
+      </ul>
+
+      <div *ngFor="let end of term.introEnd">
+        <p>{{ end.end }}</p>
+      </div>
+
+      <!-- Sección de LEYES -->
+      <div *ngFor="let lawItem of term.law">
+        <ion-card class="ion-no-padding" style="margin: 0;
+    padding: 0;
+    margin-top: 10px;">
+          <ion-card-header>
+            <ion-card-title>{{ lawItem.title }}</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <ion-text>{{ lawItem.content }}</ion-text>
+
+
+            <ul *ngIf="lawItem.infos?.length">
+              <li *ngFor="let info of lawItem.infos">{{ info }}</li>
+            </ul>
+
+            <div *ngIf="lawItem.conclusions?.length">
+              <p *ngFor="let conclusion of lawItem.conclusions">
+                {{ conclusion.statement }}
+              </p>
+            </div>
+
+            <div *ngIf="lawItem.searchTags?.length">
+              <ion-chip *ngFor="let tag of lawItem.searchTags">
+                <ion-label>{{ tag.tag }}</ion-label>
+              </ion-chip>
+            </div>
+
+            <br><br>
+            <div *ngFor="let fragment of lawItem.fragments">
+              <h4>{{ fragment.fragmentTitle }}</h4>
+              <br>
+              <ul *ngIf="fragment.fragmentContent?.length">
+                <li *ngFor="let f of fragment.fragmentContent">
+                  {{ f.fragmento }}
+                </li>
+              </ul>
+            </div>
+
+          </ion-card-content>
+        </ion-card>
+      </div>
+
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+
+  <!--ion-accordion-group [multiple]="false" [value]="['cero']">
+    
+    <ion-accordion id="" value="cero">
+      <ion-item slot="header">
+      <ion-label>{{termsAndConditions.bigTitle}}</ion-label>
+      </ion-item>
+      <div class="ion-padding grayColor" style="color: gray; text-align: justify;" slot="content">
+        <strong style="color: black;">{{termsAndConditions.bigTitle}}</strong><br><br>
+        <strong>1. {{termsAndConditions.introTitle1}}</strong>. {{termsAndConditions.introContent1}}<br><br>
+        <strong>2. {{termsAndConditions.introTitle2}}</strong>. {{termsAndConditions.introContent2}}<br><br>
+        <strong>3. {{termsAndConditions.introTitle3}}</strong>. {{termsAndConditions.introContent3[0].content3}}<br><br>
+        {{termsAndConditions.introContent3[1].content3}}<br><br>
+        <strong>4. {{termsAndConditions.introTitle4}}</strong>.<br> 
+        {{termsAndConditions.introContent4[0].intro}} {{termsAndConditions.introContent4[0].texto}}<br><br>
+        {{termsAndConditions.introContent4[1].intro}} {{termsAndConditions.introContent4[1].texto}}<br><br><br>
+        {{termsAndConditions.introEnd[0].end}}<br><br> {{termsAndConditions.introEnd[1].end}}<br>
+      </div>
+
+    </ion-accordion>
+
+    <ion-accordion *ngFor="let term of termsAndConditions.law; let i = index" [value]=term.position>
+      <ion-item slot="header">
+        <ion-label>{{term[i].position}}) {{term[i].title}}</ion-label>
+      </ion-item>
+      <div class="ion-padding grayColor" style="color: gray; text-align: justify;" slot="content">
+        {{term[i].content}}<br><br>
+        <div *ngIf="term[i].infos">
+          <ion-text *ngFor="let info of term[i].infos; let j = index">{{term[i].infos[j]}}<br></ion-text>
+        </div>
+      </div>
+      <div *ngIf="term[i].conclusions" class="ion-padding grayColor" style="color: gray; text-align: justify;" slot="content">
+        <ion-text *ngFor="let conclusion of term[i].conclusions; let k = index">{{term[i].conclusions[k].statement}}<br><br></ion-text>
+      </div>
+    </ion-accordion>
+
+    
+  </ion-accordion-group -->
+
+  <!--div class="column" *ngFor="let item of termsOfUseList" style="margin: 0 10px;">
+    <ion-text class="grayColor16Regular" style="line-height: 20px; text-align: justify;margin-top: 15px;">
+      <strong style="color: black;">
+        {{item.header}}
+      </strong><br>
+      {{item.content}}
+    </ion-text>
+  </!--div -->
+</ion-content>

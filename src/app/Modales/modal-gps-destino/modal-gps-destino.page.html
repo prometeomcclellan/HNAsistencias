@@ -1,0 +1,63 @@
+<ion-content [fullscreen]="true">
+  <ion-card id="acceptCardDestino" class="ion-no-padding" style="height: 98%;">
+    <ion-card-header>
+      <ion-card-subtitle></ion-card-subtitle>
+      <ion-card-title>Seleccionar lugar de destino?</ion-card-title>
+    </ion-card-header>
+  
+    <ion-card-content>
+      Si la asistencia consta de ser remolcado por una grua y/o se va a finalizar el servicio en otra ubicación,
+      tal como un taller, selecciona la segunda ubicación en el mapa.
+
+      <br><br>
+      <ion-card-subtitle class="subtitle-inner">
+        <ion-chip class="" style="height: 50px;width: 100%;">
+          <ion-checkbox style="text-align: right;float: right;position: absolute; right: 15px;
+            padding: 0; padding-left: 15px; z-index: 999;width: 100%;" [checked]="destinoEsOrigen" [(ngModel)]="destinoEsOrigen" (ionChange)="setDestino()"
+            class="check-place">
+            <small style="float: right;margin-left: 15px;">Se trasladará a otra ubicación? </small>
+          </ion-checkbox>
+        </ion-chip>
+      </ion-card-subtitle>
+
+      <br><br>
+      <ion-card-subtitle class="subtitle-inner">
+        <ion-list class="location-list-item">
+          <ion-item>
+            <ion-select placeholder="Seleccionar País" (ionChange)="setPais($event)">
+              <div slot="label">País</div> 
+              <ion-select-option *ngFor="let pais of paisesHelpInit" [value]="pais.Id">{{pais.Pais}}</ion-select-option>
+            </ion-select>
+          </ion-item>
+        </ion-list>
+      </ion-card-subtitle>
+
+      
+
+      <br><br>
+      <ion-list class="location-list-item">
+        <ion-item>
+          <ion-select placeholder="Seleccionar Departamento" (ionChange)="setDep($event)">
+            <div slot="label">Departamento</div>
+             
+            <ion-select-option *ngFor="let dep of departamentosHelpInit" [value]="dep.Id">{{dep.Departamento}}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+
+      <br><br>
+      <ion-list class="location-list-item">
+        <ion-item>
+          <ion-select placeholder="Seleccionar Ciudad" (ionChange)="setCiudad($event)">
+            <div slot="label">Ciudad</div>
+            <ion-select-option *ngFor="let ciudad of ciudadesHelpInit" [value]="ciudad.Id "[(ngModel)]="selectedCiudad">{{ciudad.Ciudad1}}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  
+    <ion-button shape="round" style="width: 45%;position: absolute;bottom: 1%;left: 1%;" (click)="marcarAqui()">Marcar aquí</ion-button>
+    <ion-button shape="round" style="width: 45%;position: absolute;bottom: 1%;right: 1%;" (click)="seleccionarDestino()">Buscar Destino</ion-button>
+    <!--ion-button [hidden]="tipo==1" shape="round" style="width: 98%;position: absolute;bottom: 1%;left: 1%;" (click)="handleGPS()">Seleccionar Destino</!--ion-button -->
+  </ion-card>
+</ion-content>

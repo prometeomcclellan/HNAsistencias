@@ -1,0 +1,63 @@
+<ion-header mode="ios" [translucent]="false">
+  <ion-toolbar color="whiteColor">
+    <div class="center" style="position: relative; padding: 15px">
+      <ion-text
+        class="blackColor18Bold ellipseText"
+        style="-webkit-line-clamp: 1; max-width: 80%"
+      > Configuraciones de Perfil
+      </ion-text>
+      <ion-icon
+        (click)="goBack()"
+        name="arrow-back"
+        color="blackColor"
+        style="font-size: 24px; position: absolute; left: 5px"
+      ></ion-icon>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" color="whiteColor">
+  <br>
+  <ion-text class="blackColor14Bold" style="margin-left: 10px;"> Descargas y actualizaciones en : </ion-text><br>
+  <ion-chip color="primary" (click)="appUpdate(2)" *ngIf="isIOS==false">Servidor HELP</ion-chip>
+  <ion-chip [color]="isIOS==true? 'primary' : 'warning'" [ngClass]="isIOS==true? 'chip-confirm-ios' : 'chip-confirm'" (click)="appUpdate(1)" [style.width]="isIOS==true? '98%' : '46%'"> {{daStore}}</ion-chip>
+
+  <div
+      class="rowAlignCenter"
+      style="
+        justify-content: space-between;
+        margin-top: 10px;
+        margin-bottom: 5px;
+        margin-left: 10px;
+      "
+    >
+    <ion-text class="blackColor14Bold" style="margin-left: 0px;"> Permisos del app </ion-text>
+    <ion-chip color="primary" (click)="goPermissions()">Ver Permisos</ion-chip>
+  </div>
+  
+
+  <br><br>
+  <ion-text class="blackColor14Bold" style="margin-left: 10px;"> Seguridad </ion-text>
+  <br><br>
+  
+
+  <div
+      class="rowAlignCenter"
+      style="
+        justify-content: space-between;
+        margin-top: 10px;
+        margin-bottom: 5px;
+        margin-left: 10px;
+      "
+    >
+    <ion-text
+    class="grayColor16Bold ellipseText"
+    style="-webkit-line-clamp: 1; flex: 1"
+  >
+    Cambiar contraseña
+  </ion-text>
+  <ion-chip color="primary" (click)="recoveryPassword()">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cambiar</ion-chip>
+  </div>
+  
+ 
+</ion-content>

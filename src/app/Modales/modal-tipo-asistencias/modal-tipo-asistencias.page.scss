@@ -1,0 +1,19 @@
+.sin-cobertura{
+    --background: lightgray;
+    --color: gray;
+}
+
+.con-cobertura{
+    --background: #0058CB;
+    --color: white;
+}
+
+.alert-radio-label, 
+.alert-checkbox-label, .asistencia-label {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  word-break: break-word;
+  max-width: 100%;
+  display: block;
+}

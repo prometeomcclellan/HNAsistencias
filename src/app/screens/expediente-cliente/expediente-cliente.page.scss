@@ -1,0 +1,58 @@
+ion-chip{
+  float: right;
+    z-index: 999;
+    margin-right: 15px;
+    margin-top: 15px;
+    --background: var(--primaryColor);
+  --color: white;
+}
+
+ion-split-pane {
+    --side-width: 10%;
+    --side-max-width: 10%;
+    --side-min-width: 0;
+    margin-left: -3%;
+    margin-top: -15%;
+  }
+
+
+
+  @keyframes blink {
+    0% { background-color: #44d62c; }
+    50% { background-color: #3ac524; }
+    100% { background-color: #188108; }
+  }
+
+  @keyframes blinkyellow {
+    0% { background-color: #febe4b; }
+    50% { background-color: #d49f3c; }
+    100% { background-color: #72551f; }
+  }
+
+  @keyframes blinkred {
+    0% { background-color: #fe4b4b; }
+    50% { background-color: #d43c3c; }
+    100% { background-color: #721f1f; }
+  }
+
+  @keyframes blinkgray {
+    0% { background-color: #bbb; }
+    50% { background-color: #bbb; }
+    100% { background-color: #bbb; }
+  }
+  
+  .pending {
+    animation: blinkyellow 3s infinite ease-in-out;
+  }
+
+  .active {
+    animation: blink 3s infinite ease-in-out;
+  }
+
+  .error {
+    animation: blinkred 3s infinite ease-in-out;
+  }
+
+  .complete {
+    animation: blinkgray 3s infinite ease-in-out;
+  }

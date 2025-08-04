@@ -1,0 +1,56 @@
+<ion-content [fullscreen]="true" style="height: auto; width:100%" class="ion-no-padding">
+
+  <ion-card id="categoriasCard" class="ion-no-padding" style="height: auto;">
+    <ion-icon color="primary" style="font-size: 2rem;    font-size: 2rem;
+      position: absolute;
+      top: 15px;
+      left: 15px;" name="chevron-down" (click)="dismissModal()"></ion-icon>
+    <br><br><br><br>
+    <ion-card-header>
+      <!--ion-card-subtitle>
+        <ion-grid class="ion-no-padding">
+          <ion-row>
+            <ion-col size="10">
+              Categoría a seleccionar
+            </ion-col>
+            <ion-col size="2">
+              <ion-text><small style="text-align: right; float: right;">{{categoriaASeleccionar}}</small></ion-text>
+            </ion-col>
+          </ion-row>
+        </ion-grid> 
+      </!--ion-card-subtitle -->
+      
+      <ion-card-title>Categorías Disponibles</ion-card-title>
+    </ion-card-header>
+  
+    <ion-card-content style="overflow-y: scroll;" class="ion-no-padding">
+      <ion-radio-group [(ngModel)]="selectedOption" (ionChange)="selectCategory()">
+        <ion-item *ngFor="let categoria of categorias; let i = index">
+          <ion-label>
+            <small>{{categoria.Categoria}}</small>
+          </ion-label>
+          <ion-radio slot="start" [value]=i></ion-radio>
+        </ion-item>
+      </ion-radio-group>
+
+      
+      <!--ion-list id="serviceCat" [inset]="true" style="display: inherit;">
+        <ion-item *ngFor="let categoria of categorias; let i = index">
+          
+          
+          <ion-checkbox (ionChange)="'handleReason($event, indexInput.value)'" class="categoria-input">
+            <small style="color: gray;">{{categoria.Categoria}}</small> 
+          </ion-checkbox>
+          <input #indexInput [value]="i" style="display: none;">
+
+        </ion-item>
+      </!--ion-list -->
+      <br>
+    </ion-card-content>
+    
+  </ion-card>
+
+  
+
+
+</ion-content>

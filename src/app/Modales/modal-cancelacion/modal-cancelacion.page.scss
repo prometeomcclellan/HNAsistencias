@@ -1,0 +1,58 @@
+ion-chip:not(.chip-confirm, .ion-chip-ipad, .chip-confirm-ipad){
+    width: 47%;
+    margin-left: 2%;
+    text-align: center;
+    padding-left: 15%;
+}
+
+.chip-confirm{
+    width: 47%;
+    margin-left: 1%;
+    text-align: center;
+    padding-left: 16%;
+}
+
+.ion-chip-ipad{
+  width: 47%;
+  margin-left: 2%;
+  text-align: center;
+  padding-left: 19%;
+}
+
+.chip-confirm-ipad{
+  width: 47%;
+  margin-left: 1%;
+  text-align: center;
+  padding-left: 20%;
+}
+
+#rejectReasonsInput{
+    width: 96%;
+    margin-left: 2%;
+    --background: transparent;
+    --color: black;
+    --placeholder-color: #ddd;
+    --placeholder-opacity: 0.8;
+  
+    --padding-bottom: 10px;
+    --padding-end: 10px;
+    --padding-start: 10px;
+    --padding-top: 10px;
+    border: 1px solid lightgray;
+    border-radius: 30px;
+    --highlight-color-focused : white;
+  }
+
+  ion-input:not(.country-search) {
+    background-color: rgba(255, 255, 255, 0.6);
+    border-width: 0px;
+    padding: 15px 0;
+    outline-style: none;
+    caret-color: var(--primaryColor);
+    flex: 1;
+    border-radius: 30px;
+    border: 1px solid lightgray;
+    color: var(--blackColor);
+    font-size: 15px;
+    font-weight: 700;
+  }

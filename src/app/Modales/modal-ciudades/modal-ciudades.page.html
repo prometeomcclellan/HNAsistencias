@@ -1,0 +1,16 @@
+<ion-content [fullscreen]="true" style="height: auto; width:100%" class="ion-no-padding"
+color="light">
+<ion-icon color="primary" style="font-size: 2rem;    font-size: 2rem;
+      position: absolute;
+      top: 35px;
+      left: 15px;" name="chevron-down" (click)="dismissModal()"></ion-icon>
+
+  <br><br><br>
+  <ion-list [inset]="true">
+    <ion-item *ngFor="let ciudad of ciudadesHelp; let i = index" style="margin-bottom: 6px;margin-top: 10px;" 
+    (click)="getCiudad(ciudad.Id, i)" class="driver-item">
+      <ion-label style="color: gray;">{{ciudad.Ciudad1}}</ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

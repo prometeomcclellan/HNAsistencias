@@ -1,0 +1,54 @@
+<ion-grid class="ion-no-padding" style="padding-top: 2px;height: 100%;overflow: hidden;width: 100%;">
+  <ion-row id="anyStat" style="height: 100%;">
+    <ion-col size="12">
+      <ion-grid style="margin-top: 40px;">
+        <ion-row>
+          <ion-col size="10">
+            <ion-chip color="primary">Mis Asistencias</ion-chip>
+          </ion-col>
+          <ion-col size="2">
+            <ion-button class="close-search" style="float: right ;" size="small" (click)="dismissModal()">
+              <ion-icon name="return-up-back"></ion-icon>
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+      
+      <ion-searchbar animated="true" placeholder="Buscar Fecha, Asistencia o Asegurado" show-clear-button="focus" show-cancel-button="never" cancel-button-text="Cancelar"
+      cancel-button-icon="trash-bin" [debounce]="400" (ionChange)="handleInput($event)" (ionCancel)="cancelSearch()"></ion-searchbar>
+      
+      <ion-grid style="width:95%;">
+        <ion-row>
+          <ion-col class="atencion-id-head" size="3">Asistencia</ion-col>
+          <ion-col size="5">Asegurado</ion-col>
+          <ion-col size="4">Fecha:Hora</ion-col>
+          <ion-col size="12" style="color: white;">Servicio</ion-col>
+          
+        </ion-row>
+      </ion-grid>
+
+      <ion-content color="light">
+        <ion-list [inset]="true" style="width: 100%;margin-left: 0;">
+          <ion-item *ngFor="let atencion of results; let i = index;" (click)="verExpedienteBusqueda(atencion.IdAtencion, indexInput.value)" style="padding: 5px;border-radius:10px;">
+            <ion-grid style="width:100%;">
+              <ion-row>
+                <ion-col size="3" class="atencion-id ion-no-padding">{{ atencion.Id }}</ion-col>
+                <ion-col size="9" style="padding-left: 6px;display: flex;
+                justify-content: left; /* Centra horizontalmente */
+                align-items: center;">{{atencion.Servicio}}</ion-col>
+                <ion-col size="12" style="font-size: 0.7rem;padding-left: 10px;">{{atencion.Direccion}}</ion-col>
+              </ion-row>
+              <ion-row>
+                <ion-col offset="4" size="8" style="text-align: right;padding-right: 10px;margin-bottom: 5px;">{{atencion.Fecha.split('T')[0]}} <small style="color: gray;">{{(atencion.Fecha.split('T')[1]).split('.')[0]}}</small></ion-col>
+              </ion-row>
+            </ion-grid>
+            <ion-input [hidden]="true" #colorInput [value]="atencion.ColorEstado" style="display: none;"></ion-input>
+            <ion-input #indexInput [hidden]="true" [value]="i" class="index-input" style="display: none;"></ion-input>
+          </ion-item>
+          <ion-item style="color: white;">Ajustadores Ficohsa por Porsalud</ion-item>
+          <br><br><br><br><br>
+        </ion-list>
+      </ion-content>
+    </ion-col>
+  </ion-row>
+</ion-grid>

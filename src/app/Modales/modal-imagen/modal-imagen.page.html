@@ -1,0 +1,53 @@
+<ion-grid class="ion-no-padding" style="padding-top: 2px;height: 100%;overflow: hidden;width: 100%;">
+  <ion-row id="anyStat" style="height: 100%;">
+    <ion-col size="12">
+      <br><br><br><br><br>
+      <ion-img [src]="'data:image/jpeg;base64,'+foto" style="width: 100%; max-height: 60%;" [style.height]=imageHeight></ion-img>
+      <ion-buttons style="position:absolute; top:3%; width: 100%;">
+        <ion-grid style="width: 100%;">
+          <ion-row style="">
+            <ion-col size="6">
+              <ion-button color="primary" (click)="dismissModal()">
+                <ion-icon style="font-size: 2rem;" name="chevron-back"></ion-icon>
+              </ion-button>
+            </ion-col>
+            <ion-col size="6" style="text-align: right;">
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+        
+        
+      </ion-buttons>
+    </ion-col>
+  </ion-row>
+</ion-grid>
+
+<ion-footer #fotoFooter id="fotoFooter">
+  <!--ion-chip color="warning" style="text-align: justify; line-height: 1.1rem;" class="">
+    La fotografía agregada a tu perfil es la que se registró a través del canal oficial
+          facilitado a tu proveedor. Si por alguna razón no aparece o la que aparece no es 
+          tu imagen, deberás agregarla o actualizarla a través del canal oficial de tu proveedor.
+  </!--ion-chip -->
+  <br>
+  <!--ion-input placeholder="Entra Una Descripción"  [(ngModel)]="descripcion" class="form-control descripcion-entrada" (ionBlur)="'entraDescripcionFoto(descripcionFoto.value, indexFoto.value)'"
+          style="margin-left: 10px;
+          width: 94%;
+          border: 1px solid rgb(16, 6, 159);
+          border-radius: 30px;
+          padding: 6px !important;"></!--ion-input -->
+
+  <ion-textarea
+  *ngIf="delete==false"
+  mode="ios"
+  [placeholder]=descripcion
+  class="textArea"
+  rows="4"
+  [(ngModel)]="descripcionX"
+  (ionChange)="setNewDescription()"
+  >
+  </ion-textarea>
+  <ion-chip *ngIf="delete==false" class="button-chip" color="primary" (click)="saveNewDescription()">
+    <ion-label>Guardar</ion-label>
+  </ion-chip>
+  
+</ion-footer>

@@ -1,0 +1,55 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <div id="lawToolbar" class="center" style="position: relative; padding: 15px">
+      <ion-text
+        class="blackColor18Bold ellipseText"
+        style="-webkit-line-clamp: 1; max-width: 80%"
+      >
+        Planes
+      </ion-text>
+      <ion-icon
+        (click)="goBack()"
+        name="arrow-back"
+        color="blackColor"
+        style="font-size: 24px; position: absolute; left: 5px"
+      ></ion-icon>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-accordion-group [multiple]="false" [value]="['third']" class="ion-no-padding">
+
+    <ion-accordion *ngFor="let plan of planes; let i = index" [value]=plan.posicion>
+      <ion-item slot="header">
+        <ion-label>{{plan.planName}}</ion-label>
+      </ion-item>
+      <div class="ion-padding grayColor" style="color: gray; text-align: justify;" slot="content">
+        <ion-card style="margin: 0;">
+          <ion-card-header>
+            <ion-card-title>${{plan.planPriceIndividual}}/{{plan.planPriceFrequence}}</ion-card-title>
+            <ion-card-subtitle>{{plan.planSlogan}}</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content style="margin: 0;
+          padding: 0;">
+            <ion-list>
+              <!--ion-item *ngFor="let benefit of getBenefits(0)">{{ benefit.name }}</!--ion-item -->
+              <ion-item *ngFor="let benefit of plan.Benefits">
+                <ion-chip>
+                  <ion-icon [name]=benefit.benefitIcon></ion-icon>
+                  <ion-label>{{benefit.benefitName}} : {{benefit.benefitDescription}}</ion-label>
+                </ion-chip>
+
+              </ion-item>
+
+            </ion-list>
+          </ion-card-content>
+
+          <ion-button color="purpleColor" style="float: right; color: #4418b5;" fill="clear">Comprar</ion-button>
+          <ion-button color="purpleColor" style="float: right; color: #4418b5;" fill="clear">Ver más</ion-button>
+        </ion-card>
+      </div>
+    </ion-accordion>
+  </ion-accordion-group>
+</ion-content>

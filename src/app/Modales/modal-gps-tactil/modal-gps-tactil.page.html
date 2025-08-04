@@ -1,0 +1,19 @@
+<ion-content [fullscreen]="true">
+  <ion-card id="acceptCardTactil" class="ion-no-padding" style="height: 300px;">
+    <br><br>
+    <ion-card-header>
+      <ion-card-subtitle>{{nuevaDireccion}}</ion-card-subtitle>
+      <ion-card-title>Marcar lugar de servicio?</ion-card-title>
+    </ion-card-header>
+  
+    <ion-card-content>
+      Esta será la ubicación a donde llegarán nuestros expertos para brindar la asistencia solicitada.
+    </ion-card-content>
+  
+    <ion-button shape="round" style="width: 45%;position: absolute;top: 1%;left: 1%;" (click)="corregirDestino()"
+    size="small">Corregir</ion-button>
+    <ion-button shape="round" style="width: 45%;position: absolute;top: 1%;right: 1%;" (click)="seleccionarOrigen()"
+    size="small">Confirmar aquí</ion-button>
+    <!--ion-button [hidden]="tipo==1" shape="round" style="width: 98%;position: absolute;bottom: 1%;left: 1%;" (click)="handleGPS()">Seleccionar Destino</!--ion-button -->
+  </ion-card>
+</ion-content>

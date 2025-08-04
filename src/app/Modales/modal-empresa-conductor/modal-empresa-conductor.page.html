@@ -1,0 +1,48 @@
+<ion-content [fullscreen]="true" style="height: auto; width:100%" class="ion-no-padding">
+  <ion-card id="otpCard" class="ion-no-padding" style="height: auto; padding: 0; margin: 0;box-shadow: none; border: none;">
+    <ion-card-header>
+      <ion-card-subtitle>Asistencias HN <ion-text></ion-text> </ion-card-subtitle>
+      <!--ion-card-title></!--ion-card-title -->
+    </ion-card-header>
+  
+    <ion-card-content id="warningTextConfirm" style="text-align: justify;">
+      {{mensaje}}
+    </ion-card-content>
+
+    <div style="margin: 20px;
+    overflow: hidden;
+    padding-left: 0px;
+    width: 100%;
+    margin-left: 17px;">
+      <ion-select label="Empresa" placeholder="Seleccionar" style="    width: 89%;
+        border: 1px solid lightgray;
+        border-radius: 30px;
+        padding: 6px;
+        padding-top: 0;
+        padding-bottom: 0;"
+        toggleIcon="caret-down-sharp"
+        interface="popover"
+        [(ngModel)]="empresaId"
+        (ionChange)="handleSelect()">
+        <ion-select-option *ngFor="let empresa of empresas; let i = index" [value]=i>{{ empresa.Empresa }}</ion-select-option>
+      </ion-select>
+    </div>
+
+    <div style="margin:20px; overflow: hidden">
+      <ion-input
+        mode="ios"
+        placeholder="Número de Unidad (Ej. ABC1234)"
+        type="text"
+        class="txtField"
+        color="primaryColor"
+        [(ngModel)]="registrarUnidad"
+        (click)="hideText()"
+      ></ion-input>
+    </div>
+
+    
+    
+    <ion-chip color="primary" class="chip-confirm" (click)="confirmarChofer()">Aceptar</ion-chip>
+    <ion-chip color="primary" [outline]="true" (click)="completeReject()" style="float: left;margin-left: 15px;padding-left: 12.5%;">Cancelar</ion-chip>
+  </ion-card>
+</ion-content>

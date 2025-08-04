@@ -1,0 +1,23 @@
+ion-modal .modal-comments{
+    --width: 100%;
+}
+
+p {
+    word-break: break-all;
+    white-space: normal;
+}
+
+ion-card {
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  ion-list {
+    overflow: hidden;
+    overflow-y: auto;
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  }
+

@@ -1,0 +1,29 @@
+<ion-content [fullscreen]="true" style="height: auto; width:100%" class="ion-no-padding">
+  <ion-card id="cancelacionCard" class="ion-no-padding" style="height: 300px;">
+    <ion-card-header>
+      <ion-card-subtitle>Eliminar {{servicio}}?</ion-card-subtitle>
+      <ion-card-title>Asistencia <strong style="color: #10069f;">{{idAtencion}}</strong></ion-card-title>
+    </ion-card-header>
+  
+    <ion-card-content style="text-align: justify;">
+      
+    </ion-card-content>
+
+    <div style="margin:20px; overflow: hidden">
+      <ion-input
+        mode="ios"
+        placeholder="Describe tus razones para cancelar esta asistencia"
+        class="txtField whiteColor14Bold cancelacion-data ion-padding"
+        color="primaryColor"
+        [(ngModel)]="cancelReason"
+        style="padding:5px"
+      ></ion-input>
+    </div>
+
+    <ion-chip color="primary" (click)="discardCancel()"
+    [ngClass]="isIPAD == true ? 'ion-chip-ipad' : 'ion-chip'">Mantener</ion-chip>
+    
+    <ion-chip color="danger" (click)="validateCancel(cancelReason)"
+    [ngClass]="isIPAD == true ? 'chip-confirm-ipad' : 'chip-confirm'">Eliminar</ion-chip>
+  </ion-card>
+</ion-content>

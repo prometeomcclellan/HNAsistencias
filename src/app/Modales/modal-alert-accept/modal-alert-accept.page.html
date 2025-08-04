@@ -1,0 +1,61 @@
+<ion-content [fullscreen]="true" style="height: auto; width:100%" class="ion-no-padding">
+
+  <ion-card id="acceptCard" class="ion-no-padding" style="height: 270px;">
+    <ion-card-header>
+      <ion-card-subtitle>ASISTENCIAS HN Soporte : el estado actual es <ion-text [color]=colorEstado>{{estadoAceptacion}}</ion-text> </ion-card-subtitle>
+      <ion-card-title>Aceptar Esta Atención?</ion-card-title>
+    </ion-card-header>
+  
+    <ion-card-content style="text-align: justify;">
+      Si rechazas la atención, la cancelación estará sujeta a aprobación de un supervisor y ya no podrás retomarla. Rechazar de todos modos?
+    </ion-card-content>
+    
+    <ion-chip color="warning" (click)="completeReject()">Rechazar</ion-chip>
+    
+    <ion-chip color="primary" class="chip-confirm" (click)="completeAccept()"
+    [disabled]="colorEstado=='success'">Aceptar</ion-chip>
+
+    <br><br>
+    <!--ion-toggle [enableOnOffLabels]="true" style="float: right;margin-right: 10px; color: grayzza;">No volver a mostrar esta configuración </!--ion-toggle -->
+  </ion-card>
+  <ion-grid>
+    <ion-row id="rejectReasonsLabel" style="display: none;">
+      Eliga las razones por las que rechaza la atención
+    </ion-row>
+    <ion-row>
+      <ion-col size="12">
+        <ion-list id="rejectReasons" [inset]="true" style="display: none;">
+          <ion-item *ngFor="let razon of razonesRechazo; let i = index">
+            
+            <ion-checkbox (ionChange)="handleReason($event, indexInput.value)" class="razon-input">{{razon.razon}}</ion-checkbox>
+            <input #indexInput [value]="i" style="display: none;">
+
+          </ion-item>
+        </ion-list>
+      </ion-col>
+    </ion-row>
+    <ion-row id="rejectReasonsInput">
+      <ion-input id="reasonOtherInput" placeholder="Escriba sus razones" style="display: none;"></ion-input>
+    </ion-row>
+    <ion-row>
+      <ion-chip id="cancelRejectButton" color="warning" (click)="cancelReject()" style="display: none;">Cancelar</ion-chip>
+      <ion-chip 
+        id="sendButton" 
+        color="primary" 
+        (click)="'completeReject()'" 
+        style="float: right; position: absolute; right: 10px;display: none;">
+        Enviar
+      </ion-chip>
+    </ion-row>
+  </ion-grid>
+
+  <ion-select #razonRechazoExpedienteSelect id="razonRechazoExpedienteSelect" class="text-size-xs" [(ngModel)]="elEstadoRechazo" multiple="false" 
+    style="float: right; color: white;display: none;" (ionChange)="handleSelectReject($event)" ok-text="Seleccionar" cancel-text="Cancelar"
+    (ionCancel)="'handleCancel()'">Razón de Rechazo
+    <ion-select-option  *ngFor="let razon of razonesRechazo; let i = index;" [value]="razon.Id"
+    [hidden]="razon.Id == 6">
+      {{razon.razon}}
+    </ion-select-option>
+  </ion-select>
+
+</ion-content>

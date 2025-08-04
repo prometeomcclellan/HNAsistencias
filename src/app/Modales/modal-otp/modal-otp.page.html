@@ -1,0 +1,29 @@
+<ion-content [fullscreen]="true" style="height: auto; width:100%" class="ion-no-padding">
+  <ion-card id="otpCard" class="ion-no-padding" style="height: 300px;">
+    <ion-card-header>
+      <ion-card-subtitle>Asistencias HN : estimado(a) <strong>{{nombre}}.</strong> <ion-text [color]=clase>{{titulo}}!</ion-text> </ion-card-subtitle>
+      <!--ion-card-title></!--ion-card-title -->
+    </ion-card-header>
+  
+    <ion-card-content style="text-align: justify;">
+      {{mensaje}}
+    </ion-card-content>
+
+    <div style="margin:20px; overflow: hidden">
+      <ion-input
+        mode="ios"
+        placeholder="Número telefónico (Ej. 99999999)"
+        type="tel"
+        maxlength="8"
+        minlength="8"
+        class="txtField whiteColor14Bold register-data"
+        color="primaryColor"
+        [(ngModel)]="registrarTelefono"
+      ></ion-input>
+    </div>
+
+    <ion-chip color="warning" (click)="completeReject()">Cancelar</ion-chip>
+    
+    <ion-chip color="primary" class="chip-confirm" (click)="validatePhone(registrarTelefono)">Enviar OTP</ion-chip>
+  </ion-card>
+</ion-content>

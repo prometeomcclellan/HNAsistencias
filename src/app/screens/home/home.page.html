@@ -1,0 +1,520 @@
+<ion-header [translucent]="false">
+  
+  
+  <ion-toolbar id="profile-toolbar" color="primary" style="color: white; height: 60px;">
+    <ion-title id="daTitle">
+      <ion-img id="loginLogo" src="../../../assets/logos/ficohsa_seguros_logo_blanco.png" style="width: 200px;
+      margin-left: 0px;
+      position: absolute;
+      left: 0px;
+      top: -63px;
+      height: 60px;"
+      
+      ></ion-img>
+
+      
+    </ion-title>
+    <div style="display: flex; justify-content: flex-end; padding: 20px 13px; margin-top: '{{margenIconos}}';"
+    [ngClass]="isIPAD == true ? 'icons-fix-ipad' : 'icons-fix'">
+      
+
+      <ion-icon
+        id="searcherButtonTop"
+        name="search"
+        color="whiteColor"
+        style="font-size: 20px; margin-right: 20px;"
+        (click)="goSearch()"
+      ></ion-icon> 
+
+      <ion-icon
+        id="greetingsButton"
+        name="information-circle-outline"
+        color="whiteColor"
+        style="font-size: 24px; margin-right: 20px;margin-top: -2px;"
+        (click)="abrirSaludo()"
+      ></ion-icon> 
+      
+      <ion-icon
+        id="openProfileButton"
+        name="person"
+        color="whiteColor"
+        style="font-size: 20px; margin-right: 20px;"
+        (click)="goProfile()"
+      ></ion-icon>
+
+      <ion-icon
+        id="openMenu"
+        name="ellipsis-vertical"
+        color="whiteColor"
+        style="font-size: 20px"
+      ></ion-icon>
+      <ion-popover
+        mode="md"
+        #popover
+        trigger="openMenu"
+        alignment="left"
+        id="menuPop"
+        class="menu"
+      >
+        <ng-template>
+          <div
+            class="column margin20"
+            style="background-color: var(--whiteColor)"
+          >
+            <div
+              (click)="popover.dismiss();goTo('profile-settings')"
+              class="rowAlignCenter"
+              style="margin-bottom: 25px;"
+            >
+              <span
+                class="material-icons"
+                style="
+                  font-size: 20px;
+                  color: var(--blackColor);
+                  margin-right: 10px;
+                "
+              >
+                person_outline
+              </span>
+              <ion-text class="blackColor14Bold"> Ajustes de Perfil </ion-text>
+            </div>
+
+            
+
+            <div
+              (click)="popover.dismiss();goTo('terms-of-use')"
+              class="rowAlignCenter"
+            >
+              <span
+                class="material-icons"
+                style="
+                  font-size: 20px;
+                  color: var(--blackColor);
+                  margin-right: 10px;
+                "
+              >
+                vpn_key
+              </span>
+              <ion-text class="blackColor14Bold"> Términos de Uso </ion-text>
+            </div>
+
+            <!--div
+              (click)="popover.dismiss(); goRate()"
+              class="rowAlignCenter"
+              style="margin: 25px 0"
+            >
+              <span
+                class="material-icons"
+                style="
+                  font-size: 20px;
+                  color: var(--blackColor);
+                  margin-right: 10px;
+                "
+              >
+                star
+              </span>
+              <ion-text class="blackColor14Bold"> Califícanos </ion-text>
+            </!--div -->
+
+            <div
+              style="margin: 25px 0"
+              (click)="popover.dismiss();showLogoutDialog=true; showLogoutDialog=false; cerrarSesion();"
+              class="rowAlignCenter"
+            >
+              <span
+                class="material-icons"
+                style="
+                  font-size: 20px;
+                  color: var(--blackColor);
+                  margin-right: 10px;
+                "
+              >
+                logout
+              </span>
+              <ion-text class="blackColor14Bold"> Cerrar Sesión </ion-text>
+            </div>
+          </div>
+        </ng-template>
+      </ion-popover>
+    </div>
+  </ion-toolbar>
+
+  <ion-grid id="connectIndicator" style="background: transparent; height: 53px;padding: 0; display: none; position: absolute;left: 0; top: 0; z-index: 1000;
+  width: 100%;">
+    <ion-row>
+      <ion-col size="12">
+        <ion-chip class="chip-connect">
+          <ion-label>
+            Estado de conectividad :<br>
+          <div style="margin-top: 5px;">{{conectividad}}</div>
+          </ion-label>
+          <ion-icon name="close-circle" style="position: absolute;
+          right: 15px;
+          color: white;
+          font-size: 1.6rem;"
+          (click)="collapseConnectIndicator()"></ion-icon>
+        </ion-chip>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-header>
+
+<ion-grid id="pushIndicator" [style.top]=notificationYPosition style="background: transparent; height: 53px;padding: 0; display: none; position: absolute;left: 0; z-index: 1000;
+  width: 100%;"
+  >
+    <ion-row style="width: 100%;height: 1.6rem;background: transparent;">
+      <ion-col size="12">
+        <ion-icon 
+          name="close-circle"
+          [style.top]=""
+          style="
+          position: absolute;
+          right: 15px;
+          top: 150%;
+          color: white;
+          font-size: 1.6rem;
+          z-index: 999;"
+          (click)="isCollapse= true; handleCollapse(0)"></ion-icon>
+      </ion-col>
+    </ion-row>
+    <ion-row style="width: 100%;">
+      <ion-col size="12">
+        <ion-chip class="chip-push" (click)="isCollapse=false; handleCollapse(1)">
+          <ion-label>
+            <strong>{{titulo}}</strong> <br>
+            {{mensaje}}
+          </ion-label>
+          
+        </ion-chip>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+
+<ion-content
+  [fullscreen]="true"
+  color="whiteColor"
+  overflow-scroll="true"
+  scrollY="false"
+  style="overflow-y: hidden;"
+
+  id="adminUI" fullscreen="true" class="ion-no-padding"
+>
+<ion-spinner color="tertiary" name="lines" id="loaderSpinner"></ion-spinner>
+  <ion-footer id="spinFooter"></ion-footer>
+
+<ion-grid id="saludoInicial" style="background: transparent; height: 100%;padding: 0; display: inherit; position: absolute;left: 0; top: 0; z-index: 1000;
+  width: 100%;">
+    <ion-row style="width: 100%;">
+      <ion-col size="12">
+        <ion-chip id="chipSaludo" class="chip-saludo" style="color: white;">
+          <ion-label>
+            <ion-card class="card-saludo ion-no-padding">
+            <ion-card-header>
+                    
+                <ion-card-title *ngIf="isAndroid == true" id="welcomeAndroid">Bienvenidos al servicio de Asistencias Ficohsa Seguros Hn.</ion-card-title>
+                <ion-card-subtitle></ion-card-subtitle>
+                <ion-card-title *ngIf="isAndroid == false" id="welcomeTopIOS">Bienvenidos al servicio de Asistencias Ficohsa Seguros Hn.</ion-card-title>
+
+              </ion-card-header>
+              <ion-card-content style="text-align: justify;">  
+                Si necesitas solicitar un Servicio de Asistencia,  utiliza los botones de LLAMAR, 
+                para  solicitar el servicio con apoyo de un asesor de nuestro call center, o el botón de SOLICITAR 
+                para iniciar el proceso de autogestión en nuestra app.
+              </ion-card-content>
+            </ion-card>
+          </ion-label>
+          <ion-icon 
+          (click)="cerrarSaludo()"
+          name="close-circle"
+          style="    position: absolute;
+          right: 5%;
+          color: white;
+          font-size: 3rem;
+          top: 5%;"
+          ></ion-icon>
+          <ion-checkbox style="position: absolute; bottom: 15px; right: 15px;" 
+                  [checked]="nomostrar" [(ngModel)]="nomostrar" (ionChange)="setMostrar($event)">
+            <small style="float: right;">No volver a mostrar esto. </small>
+          </ion-checkbox>
+        </ion-chip>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+
+
+  
+
+
+
+
+<ion-footer class="ion-no-border" style="position: fixed;bottom:0;top: 60px; height: 92%;">
+
+  <ion-refresher style="background: white;" slot="fixed" style="padding-bottom:5px" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content>
+    </ion-refresher-content>
+  </ion-refresher>
+  
+  <ion-grid class="ion-no-padding" style="padding-top: 2px;height: 100%;overflow: hidden;">
+    <ion-row id="anyStat" style="height: 100%;display: none;">
+      <ion-col size="12">
+        <ion-grid style="margin-top: 15px;">
+          <ion-row>
+            <ion-col size="10">
+              <ion-chip color="primary">Mis Asistencias</ion-chip>
+            </ion-col>
+            <ion-col size="2">
+              <ion-button class="close-search" style="float: right ;" (click)="closeSearch()">
+                <ion-icon name="return-up-back"></ion-icon>
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+        
+        <ion-searchbar animated="true" placeholder="Buscar Fecha, Asistencia o Asegurado" show-clear-button="focus" show-cancel-button="never" cancel-button-text="Cancelar"
+        cancel-button-icon="trash-bin" [debounce]="400" (ionChange)="handleInput($event)"></ion-searchbar>
+        
+        <ion-grid style="width:95%;">
+          <ion-row>
+            <ion-col class="atencion-id-head" size="3">Asistencia</ion-col>
+            <ion-col size="5">Asegurado</ion-col>
+            <ion-col size="4">Fecha:Hora</ion-col>
+            <ion-col size="12" style="color: white;">Servicio</ion-col>
+            
+          </ion-row>
+        </ion-grid>
+        
+
+        <ion-content color="light">
+          <ion-list [inset]="true" style="width: 100%;margin-left: 0;">
+            <ion-item *ngFor="let atencion of results; let i = index;" (click)="verExpedienteBusqueda(atencion.IdAtencion, indexInput.value)" style="padding: 5px;border-radius:10px;">
+              <ion-grid style="width:100%;">
+                <ion-row>
+                  <ion-col size="12" [style.--color]="atencion.ColorEstado" style="color:white">{{ atencion.IdAtencion }}</ion-col>
+                  <ion-col size="8" style="font-size: 0.9rem;">{{atencion.Cliente}}</ion-col>
+                  <ion-col size="4" style="text-align: right;">{{atencion.Fecha}} <small style="color: gray;">{{atencion.Hora}}</small></ion-col>
+                  <ion-col size="12" style="font-size: 0.7rem;">{{atencion.Servicio}}</ion-col>
+                  
+                </ion-row>
+              </ion-grid>
+              <ion-input [hidden]="true" #colorInput [value]="atencion.ColorEstado" style="display: none;"></ion-input>
+              <ion-input #indexInput [hidden]="true" [value]="i" class="index-input" style="display: none;"></ion-input>
+            </ion-item>
+            <ion-item style="color: white;">Ajustadores Ficohsa por Porsalud</ion-item>
+            <br><br><br><br><br>
+          </ion-list>
+        </ion-content>
+      </ion-col>
+    </ion-row>
+    <ion-row id="greenStat" style="height: 100%;">
+      <ion-col size="12">
+        <ion-content class="ion-no-padding">
+
+          <div class="ion-padding">
+
+                <ion-card class="ion-no-padding" style="padding: 0; margin:0; box-shadow:none">
+                  
+                  <ion-card-header style="    width: 100%;
+                                              margin: 0;
+                                              padding: 0;
+                                              margin-left: 10px;">
+                    <ion-chip id="atencionPendiente" *ngIf="elementoActivo == true" class="ion-no-padding"
+                    [ngClass]="isIPAD == true ? 'ion-chip-ipad' : 'atencion-pendiente'"
+                    style="height: 100px;">
+                    <ion-grid>
+                      <ion-row>
+                        <ion-col (click)="cancelarAtencion(pAtencionId, hoy, pServicio)"
+                        size="2" style="background: var(--pantoneRedColor); height: 100px;margin-left: -3px;padding-top: 18px;">
+                          <ion-icon
+                          
+                          name="close"
+                          [ngClass]="isIPAD == true ? 'chip-icon-ipad' : 'chip-icon'"
+                          ></ion-icon>
+                        </ion-col>
+                        <ion-col (click)="isAutomatic = false; seleccionarAtencion(pAtencionId, 0, 1, 1)"
+                        size="10" style="padding-top: 15px;padding-left:5px">
+                          El servicio {{pServicio}}, de la asistencia {{atencionPID}}, pronto se atenderá.
+                        </ion-col>
+                      </ion-row>
+                    </ion-grid>
+                    
+                  </ion-chip>
+                  </ion-card-header>
+
+                  <ion-card-content *ngIf="elementoActivo == false" style="text-align: justify; border: 1px solid lightgray; border-radius: 30px;padding: 15px;">  
+                    Si necesitas solicitar un Servicio de Asistencia,  utiliza los botones de LLAMAR, 
+                    para  solicitar el servicio con apoyo de un asesor de nuestro call center, o el botón de SOLICITAR 
+                    para iniciar el proceso de autogestión en nuestra app.
+                  </ion-card-content>
+                </ion-card>
+
+                <br><br *ngIf="isIPAD == true"><br *ngIf="isIPAD == true">
+                <ion-list *ngIf="filtroAtenciones.length > 0">
+                  <ion-item *ngFor="let item of filtroAtenciones; let i = index; let first = first; let last = last" (click)="'isAutomatic = false; seleccionarAtencion(item.Id, indexInput.value, 1, estadoIdInput.value)'" 
+                   [ngClass]="isIPAD == true ? 'segment-item-atenciones-ipad' : 'segment-item-atenciones'" class="item-atencion">
+
+                   <ion-badge id="etiqueta-finalizada" color="danger" style="    position: absolute;
+                    top: 14%;
+                    right: 0%;
+                    z-index: 999;
+                    padding: 10px;
+                    font-size: 1rem;
+                    border-radius: 30px;
+                    display: none;" class="marca-finalizada">
+                      Finalizada
+                   </ion-badge>
+
+                   <ion-icon
+                   (click)="cancelarAtencion(item.Id, item.Fecha, item.Servicio)"
+                   name="close"
+                   style="position: absolute;top: -9px;left: 0;width: 25px;height: 100%; 
+                   background: var(--ion-color-danger, #eb445a);
+                   color: white;"
+                   ></ion-icon>
+                  <ion-grid class="ion-no-padding" style="padding-left: 30px;">
+                    <ion-row>
+                      <ion-col size="9">
+                        <small><strong style="color:#10069f">{{item.Servicio}}</strong></small>
+                      </ion-col>
+                      <ion-col size="3" class="numero-atencion" style="float: right;text-align: right;">{{item.Id}}</ion-col>
+                      <input #estadoIdInput id="estadoIdInput" class="estado-input" [value]=item.IdEstado style="display: none;">
+                      
+                    </ion-row>
+
+                    <input hidden value={{i}} class="index-input">
+                    <ion-row style="display: none;">
+                      <ion-col size="4"  style="text-align: left;">
+                        <small>
+                          
+                        </small>
+                      </ion-col>
+                      <ion-col size="8"></ion-col>
+                    </ion-row>
+
+                    <ion-row>
+                      <ion-col size="4" style="text-align: left;">
+                        <small [hidden]="item.ColorEstado!='red'">
+                          <ion-badge color="danger">
+                              Nueva
+                          </ion-badge>
+                        </small>
+                    </ion-col>
+                      <ion-col size="9"><small>{{item.Direccion}}</small></ion-col>
+                      <ion-col size="3"><span class="end span-small ion-text-wrap" style="float: right;"><small style="font-size: 0.8rem;">{{item.Fecha.split('T')[0]}}</small></span></ion-col>
+                      <ion-input #indexInput [value]="i" class="index-input" style="display: none;"></ion-input>
+
+                      <ion-chip size="small" color="warning" (click)="goMap(item.Id)"
+                      [ngClass]="isIPAD == true ? 'chip-view-ipad' : 'chip-view'">
+                        <ion-label>Seguimiento</ion-label>
+                      </ion-chip>
+                      
+                      <ion-chip size="small" color="primary" (click)="seleccionarAtencion(item.Id, i, '', item.IdEstado)"
+                      [ngClass]="isIPAD == true ? 'chip-select-ipad' : 'chip-select'">
+                        <ion-label>Expediente</ion-label>
+                      </ion-chip>
+                    </ion-row>
+                  </ion-grid>
+                  </ion-item>
+                </ion-list>
+                
+              </div>
+
+          <!--ion-accordion-group #accordionGroup [value]="['cero']">
+            
+            <ion-accordion value="cero">
+
+              <ion-item slot="header" color="light">
+                <ion-label class="home-label">Asistencias En Proceso</ion-label>
+              </ion-item>
+
+              
+
+            </ion-accordion>
+          </ion-accordion-group -->
+        </ion-content>
+        
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-grid #emergencyGrid id="emergencyGrid">
+    <ion-row>
+      <ion-col>
+        <ion-chip class="chip-emergency chip-emergency-right" (click)="goSolicitudEmergencia()"
+        [ngClass]="isIPAD == true ? 'chip-send-ipad' : 'chip-send'">
+          <!--ion-icon class="chip-icon-left" name="pin" color="primary"></!--ion-icon -->
+          <ion-icon class="chip-icon-left chip-icon-request" src="../../../assets/iconos/solicitud.svg" style="--color: var(--primaryColor) !important;
+          --fill: var(--primaryColor) !important;"></ion-icon>
+          <ion-label class="chip-label">Solicitar</ion-label>
+          <!--ion-icon class="chip-icon-right" name="close"></!--ion-icon -->
+        </ion-chip>
+
+        <ion-chip class="chip-emergency chip-emergency-left" [outline]="true" (click)="llamarCabina()"
+        [ngClass]="isIPAD == true ? 'chip-send-ipad' : 'chip-send'">
+          <!--ion-avatar class="chip-icon-left">
+            <img alt="Silhouette of a person's head" src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+          </!--ion-avatar -->
+          <ion-icon class="chip-icon-left" src="../../../assets/iconos/llamada.svg" ></ion-icon>
+          <ion-label class="chip-label chip-label-left">Llamar</ion-label>
+          <!--ion-icon class="chip-icon-right" name="close-circle"></!--ion-icon -->
+        </ion-chip>
+        
+        
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!--ion-fab-button id="addRequestButtonX" style="position: absolute; bottom: 1%; left: 23%; width: 60%; border-radius: 90px;"
+  (click)="goSolicitud()">
+    SOLICITAR SERVICIO
+  </!--ion-fab-button -->
+</ion-footer>
+
+<!--ion-modal #modal trigger="open-modal">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Calendario de Eventos</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="modal.dismiss()">Cerrar</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <ion-datetime   [(ngModel)]="fechaActual" (ionChange)="getThisDate()"></ion-datetime><br><br>
+
+      <ion-list>
+        <ion-item>
+          <ion-select label="Seleccionar mes" placeholder="mes" cancelText="Cancelar" okText="Seleccionar" (ionChange)="selectMonth($event)">
+            <ion-select-option *ngFor="let mes of meses" [value]=mes.mes>{{mes.mes}}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+
+      <ion-content color="light">
+        <ion-list [inset]="true">
+
+          <ion-item *ngFor="let event of currentEvents; let i = index"   (click)="goEvent(currentMonthIndex, event.position)" class="evento-item">
+            <ion-grid style="width:100%;">
+                  <ion-row style="width: 100%;">
+                    <ion-col size="8">{{event.evento}}</ion-col>
+                    <ion-col size="4" style="text-align: right;">{{event.fecha}} <small style="color: gray;">{{event.hora}}</small></ion-col>
+                  </ion-row>
+            </ion-grid>
+          </ion-item>
+
+        </ion-list>
+      </ion-content>
+      <ion-footer style="width: 98%; height: 60px; bottom: -12.5%; position: fixed; background: white;">
+        <ion-chip style="background: white;">
+          <ion-avatar>
+            <img id="logoMeg" [src]= logoMeg />
+          </ion-avatar>
+          <ion-label>PROXIMAMENTE! : Yo Canto Para Dios <small style="position: absolute; right:25px;margin-top: 2px;">Ver más</small></ion-label>
+          <ion-icon name="chevron-forward" style="position: absolute; right:10px"></ion-icon>
+        </ion-chip>        
+      </ion-footer>
+    </ion-content>
+  </ng-template>
+</!--ion-modal -->

@@ -1,0 +1,75 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <div class="center" style="position: relative; padding: 15px">
+      <ion-text
+        class="whiteColor ellipseText"
+        style="-webkit-line-clamp: 1; max-width: 80%"
+      > Califica El App
+      </ion-text>
+      <ion-icon
+        (click)="goBack()"
+        name="arrow-back"
+        color="whiteColor"
+        style="font-size: 24px; position: absolute; left: 5px"
+      ></ion-icon>
+
+      <ion-icon
+        id="confirmSend"
+        (click)="confirmSend()"
+        name="checkmark"
+        color="whiteColor"
+        style="font-size: 24px; position: absolute; right: 5px; display: none;"
+      ></ion-icon>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-grid class="ion-no-padding" style="width: 100%;">
+    <ion-row class="ion-no-padding" style="width: 100%;">
+      <ion-col size="12" class="ion-no-padding no-text">
+        <strong>Del 1 al 5, Cómo califica el tiempo de llegada de nuestro técnico?</strong><br><br>
+        <ion-range
+          aria-label="Custom range"
+          [min]="1"
+          [max]="5"
+          [value]="1"
+          [pin]="true"
+          [ticks]="true"
+          [snaps]="true"
+        ></ion-range>
+      </ion-col>
+      <ion-col size="12" class="no-text">
+        <strong>Basado en el servicio recibido, Qué tan probable es que recomiendes nuestro servicio a
+          un amigo o familiar? Califique en una escala del 0 al 10, donde 10 es 'Definitivamente lo 
+          recomendaría' y 0 es 'No lo recomendaría'</strong><br><br>
+        <ion-range
+          aria-label="Custom range"
+          [min]="0"
+          [max]="10"
+          [value]="1"
+          [pin]="true"
+          [ticks]="true"
+          [snaps]="true"
+        ></ion-range>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="12">
+        <br><br>
+        <ion-label>Comentarios acerca de su calificación (Opcional)</ion-label>
+        <ion-textarea style="border: 1px solid lightgray; border-radius: 15px; position: absolute; background: white;"
+        id="qualifyText"  
+        fill="solid"
+          rows="6"
+          helperText="Déjanos tus comentarios"
+          errorText="..."
+          ngModel
+        ></ion-textarea>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <ion-footer style="position: absolute; bottom:0; left:0; width:100%; height:auto">
+    <ion-chip id="qualifyButton" color="primary">Enviar Calificación</ion-chip>
+  </ion-footer>
+</ion-content>

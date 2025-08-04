@@ -1,0 +1,34 @@
+.divider {
+  background-color: var(--lightGrayColor);
+  opacity: 0.3;
+  height: 1.5px;
+  margin: 20px 0;
+}
+
+ion-toggle {
+//  padding: 12px;
+
+  --track-background: #ddd;
+  --track-background-checked: #10069f;
+}
+
+ion-chip:not(.chip-confirm){
+  width: 47%;
+  margin-left: 0.3rem;
+  text-align: center;
+  padding-left: 12%;
+}
+
+.chip-confirm{
+  width: 47%;
+  margin-left: 0.3rem;
+  text-align: center;
+  padding-left: 16%;
+}
+
+.chip-confirm-ios{
+  width: 98%;
+  margin-left: 3rem;
+  text-align: center;
+  padding-left: 200px;
+}

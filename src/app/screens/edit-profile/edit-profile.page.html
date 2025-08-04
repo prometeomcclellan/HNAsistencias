@@ -1,0 +1,343 @@
+<ion-header mode="ios" [translucent]="false">
+  <ion-toolbar color="whiteColor">
+    <div class="center" style="position: relative; padding: 15px">
+      <ion-text
+        class="blackColor ellipseText"
+        style="-webkit-line-clamp: 1; max-width: 80%;color: black;"
+      >
+        Editar Perfil
+      </ion-text>
+      <ion-icon
+        (click)="goBack()"
+        name="arrow-back"
+        color="blackColor"
+        style="font-size: 24px; position: absolute; left: 5px"
+      ></ion-icon>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" color="whiteColor">
+  <div class="center column margin20" style="margin: 30px">
+    <div style="position: relative">
+      <ion-img
+        src='{{profilePicture}}'
+        class="imageOverflow"
+        style="width: 110px; height: 110px; border-radius: 55px"
+      >
+      </ion-img>
+      <div class="center profileImageOverlay">
+        <span
+          id="open-action-sheet"
+          class="material-icons"
+          style="font-size: 27px; color: var(--whiteColor)"
+        >
+          add_a_photo
+        </span>
+      </div>
+    </div>
+    <ion-text class="blackColor" style="margin-top: 15px; color: black;">
+      {{postUserName}}
+    </ion-text>
+  </div>
+
+  <div class="margin20">
+    <div class="rowAlignCenter" style="justify-content: space-between">
+      <div class="column" style="flex: 1">
+        <ion-text class="whiteColor16Bold" style="margin-bottom: 2px;"> Teléfono </ion-text>
+        <ion-text class="grayColor14Regular" style="margin-top: 5px">
+          {{clientPhoneNumber}}
+        </ion-text>
+      </div>
+      <span
+        (click)="phoneNumber=filnalPhoneNumber; showPhoneDialog=true"
+        class="material-icons"
+        style="color: var(--grayColor); font-size: 22px"
+      >
+        edit
+      </span>
+    </div>
+    <div class="divider"></div>
+  </div>
+
+  <div class="margin20">
+    <div class="rowAlignCenter" style="justify-content: space-between">
+      <div class="column" style="flex: 1">
+        <ion-text class="whiteColor16Bold" style="margin-bottom: 2px;"> Email </ion-text>
+        <ion-text class="grayColor14Regular" style="margin-top: 5px">
+          {{clientEmail}}
+        </ion-text>
+      </div>
+      <span
+        (click)="email=finalEmail; showEmailDialog=true"
+        class="material-icons"
+        style="color: var(--grayColor); font-size: 22px"
+      >
+        edit
+      </span>
+    </div>
+    <div class="divider"></div>
+  </div>
+
+  <div class="margin20">
+    <div class="rowAlignCenter" style="justify-content: space-between">
+      <div class="column" style="flex: 1">
+        <ion-text class="whiteColor16Bold" style="margin-bottom: 2px;"> Password </ion-text>
+        <ion-text class="grayColor14Regular" style="margin-top: 5px">
+          ******
+        </ion-text>
+      </div>
+      <span
+        (click)="password=''; showPasswordDialog=true"
+        class="material-icons"
+        style="color: var(--grayColor); font-size: 22px"
+      >
+        edit
+      </span>
+    </div>
+    <div class="divider"></div>
+  </div>
+
+  <div class="margin20">
+    <div class="rowAlignCenter" style="justify-content: space-between">
+      <div class="column" style="flex: 1">
+        <ion-text class="whiteColor16Bold" style="margin-bottom: 2px;"> Dirección TikTok </ion-text>
+        <ion-text class="grayColor14Regular" style="margin-top: 5px">
+          {{clientTikTok}}
+        </ion-text>
+      </div>
+      <span
+        (click)="url=finalUrl; showUrlDialog=true"
+        class="material-icons"
+        style="color: var(--grayColor); font-size: 22px"
+      >
+        edit
+      </span>
+    </div>
+    <div class="divider"></div>
+  </div>
+
+  <ion-modal
+    mode="md"
+    [isOpen]="showPhoneDialog"
+    (didDismiss)="showPhoneDialog=false"
+  >
+    <ng-template>
+      <div class="margin20" style="margin-top: 30px">
+        <ion-text
+          class="blackColor18Bold"
+          style="display: flex; justify-content: center"
+        >
+          Cambiar Número Telefónico
+        </ion-text>
+        <div style="margin-top: 30px; margin-bottom: 20px">
+          <ion-input
+            [(ngModel)]="clientPhoneNumber"
+            name="phoneNumber"
+            placeholder="Número telefónico"
+            mode="ios"
+            class="blackColor14Bold"
+            style="height: 20px; min-height: 20px"
+            inputmode="numeric"
+          >
+          </ion-input>
+          <div class="divider"></div>
+        </div>
+
+        <div class="row" style="margin: 10px; justify-content: space-between">
+          <div
+            (click)="showPhoneDialog=false;"
+            class="center smallButton"
+            style="background-color: var(--grayColor); margin-right: 10px"
+          >
+            <ion-text class="blackColor16Bold"> Cancelar </ion-text>
+          </div>
+          <div
+            (click)="showPhoneDialog=false; filnalPhoneNumber=phoneNumber"
+            class="center smallButton"
+            style="background-color: var(--yellowColor); margin-left: 10px"
+          >
+            <ion-text class="whiteColor16Bold"> Guardar </ion-text>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal
+    mode="md"
+    [isOpen]="showEmailDialog"
+    (didDismiss)="showEmailDialog=false"
+  >
+    <ng-template>
+      <div class="margin20" style="margin-top: 30px">
+        <ion-text
+          class="blackColor18Bold"
+          style="display: flex; justify-content: center"
+        >
+          Cambiar Email
+        </ion-text>
+        <div style="margin-top: 30px; margin-bottom: 20px">
+          <ion-input
+            [(ngModel)]="clientEmail"
+            name="email"
+            placeholder="Email"
+            mode="ios"
+            class="blackColor14Bold"
+            style="height: 20px; min-height: 20px"
+            inputmode="email"
+          >
+          </ion-input>
+          <div class="divider"></div>
+        </div>
+
+        <div class="row" style="margin: 10px; justify-content: space-between">
+          <div
+            (click)="showEmailDialog=false;"
+            class="center smallButton"
+            style="background-color:var(--grayColor); margin-right: 10px"
+          >
+            <ion-text class="blackColor16Bold"> Cancelar </ion-text>
+          </div>
+          <div
+            (click)="showEmailDialog=false; finalEmail=email"
+            class="center smallButton"
+            style="background-color: var(--yellowColor); margin-left: 10px"
+          >
+            <ion-text class="whiteColor16Bold"> Guardar </ion-text>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal
+    mode="md"
+    [isOpen]="showPasswordDialog"
+    (didDismiss)="showPasswordDialog=false"
+  >
+    <ng-template>
+      <div class="margin20" style="margin-top: 30px">
+        <ion-text
+          class="blackColor18Bold"
+          style="display: flex; justify-content: center"
+        >
+          Cambiar contraseña
+        </ion-text>
+        <div style="margin-top: 30px; margin-bottom: 20px">
+          <ion-input
+            placeholder="Contraseña Actual"
+            mode="ios"
+            class="blackColor14Bold"
+            style="height: 20px; min-height: 20px"
+            inputmode="clientPassword"
+            type="password"
+          >
+          </ion-input>
+          <div class="divider"></div>
+        </div>
+
+        <div style="margin-bottom: 20px">
+          <ion-input
+            [(ngModel)]="clientPassword"
+            name="password"
+            placeholder="Nueva Contraseña"
+            mode="ios"
+            class="blackColor14Bold"
+            style="height: 20px; min-height: 20px"
+            inputmode="password"
+            type="password"
+          >
+          </ion-input>
+          <div class="divider"></div>
+        </div>
+
+        <div style="margin-bottom: 20px">
+          <ion-input
+            placeholder="Confirmar Nueva Contraseña"
+            mode="ios"
+            class="blackColor14Bold"
+            style="height: 20px; min-height: 20px"
+            inputmode="clientPassword"
+            type="password"
+          >
+          </ion-input>
+          <div class="divider"></div>
+        </div>
+
+        <div class="row" style="margin: 10px; justify-content: space-between">
+          <div
+            (click)="showPasswordDialog=false;"
+            class="center smallButton"
+            style="background-color:var(--grayColor); margin-right: 10px"
+          >
+            <ion-text class="blackColor16Bold"> Cancelar </ion-text>
+          </div>
+          <div
+            (click)="showPasswordDialog=false; finalPassword=password"
+            class="center smallButton"
+            style="background-color: var(--yellowColor); margin-left: 10px"
+          >
+            <ion-text class="whiteColor16Bold"> Guardar </ion-text>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal
+    mode="md"
+    [isOpen]="showUrlDialog"
+    (didDismiss)="showUrlDialog=false"
+  >
+    <ng-template>
+      <div class="margin20" style="margin-top: 30px">
+        <ion-text
+          class="blackColor18Bold"
+          style="display: flex; justify-content: center"
+        >
+          Cambiar Dirección de TikTok
+        </ion-text>
+        <div style="margin-top: 30px; margin-bottom: 20px">
+          <ion-input
+            [(ngModel)]="clientTikTok"
+            name="url"
+            placeholder="Dirección de TikTok"
+            mode="ios"
+            class="blackColor14Bold"
+            style="height: 20px; min-height: 20px"
+          >
+          </ion-input>
+          <div class="divider"></div>
+        </div>
+
+        <div class="row" style="margin: 10px; justify-content: space-between">
+          <div
+            (click)="showUrlDialog=false;"
+            class="center smallButton"
+            style="background-color: var(--grayColor); margin-right: 10px"
+          >
+            <ion-text class="blackColor16Bold"> Cancelar </ion-text>
+          </div>
+          <div
+            (click)="showUrlDialog=false; finalUrl=url"
+            class="center smallButton"
+            style="background-color: var(--yellowColor); margin-left: 10px"
+          >
+            <ion-text class="whiteColor16Bold"> Guardar </ion-text>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </ion-modal>
+
+  <ion-action-sheet
+    color="yellowColor"
+    mode="ios"
+    class="my-custom-class"
+    trigger="open-action-sheet"
+    header="Seleccionar Medios"
+    [buttons]="actionSheetButtons"
+    style="color: #ff9800;"
+  ></ion-action-sheet>
+</ion-content>

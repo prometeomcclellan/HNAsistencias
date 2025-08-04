@@ -1,0 +1,156 @@
+<ion-header [translucent]="false">
+  <ion-toolbar id="profile-toolbar" color="primary" style="color: white;">
+    <div style="display: flex; justify-content: flex-end; padding: 20px 13px">
+      <ion-icon
+        (click)="goBack()"
+        name="arrow-back"
+        color="whiteColor"
+        style="font-size: 24px; position: absolute; left: 5px"
+      ></ion-icon>
+       <div color="whiteColor" style="position:absolute;left:10%;font-size:1.1rem;top:38%;">Poliza {{poliza}} - {{estado}}</div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content
+  color="whiteColorr"
+  [fullscreen]="true"
+  [scrollEvents]="true"
+  (ionScroll)="handleScroll($any($event))"
+>
+
+<ion-grid id="elePoliza" style="height: 100%; overflow-y: scroll; width: 100%; padding: 0; margin: 0;">
+      <ion-row>
+    <ion-accordion-group #accordionGroup id="accordionGroup" [multiple]="true" value="alwaysOpen" (ionChange)="preventClose($event)" class="ion-no-padding"
+      style="width:100%;margin:0">
+
+      <ion-accordion value="alwaysOpen"
+        style="margin:0;width:100%">
+          <ion-item slot="header">
+            <ion-label>Datos de Póliza</ion-label>
+          </ion-item>
+          <div class="ion-no-padding" slot="content">
+            <ion-card>
+          
+              <ion-card-subtitle style="margin-left: 0px;">
+                <ion-grid>
+                  <ion-row>
+                    
+                    <ion-col size="12">
+                      <ion-chip [style.color]=colorEstado>
+                        <ion-thumbnail id="avatarPoliza" style="filter: none;" class="dis-chip"> 
+                          <img [src]="polizaActual.Fotografia" alt="" style="width: 100px; height: 100px; max-width: 100px;border-radius: 15px;"
+                          onerror="this.src='../../assets/iconos/poliza.svg'">
+                          
+                        </ion-thumbnail>
+                        <ion-label>{{polizaActual.LbPlan}} </ion-label>
+                      </ion-chip>
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </ion-card-subtitle>
+
+              <ion-card-subtitle style="margin-left: 15px;margin-top: 1%;">
+                <ion-grid>
+                  <ion-row>
+                    <ion-col size="5"><strong> Certificado : </strong></ion-col>
+                    <ion-col size="7">{{polizaActual.Certificado}}</ion-col>
+                  </ion-row>
+                </ion-grid>
+              </ion-card-subtitle>
+
+              <ion-card-subtitle style="margin-left: 15px;margin-top: 1%;">
+                <ion-grid>
+                  <ion-row>
+                    <ion-col size="5"><strong> Fecha Inicio : </strong></ion-col>
+                    <ion-col size="7">{{polizaActual.FechaInicio}}</ion-col>
+                  </ion-row>
+                </ion-grid>
+              </ion-card-subtitle>
+
+              <ion-card-subtitle style="margin-left: 15px;margin-top: 1%;">
+                <ion-grid>
+                  <ion-row>
+                    <ion-col size="5"><strong> Fecha Inclusion : </strong></ion-col>
+                    <ion-col size="7">{{polizaActual.FechaInclusion}}</ion-col>
+                  </ion-row>
+                </ion-grid>
+              </ion-card-subtitle>
+
+              <ion-card-subtitle style="margin-left: 15px;margin-top: 1%;">
+                <ion-grid>
+                  <ion-row>
+                    <ion-col size="5"><strong> Fecha Expiracion : </strong></ion-col>
+                    <ion-col size="7">{{polizaActual.FechaExpiracion}}</ion-col>
+                  </ion-row>
+                </ion-grid>
+              </ion-card-subtitle>
+
+              <ion-card-subtitle style="margin-left: 15px;margin-top: 1%;">
+                <ion-grid>
+                  <ion-row>
+                    <ion-col size="5"><strong> Convenio : </strong></ion-col>
+                    <ion-col size="7">{{polizaActual.LbConvenio}}</ion-col>
+                  </ion-row>
+                </ion-grid>
+              </ion-card-subtitle>
+
+              <ion-card-subtitle style="margin-left: 15px;margin-top: 1%;">
+                <ion-grid>
+                  <ion-row>
+                    <ion-col size="5"><strong> Plan : </strong></ion-col>
+                    <ion-col size="7">{{polizaActual.LbPlan}}</ion-col>
+                  </ion-row>
+                </ion-grid>
+              </ion-card-subtitle>
+
+              <ion-card-subtitle style="margin-left: 15px;margin-top: 1%;">
+                <ion-grid>
+                  <ion-row>
+                    <ion-col size="5"><strong> Tipo Afiliado : </strong></ion-col>
+                    <ion-col size="7">{{polizaActual.LbTipoAfiliado}}</ion-col>
+                  </ion-row>
+                </ion-grid>
+              </ion-card-subtitle>
+
+              <ion-card-subtitle style="margin-left: 15px;margin-top: 1%;">
+                <ion-grid>
+                  <ion-row>
+                    <ion-col size="5"><strong> Tipo Contrato : </strong></ion-col>
+                    <ion-col size="7">{{polizaActual.LbTipoContrato}}</ion-col>
+                  </ion-row>
+                </ion-grid>
+              </ion-card-subtitle>
+
+              <ion-card-subtitle style="margin-left: 15px;margin-top: 1%;">
+                <ion-grid>
+                  <ion-row>
+                    <ion-col size="5"><strong> Poliza : </strong></ion-col>
+                    <ion-col size="7">{{polizaActual.Poliza}}</ion-col>
+                  </ion-row>
+                </ion-grid>
+              </ion-card-subtitle>
+
+              <ion-card-subtitle *ngIf="tipo=='2'" style="margin-top: 1%;">
+                <ion-grid>
+                  <ion-row>
+                    <ion-col size="2"></ion-col>
+                    <ion-col size="5">
+                      <!--ion-button size="small" (click)="abrirGaleria(2)" style="float: right;">Agregar Foto</!--ion-button -->
+                    </ion-col>
+                    <ion-col size="5">
+                      <ion-button size="small" (click)="seleccionarPoliza()" style="float: right;">Seleccionar Póliza</ion-button>
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+
+              </ion-card-subtitle>
+              
+            </ion-card>
+          </div>
+      </ion-accordion>
+    </ion-accordion-group>
+      </ion-row>
+</ion-grid>
+
+</ion-content>

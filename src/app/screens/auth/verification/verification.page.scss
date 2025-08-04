@@ -1,0 +1,59 @@
+ion-content::part(background) {
+  background: url("../../../../assets/images/bg.jpg") no-repeat center center /
+    cover;
+}
+
+.shadow::part(background) {
+  background: linear-gradient(
+    rgba(0, 0, 0, 0.1),
+    rgba(0, 0.1, 0, 0.7),
+    var(--blackColor)
+  );
+}
+
+::ng-deep .each_input:focus {
+  outline-style: solid;
+  outline-color: var(--yellowColor);
+  outline-width: 2px;
+  caret-color: var(--yellowColor);
+}
+
+.dialogWrapper {
+  background-color: var(--whiteColor);
+  padding: 20px;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+
+ion-chip{
+  float: right;
+    z-index: 999;
+    margin-right: 15px;
+    margin-top: 15px;
+    --background: #10069f;
+  --color: white;
+}
+
+.otp-ipad{
+  width: 70%;
+  position: absolute;
+  margin-left: 15%;
+}
+
+.otp{
+  width: 90%;
+  position: absolute;
+  margin-left: 5%;
+}
+
+.reset-counter{
+  margin: 20px;
+}
+
+.reset-counter-ipad{
+  margin: 20px;
+  margin-top: 200px;
+}

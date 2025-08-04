@@ -1,0 +1,959 @@
+
+<ion-header>
+  <ion-spinner color="primary" name="lines" *ngIf="isLoading == true"></ion-spinner>
+  <ion-footer id="spinFooter" *ngIf="isLoading == true"></ion-footer>
+  <ion-toolbar color="primary" mode="md">
+    <ion-buttons slot="start">
+      <ion-back-button (click)="Torval()" style="color: white;"></ion-back-button>
+      
+    </ion-buttons>
+    <ion-title>
+      <ion-grid>
+        <ion-row>
+          <ion-col size="4"></ion-col>
+          <ion-col size="4">Atención # {{idAtencion}}</ion-col>
+          <ion-col size="4"></ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-title>
+  </ion-toolbar>
+  <ion-grid id="timeIndicator" style="background:#7da1c4; height: 53px;padding: 0; display: none;">
+    <ion-row>
+      <ion-col size="12">
+        <ion-badge  color="tertiary" style="font-size: 1rem; padding: 1px; width: 100%; margin-left: 0%; border-radius: 0;text-align: left;">
+          Tiempo estimado de llegada :<br>
+          <div style="margin-top: 5px;">{{daTime}}</div>
+        </ion-badge>
+        <ion-icon name="close" style="position: absolute;right:1%;font-size: 1.5rem; color: white;" (click)="collapseTimeIndicator()"></ion-icon>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <div id="indicators">
+    <ion-icon src='../../assets/img/arrive0.svg' style="font-size: 1.5rem; position: absolute; top: 99%; left: 10px; background: #10069f; padding: 9px; border-radius: 50%;margin-top: 5px;" class="indicator"></ion-icon>
+    <ion-icon src='../../assets/img/arrive1.svg' style="font-size: 1.5rem; position: absolute; top: 99%; left: 60px; background: #10069f; padding: 9px; border-radius: 50%;margin-top: 5px;" class="indicator"></ion-icon>
+    <ion-icon src='../../assets/img/arrive2.svg' style="font-size: 1.5rem; position: absolute; top: 99%; left: 110px; background: #10069f; padding: 9px; border-radius: 50%;margin-top: 5px;" class="indicator"></ion-icon>
+    <ion-icon src='../../assets/img/arrive3.svg' style="font-size: 1.5rem; position: absolute; top: 99%; left: 160px; background: #10069f; padding: 9px; border-radius: 50%;margin-top: 5px;" class="indicator"></ion-icon>
+  </div>
+  
+  <ion-icon id="timeButton" name="timer" color="primary" 
+  style="font-size: 3rem; position: absolute; right: 0; top: 100%;"
+  (click)="showTimeIndicator()"></ion-icon>
+</ion-header>
+
+<ion-content id="expedienteContent"  style="--background:transparent" #page>
+  <capacitor-google-map id="mapExpediente" #mapExpediente (mapClick)="'addMapMarker($event)'"></capacitor-google-map>
+ 
+</ion-content>
+<ion-content id="mapaContent" style="--background: transparent;display: none;">
+  <ion-grid fixed style="overflow: hidden;">
+    <ion-row>
+      <ion-fab style="position: fixed;margin-bottom: 190px;" vertical="bottom" horizontal="end">
+        <ion-fab-button (click)="centroDeImpresion()">
+          <ion-icon name="print"></ion-icon>
+        </ion-fab-button>
+      </ion-fab>
+      <ion-fab style="position: fixed;margin-bottom: 120px;" vertical="bottom" horizontal="end">
+        <ion-fab-button (click)="createMap()">
+          <ion-icon name="location"></ion-icon>
+        </ion-fab-button>
+      </ion-fab>
+
+      <ion-fab style="position: fixed;margin-bottom: 50px;" vertical="bottom" horizontal="end">
+        <ion-fab-button (click)="getCambiarEstado(8)">
+          <ion-icon name="checkmark-outline"></ion-icon>
+        </ion-fab-button>
+      </ion-fab>
+    </ion-row>
+  </ion-grid>
+  </ion-content>
+
+  <ion-footer id="mapFooter" slot="fixed" style="bottom: 0;left:0;height:80px; background: white;display: none;">
+    
+    <ion-grid *ngIf="esClienteCompleto == true && esAjustadorCompleto == true && isTrack == false">
+      <ion-row>
+        <ion-col size="3"></ion-col>
+        <ion-col size="6" *ngIf="esClienteCompleto == true && esAjustadorCompleto == true">
+
+          <ion-button class="option-button" style="position: fixed;bottom:0%;left:3%;width: 240px;color: gray;height: 69px;" (click)="grua()">
+            <img id="gruaIcon" label="Llamar Grua" slot="start" name="star" style="width: 50px; height:50px; color: #737373;" src="../../assets/img/camion-grua-1.gif" alt="search" />
+            Llamar Grua
+          </ion-button>
+          <ion-button class="option-button" style="position: fixed;bottom:0%;left:20.5%;width: 240px;color: gray;height: 69px;" (click)="goPrinter()">
+            <img id="gruaIcon" label="Llamar Grua" slot="start" name="star" style="width: 50px; height:50px; color: #737373;" src="../../assets/img/impresora-1.gif" alt="search" />
+                      Impresiones
+          </ion-button>
+
+          <ion-button class="option-button" style="position: fixed;bottom:0%;left:40.25%;width: 240px;color: gray;height: 69px;" (click)="goCulpable()">
+            <img id="adeudaIcon" label="Ir a Adeuda" slot="start" name="star" style="width: 50px; height:50px; color: #737373;" src="../../assets/img/adeuda1.gif" alt="search" />
+                        Acuerdo Deuda
+          </ion-button>
+
+          <ion-button class="option-button" style="position: fixed;bottom:0%;left:58.25%;width: 240px;color: gray;height: 69px;" (click)="goBeneficiario()">
+            <img id="adeudaIcon" label="Ir a Adeuda" slot="start" name="star" style="width: 50px; height:50px; color: #737373;" src="../../assets/img/finiquito.gif" alt="search" />
+                        Finiquito
+          </ion-button>
+
+          <ion-button class="option-button" style="position: fixed;bottom:0%;left:78%;width: 240px;color: gray;height: 69px;" (click)="goFotos()">
+            <img id="adeudaIcon" label="Ir a Adeuda" slot="start" name="star" style="width: 50px; height:50px; color: #737373;" src="../../assets/img/frente-de-la-camara.gif" alt="search" />
+                        Imagen/Video
+          </ion-button>
+        </ion-col>
+        <ion-col size="3"></ion-col>
+      </ion-row>
+    </ion-grid>
+    
+    <div id="fabsContainer" *ngIf="esClienteCompleto == false || esAjustadorCompleto == false">
+    <ion-fab *ngIf="isArrived == true" style="position: fixed;margin-right: 18%;" vertical="bottom" horizontal="end">
+      <ion-fab-button id="open-modal-coordenadas-no" (click)="trackON();">
+        <ion-icon style="font-size: 3rem;" name="checkmark"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+
+    <ion-fab id="buttonGoIndicadores" style="position: fixed; margin-right: 51%; display: none;" vertical="bottom" horizontal="end">
+      <ion-fab-button (click)="openModalIndicators()">
+        <ion-icon style="font-size: 2rem; color: white;" [src]=fabIcon></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+
+    <ion-fab style="position: fixed; margin-right: 34%;" vertical="bottom" horizontal="end">
+      <ion-fab-button [hidden]="isGruaPan == true" id="open-modal-info-no" (click)="openModalAlertAccept(elColorEstado)">
+        <ion-icon style="font-size: 2rem;" src="../../assets/img/confirmacion.svg"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+
+    <ion-fab style="position: fixed; margin-right: 17%;" vertical="bottom" horizontal="end">
+      <ion-fab-button [hidden]="isGruaPan == true" id="open-modal-info-no" (click)="isGruaPan = true; handlePan(1)">
+        <ion-icon style="font-size: 2rem;" src="../../assets/img/mapa-vial-2.svg"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button [hidden]="isGruaPan == false" id="open-modal-info-n" (click)="isGruaPan = false; handlePan(2)"
+      style="display: none;">
+        <ion-icon style="font-size: 2rem;" src="../../assets/img/zoom-de-la-camara.svg"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+
+    <ion-fab style="position: fixed;" vertical="bottom" horizontal="end">
+      <ion-fab-button id="open-modal-info" (click)="openModalInfo()">
+        <ion-icon style="font-size: 3rem;" name="alert-outline"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+
+    <ion-fab style="position: fixed;" vertical="bottom" horizontal="start">
+      <ion-fab-button (click)="goBack()">
+        <ion-icon name="return-up-back"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+
+  </div>
+  </ion-footer>
+
+  
+
+<ion-modal class="modal" [isOpen]="asignacion">
+  <ng-template>
+    <ion-content>
+      <ion-list-header style="text-align: center; align-items: center; margin: 0px;">
+        <ion-label class="text-size-lg" style="margin:0px;">Selecione un nuevo ajustador</ion-label>
+      </ion-list-header>
+      <ion-list lines="none" style="overflow-y:scroll; max-height:78%;">
+        <ion-radio-group [(ngModel)]="idAgente">
+          
+          <ion-item lines="none" *ngFor="let item of ajustadores" >
+            <ion-label>{{item.AgenteNombre| titlecase}}</ion-label>
+            <ion-radio value={{item.IdAjustador| titlecase}}></ion-radio>
+          </ion-item>
+        </ion-radio-group>
+
+       
+      </ion-list>
+      <ion-row style="bottom: 2px; position:absolute; width:100%;">
+        <ion-col size="6">
+          <ion-button style="color: white;" expand="block" shape="round"  (click)="asignacion = false" >
+           Cancelar
+          </ion-button>
+        </ion-col>
+        <ion-col size="6">
+          <ion-button style="color: white;"  expand="block" shape="round" (click)="reasignarAjustador()">
+            Reasignar
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+
+<ion-modal [isOpen]="openModal == true" [hidden]="openModal == false" #modal trigger="open-modal" [initialBreakpoint]="0.75" [breakpoints]="[0, 0.25, 0.5, 0.95]"
+>
+  <ng-template>
+    <ion-content>
+      <ion-toolbar>Opciones Disponibles</ion-toolbar>
+      <ion-list>
+        <ion-item-divider>
+          <ion-label> Servicios </ion-label>
+        </ion-item-divider>
+
+        <ion-item (click)="grua()">
+          <ion-avatar slot="start">
+            <ion-icon style="font-size: 3rem;" src="../../assets/img/wheeled-crane.svg"></ion-icon>
+          </ion-avatar>
+          <ion-label>
+            <h2>Solicitar Grua</h2>
+            <p>Asistencia Inmediata</p>
+          </ion-label>
+        </ion-item>
+
+        <!--Bypass-->
+        <br>
+        <ion-item-divider>
+          <ion-label> Formularios </ion-label>
+        </ion-item-divider>
+
+        <ion-item id="step1" *ngIf="esClienteCompleto == true" disabled>
+          <ion-avatar slot="start">
+            <ion-icon style="font-size: 2.8rem;" name="person-add-outline"></ion-icon>
+          </ion-avatar>
+          <ion-grid>
+            <ion-row>
+              <ion-col size="6">
+                <ion-label>
+                  <h2>Formulario Cliente</h2>
+                  <p>Solicitante del Servicio</p>
+                </ion-label>
+              </ion-col>
+              <ion-col size="6" style="background: #44eba8;color: white;font-size: 1.5rem;font-weight: bold;text-align: center;padding-top: 10px;">
+                ENVIADO
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+
+        </ion-item>
+        <ion-item id="step1" *ngIf="esClienteCompleto == false" (click)="goCliente()">
+          <ion-avatar slot="start">
+            <ion-icon style="font-size: 2.8rem;" name="person-add-outline"></ion-icon>
+          </ion-avatar>
+          <ion-grid>
+            <ion-row>
+              <ion-col size="6">
+                <ion-label>
+                  <h2>Formulario Cliente</h2>
+                  <p>Solicitante del Servicio</p>
+                </ion-label>
+              </ion-col>
+              <ion-col size="6" style="background: #eb445a;color: white;font-size: 1.5rem;font-weight: bold;text-align: center;padding-top: 10px;">
+                PENDIENTE
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-item>
+
+        <ion-item id="step2" *ngIf="esClienteCompleto == false" disabled>
+          <ion-avatar slot="start">
+            <ion-icon style="font-size: 2.8rem;" name="construct-outline"></ion-icon>
+          </ion-avatar>
+          <ion-grid>
+            <ion-row>
+              <ion-col size="6">
+                <ion-label>
+                  <h2>Formulario Ajustador</h2>
+                  <p>Servicios Disponibles</p>
+                </ion-label>
+              </ion-col>
+              <ion-col size="6">
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-item>
+        <ion-item id="step2" *ngIf="esClienteCompleto == true" (click)="ajustadorHn()">
+          <ion-avatar slot="start">
+            <ion-icon style="font-size: 2.8rem;" name="construct-outline"></ion-icon>
+          </ion-avatar>
+          <ion-label>
+            <h2>Formulario Ajustador</h2>
+            <p>Servicios Disponibles</p>
+          </ion-label>
+        </ion-item>
+        
+        <ion-item id="step2" *ngIf="esClienteCompleto == false" disabled>
+          <ion-avatar slot="start">
+            <ion-icon style="font-size: 2.8rem;" name="wallet"></ion-icon>
+          </ion-avatar>
+          <ion-grid>
+            <ion-row>
+              <ion-col size="6">
+                <ion-label>
+                  <h2>Formulario De Culpable</h2>
+                  <p>Acuerdo de Deuda y de Responsabilidad</p>
+                </ion-label>
+              </ion-col>
+              <ion-col size="6">
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-item>
+        <ion-item id="step2" *ngIf="esClienteCompleto == true && esAjustadorCompleto == true" (click)="goCulpable()">
+          <ion-avatar slot="start">
+            <ion-icon style="font-size: 2.8rem;" name="wallet"></ion-icon>
+          </ion-avatar>
+          <ion-label>
+            <h2>Formulario De Culpable</h2>
+            <p>Acuerdo de Deuda y de Responsabilidad</p>
+          </ion-label>
+        </ion-item>
+
+        <ion-item id="step2" *ngIf="esClienteCompleto == false || esAjustadorCompleto == false" disabled>
+          <ion-avatar slot="start">
+            <ion-icon style="font-size: 2.8rem;" name="golf"></ion-icon>
+          </ion-avatar>
+          <ion-grid>
+            <ion-row>
+              <ion-col size="6">
+                <ion-label>
+                  <h2>Formulario De Finiquito</h2>
+                  <p>Para Asegurado, Beneficiario o Tercero</p>
+                </ion-label>
+              </ion-col>
+              <ion-col size="6">
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-item>
+        <ion-item id="step2" *ngIf="esClienteCompleto == true && esAjustadorCompleto == true" (click)="goBeneficiario()">
+          <ion-avatar slot="start">
+            <ion-icon style="font-size: 2.8rem;" name="golf"></ion-icon>
+          </ion-avatar>
+          <ion-label>
+            <h2>Formulario De Finiquito</h2>
+            <p>Para Asegurado, Beneficiario o Tercero</p>
+          </ion-label>
+        </ion-item>
+
+        <ion-item>
+        </ion-item>
+      </ion-list>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+
+<ion-modal id="modalInfo" #modalInfo trigger="open-modal-people" [presentingElement]="page" [backdropDismiss]=true [initialBreakpoint]="1" [breakpoints]="[0, 0.25, 0.5, 0.75, 1]"
+class="info-modal" style="overflow-y: scroll;width:100%">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        
+        
+        <ion-buttons slot="start">
+          <ion-fab slot="start" style="background: transparent;">
+            <ion-fab-button id="botonCerrarModal" (click)="cerrarModal()">
+              <ion-icon style="font-size: 2rem; color: aliceblue;" name="chevron-down"></ion-icon>
+            </ion-fab-button>
+          </ion-fab>
+        </ion-buttons>
+        <ion-title slot="end">Atención # {{idAtencion}}</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content id="ele" class="ion-padding" style="overflow-y: scroll;">
+      <ion-grid id="someGrid">
+        <ion-row>
+          <ion-accordion-group *ngFor="let item of expediente">
+            <ion-accordion class="acordion" value="first" style="padding: 0;margin: 0; width: 100%;">
+              <ion-item slot="header">
+                <ion-label>Contraparte</ion-label>
+              </ion-item>
+              <div class="ion-no-padding" slot="content">
+                <ion-grid style="width: 100%;">
+                  <ion-row>
+                    <ion-col size="12">
+                      <ion-label color="primary">Nombre del conductor(a)</ion-label>
+                      <ion-input type="text" [(ngModel)]="culpable.NombreCulpable" (ionChange)="entraNombreCulpable($event)" class="contraparte-nombre"></ion-input>
+                    </ion-col>
+                    <ion-col size="12">
+                      <ion-label color="primary">Placa</ion-label>
+                      <ion-input type="text" [(ngModel)]="culpable.NoPlacaCulpable" class="contraparte-dato"></ion-input>
+                    </ion-col>
+                    <ion-col size="12">
+                      <ion-label color="primary">Marca</ion-label>
+                      <ion-select (ionChange)="seleccionarMarcaCulpable($event)" [(ngModel)]="culpable.MarcaCulpable" multiple="false" 
+                      style="border: 1px solid lightgray;font-size:1rem;border-radius:15px;">
+                        <ion-select-option *ngFor="let marca of marcasVehiculos"  [value]="marca.id">{{marca.nombre}}
+                        </ion-select-option>
+                      </ion-select>
+                    </ion-col>
+                    <ion-col size="12">
+                      <ion-label color="primary">Modelo</ion-label>
+                      <ion-select [(ngModel)]="culpable.ModeloCulpable" multiple="false" (ionChange)="seleccionarModeloCulpable($event)"
+                      style="border: 1px solid lightgray;font-size:1rem;border-radius:15px;">
+                        <ion-select-option *ngFor="let modelo of modelosMarca"  [value]="modelo">{{modelo}}
+                        </ion-select-option>
+                      </ion-select>
+                    </ion-col>
+                    <ion-col size="6">
+                      <ion-label color="primary">Color</ion-label>
+                      <ion-input type="text" [(ngModel)]="culpable.Color" (ionChange)="entraColorCulpable($event)" class="contraparte-dato"></ion-input>
+                    </ion-col>
+                    <ion-col size="6">
+                      <ion-label color="primary">Año</ion-label>
+                      <ion-input type="number" maxlength="4" [(ngModel)]="culpable.AnioCulpable" class="contraparte-dato"></ion-input>
+                    </ion-col>
+                    <ion-col size="12">
+                      <ion-label color="primary">Tipo de Vehículo</ion-label>
+                      <ion-select (ionChange)="seleccionarTipoChasisCulpable($event);" [(ngModel)]="culpable.TipoChasis" multiple="false" 
+                      style="border: 1px solid lightgray;font-size:1rem;border-radius:15px;">
+                        <ion-select-option *ngFor="let tipo of chasisTipo"  [value]="tipo.id">{{tipo.nombre}}
+                        </ion-select-option>
+                      </ion-select>
+                    </ion-col>
+                    <ion-col size="12">
+                      <ion-label color="primary">Chasis</ion-label>
+                      <ion-input type="text" [(ngModel)]="culpable.Chasis" class="contraparte-dato"></ion-input>
+                    </ion-col>
+                    <ion-col size="12">
+                      <ion-label color="primary">motor</ion-label>
+                      <ion-input type="text" [(ngModel)]="culpable.MotorNoCulpable" class="contraparte-dato"></ion-input>
+                    </ion-col>
+                    <ion-col size="12">
+                      <ion-label color="primary">Uso</ion-label>
+                      <ion-select [(ngModel)]="culpable.Uso" multiple="false"
+                      style="border: 1px solid lightgray;font-size:1rem;border-radius:15px;">
+                        <ion-select-option [value]="1">Personal </ion-select-option>
+                        <ion-select-option [value]="2">Comercial </ion-select-option>
+                      </ion-select>
+                    </ion-col>
+                  </ion-row>
+                  
+                </ion-grid>
+                <ion-grid>
+                  <ion-row>
+                    <ion-col offset="6" size="6" style="padding-top: 5%;">
+                      <ion-button class="ruta" style="float: right;" (click)="guardaContraparte()">
+                        Guardar Contraparte
+                      </ion-button>
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </div>
+            </ion-accordion>
+
+            <ion-accordion class="acordion" value="second">
+              <ion-item slot="header">
+                <ion-label>Acompañantes</ion-label>
+              </ion-item>
+              <div class="ion-no-padding" slot="content">
+                <ion-grid style="width: 100%;padding: 0;margin: 0;">
+                  <ion-col size="12" class="ion-no-padding">
+                    <ion-button style="color: white; width: 100%;" color="primary" shape="round"  (click)="personaModal(1)">
+                      Agregar Acompañante
+                    </ion-button><br>
+                    <ion-list>
+                      <ion-item lines="none">
+                        </ion-item>
+                        <ion-item *ngFor="let item of acompaniante; let i = index " >
+                          <ion-icon style="color: red;" (click)="deletePersona(i, item.TipoPersona)" slot="start" name="trash"></ion-icon>
+                          <ion-label (click)="editPersona(i, item.TipoPersona)">{{item.Nombre}}</ion-label>
+                          <ion-icon (click)="editPersona(i, item.TipoPersona)" slot="end" style="color: #0090d0;" name="create"></ion-icon>
+                        </ion-item>
+                    </ion-list>
+                  </ion-col>
+                </ion-grid>
+                <ion-grid>
+                  <ion-row>
+                    <ion-col offset="6" size="6" style="padding-top: 5%;">
+                      <ion-button class="ruta" style="float: right;" (click)="guardarTerceros(1)">
+                        Guardar Acompañantes
+                      </ion-button>
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </div>
+              
+            </ion-accordion>
+
+            <ion-accordion class="acordion" value="third">
+              <ion-item slot="header">
+                <ion-label>Testigos</ion-label>
+              </ion-item>
+              <div class="ion-no-padding" slot="content">
+                <ion-grid style="width: 100%;padding: 0;margin: 0;">
+                  <ion-col size="12" class="ion-no-padding">
+                    <ion-button style="color: white; width: 100%;" color="primary" shape="round"  (click)="personaModal(2)">
+                      Agregar Testigos
+                    </ion-button><br>
+                    <ion-list [inset]="true">
+                      <ion-item *ngFor="let item of testigos; let i = index " >
+                        <ion-icon style="color: red;" (click)="deletePersona(i, item.TipoPersona)" slot="start" name="trash"></ion-icon>
+                        <ion-label (click)="editPersona(i, item.TipoPersona)">{{item.Nombre}}</ion-label>
+                        <ion-icon (click)="editPersona(i, item.TipoPersona)" slot="end" style="color: #0090d0; "name="create"></ion-icon>
+                      </ion-item>
+                    </ion-list>
+                  </ion-col>
+                </ion-grid>
+                <ion-grid>
+                  <ion-row>
+                    <ion-col offset="6" size="6" style="padding-top: 5%;">
+                      <ion-button class="ruta" style="float: right;" (click)="guardarTerceros(2)">
+                        Guardar Testigos
+                      </ion-button>
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </div>
+              
+            </ion-accordion>
+
+
+            <ion-accordion class="acordion" value="fourth">
+              <ion-item slot="header">
+                <ion-label>Lesionados</ion-label>
+              </ion-item>
+              <div class="ion-no-padding" slot="content">
+                <ion-grid style="width: 100%;padding: 0;margin: 0;">
+                  <ion-col id="segmentCompany" size="12" class="ion-no-padding">
+                    <ion-button style="color: white; width: 100%;" color="primary" shape="round"  (click)="personaModal(3)">
+                      Agregar Lesionados
+                    </ion-button><br>
+                    <ion-list [inset]="true">
+                      <ion-item *ngFor="let item of lesionados; let i = index ">
+                        <ion-icon style="color: red;" (click)="deletePersona(i, item.TipoPersona)" slot="start" name="trash"></ion-icon>
+                        <ion-label (click)="editPersona(i, item.TipoPersona)">{{item.Nombre}}</ion-label>
+                        <ion-icon (click)="editPersona(i, item.TipoPersona)" slot="end" style="color: #0090d0; "name="create"></ion-icon>
+                      </ion-item>
+                      <ion-item>
+                        <ion-grid style="width: 100%;">
+                          <ion-row>
+                            <ion-col  size="12">
+                              <ion-label class="text-size-sm" position="absolute">
+                                Qué tipo de lesiones?</ion-label>
+                               <ion-input type="text" [(ngModel)]="elExpediente.LesionesDescripcion"></ion-input>
+                            </ion-col>
+                            <ion-col  size="12">
+                              <ion-label class="text-size-sm" position="absolute">
+                                En qué hospital?</ion-label>
+                               <ion-input type="text" [(ngModel)]="elExpediente.Hospital"></ion-input>
+                            </ion-col>
+                          </ion-row>
+                        </ion-grid>
+                      </ion-item>
+                    </ion-list>
+                  </ion-col>
+                </ion-grid>
+                <ion-grid>
+                  <ion-row>
+                    <ion-col offset="6" size="6" style="padding-top: 5%;">
+                      <ion-button class="ruta" style="float: right;" (click)="guardarTerceros(3)">
+                        Guardar Lesionados
+                      </ion-button>
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </div>
+              
+            </ion-accordion>
+
+            <ion-accordion class="acordion" value="fifth">
+              <ion-item slot="header">
+                <ion-label>Daños a Terceros</ion-label>
+              </ion-item>
+              <div class="ion-no-padding" slot="content">
+                <ion-grid style="width: 100%;padding: 0;margin: 0;">
+                  <ion-col id="segmentCompany" size="12" class="ion-no-padding">
+                    <ion-button style="color: white; width: 100%;" color="primary" shape="round"  (click)="openModalPropiedad()">
+                      Agregar Tercero
+                    </ion-button><br>
+                    <ion-list [inset]="true">
+                      <ion-item *ngFor="let item of propiedadesprivadas; let i = index " >
+                        <ion-icon style="color: red;" (click)="deletePropiedad(i)" slot="start" name="trash"></ion-icon>
+                        <ion-label (click)="editPropiedad(i)">{{item.BienAfectado}}</ion-label>
+                        <ion-icon (click)="editPropiedad(i)" slot="end" style="color: #0090d0;" name="create"></ion-icon>
+                      </ion-item>
+                    </ion-list>
+                  </ion-col>
+                </ion-grid>
+              </div>
+              
+            </ion-accordion>
+
+            <ion-accordion class="acordion" value="sixth" style="padding: 0;margin: 0; width: 100%;">
+              <ion-item slot="header">
+                <ion-label>Taller</ion-label>
+              </ion-item>
+              <div class="ion-no-padding" slot="content">
+                <ion-grid>
+                  <ion-row size="12" style="color: rgb(0, 124, 220);font-size:1rem;">
+                    Si el vehículo se encuentra en un taller, seleccione uno.
+                  </ion-row>
+                  <ion-row>
+                    
+                    <ion-col size="12">
+                      <ion-select #tallerSelect [(ngModel)]="TallerMecanicoId" multiple="false" 
+                      style="font-size: 1rem;border: 1px solid lightgray; border-radius: 15px;" (ionChange)="entraTaller($event)">
+                        <ion-select-option *ngFor="let taller of talleresFiltrados" [value]="taller.Id">
+                          <strong> {{taller.NombreTaller}} </strong>, Categoría {{taller.Categoria}}
+                        </ion-select-option>
+                      </ion-select>
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </div>
+            </ion-accordion>
+
+            <ion-accordion class="acordion" value="seventh" style="padding: 0;margin: 0; width: 100%;">
+              <ion-item slot="header">
+                <ion-label>Reporte de Inspección</ion-label>
+              </ion-item>
+              <div class="ion-no-padding" slot="content">
+                <ion-grid style="width: 100%;">
+                  <ion-row>
+                    <ion-col size="12">
+                      <ion-label color="primary">Valor Recupera</ion-label>
+                      <ion-input type="text" [(ngModel)]="valorReserva" class="contraparte-nombre" (ionChange)="convertCurrency(valorReserva)" maxlength="20"></ion-input>
+                    </ion-col>
+                    <ion-col size="12">
+                      <ion-label color="primary">Detalle</ion-label>
+                      <div class="ion-no-padding">
+                        <ion-textarea label="Solid textarea" labelPlacement="floating" fill="solid" placeholder="Detalle de inspección" class="custom"
+                        rows="6" [(ngModel)]="detalleInspeccion"></ion-textarea>
+                        <br />
+                      </div>
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+                <ion-grid>
+                  <ion-row>
+                    <ion-col offset="6" size="6" style="padding-top: 5%;">
+                      <ion-button class="ruta" style="float: right;" (click)="guardarReporte()">
+                        Guardar Reporte
+                      </ion-button>
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </div>
+            </ion-accordion>
+
+          </ion-accordion-group>
+        </ion-row>
+      </ion-grid>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+<ion-button id="open-modal-info-arrival" expand="block" hidden style="display: none;">Arrival</ion-button>
+<ion-modal id="modalInfoArrival" #modalInfoArrival trigger="open-modal-info-arrival" [presentingElement]="page" [backdropDismiss]=true [initialBreakpoint]="1" [breakpoints]="[0, 0.25, 0.5, 0.75, 1]"
+class="info-modal" style="overflow-y: scroll;width:100%">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="primary">
+        
+        
+        <ion-buttons slot="start">
+          <ion-fab slot="start" style="background: transparent;box-shadow: none; border: none;">
+            <ion-fab-button id="botonCerrarModal" (click)="cerrarModal()">
+              <ion-icon style="font-size: 2rem; color: aliceblue;" name="chevron-down"></ion-icon>
+            </ion-fab-button>
+          </ion-fab>
+        </ion-buttons>
+        <ion-title slot="end">Atención # {{idAtencion}}</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content id="ele" class="ion-no-padding" style="overflow-y: scroll;">
+      <ion-grid id="mapGrid">
+        <ion-row>
+          <ion-accordion-group *ngFor="let item of expediente">
+            <ion-accordion class="acordion-arrival" value="first">
+              <ion-item slot="header">
+                <ion-label>Llegó a su destino?</ion-label>
+              </ion-item>
+              <div class="ion-padding" slot="content">
+                <ion-grid>
+                  <ion-row>
+                    <ion-col size="12">
+                      <ion-list>
+                        <ion-item>
+                          <ion-select placeholder="Identificador tipo" (ionChange)="selectMarkType($event)">
+                            <div slot="label">Identificador<ion-text color="danger">(Requerido)</ion-text></div>
+                            <ion-select-option *ngFor="let type of markerType"  [value]="type.tipo">{{type.tipo}}</ion-select-option>
+                          </ion-select>
+                        </ion-item>
+                      </ion-list>
+                    </ion-col>
+                    <ion-col size="3"></ion-col>
+                    <ion-col size="2">
+                      <ion-input #counter1 [maskito]="counterMask" type="number" [maskitoElement]="predicate" fill="outline" placeholder="0" style="border:1px solid lightgray;text-align: center;"
+                      (ionChange)="handleCounters(1, counter2, counter1.value)" class="counter-input"></ion-input>
+                    </ion-col>
+                    <ion-col size="2">
+                      <ion-input #counter2 [maskito]="counterMask" type="number" [maskitoElement]="predicate" fill="outline" placeholder="0" style="border:1px solid lightgray;text-align: center;"
+                      (ionChange)="handleCounters(2, counter3, counter2.value)" class="counter-input"></ion-input>
+                    </ion-col>
+                    <ion-col size="2">
+                      <ion-input #counter3 [maskito]="counterMask" type="number" [maskitoElement]="predicate" fill="outline" placeholder="0" style="border:1px solid lightgray;text-align: center;"
+                      (ionChange)="handleCounters(3, counter1, counter3.value)" class="counter-input"></ion-input>
+                    </ion-col>
+                    <ion-col size="3"></ion-col>
+                  </ion-row>
+                  
+                </ion-grid>
+                <ion-grid>
+                  <ion-row>
+                    <ion-col size="12">
+                      <ion-badge color="warning" style="padding:10px;text-align: left;width: 100%;">
+                        Por favor ingrese los últimos <br> 3 dígitos de la cédula, <br>
+                        RTN, Pasaporte, o placa del <br> vehículo del solicitante.
+                      </ion-badge>
+                    </ion-col>
+                  </ion-row>
+                  <ion-row>
+                    <ion-col size="6"></ion-col>
+                    <ion-col size="6" (click)="marcarArribo()" style="background: #10069f;border-bottom-right-radius: 9px;border-top-left-radius: 9px;height: 60px;">
+                      <ion-grid>
+                        <ion-row>
+                          <ion-col size="12">
+                            <ion-card-subtitle style="text-align: right; color: white; margin-right: 13px;">
+                              <ion-label><strong>Marcar</strong></ion-label>
+                            </ion-card-subtitle>
+                          </ion-col>
+                        </ion-row>
+                      </ion-grid>
+                      
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </div>
+              
+            </ion-accordion>
+          </ion-accordion-group>
+        </ion-row>
+        
+      </ion-grid>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+<ion-modal id="modalGrua" #modalGrua trigger="open-modal-grua" [presentingElement]="page" [backdropDismiss]=true [initialBreakpoint]="1" [breakpoints]="[0, 0.25, 0.5, 0.75, 1]"
+class="info-modal" style="overflow-y: scroll;width:100%">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        
+        
+        <ion-buttons slot="start">
+          <ion-fab slot="start" style="background: transparent;">
+            <ion-fab-button id="botonCerrarModal" (click)="cerrarModal()">
+              <ion-icon style="font-size: 2rem; color: aliceblue;" name="chevron-down"></ion-icon>
+            </ion-fab-button>
+          </ion-fab>
+        </ion-buttons>
+        <ion-title slot="end">Atención # {{idAtencion}}</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding">
+      <ion-grid *ngIf="isTypeSelected==true" id="gruasListType">
+        <ion-row>
+          <ion-col size="2">
+            <ion-button class="close-search" style="float: right ;" (click)="isTypeSelected=false">
+              <ion-icon name="return-up-back"></ion-icon>
+            </ion-button>
+          </ion-col>
+          <ion-col size="10"></ion-col>
+        </ion-row>
+        <ion-card style="height: auto;width: 100%;margin: 0;">
+          <ion-card-header>
+            <ion-card-title>Gruas Disponibles</ion-card-title>
+            <ion-card-subtitle>Tipo {{gruaTipoNombre}}</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-list>
+              <ion-item *ngFor="let grua of tipoGruaList">
+                <ion-thumbnail slot="start">
+                  <img src={{grua.fotografiaUnidad}} />
+                </ion-thumbnail>
+                <ion-label>{{grua.nombreUnidad}}</ion-label>
+              </ion-item>
+        
+              
+            </ion-list>
+          </ion-card-content>
+        </ion-card>
+      </ion-grid>
+      <ion-grid *ngIf="isTypeSelected==false" id="gruasGrid">
+        <ion-row>
+          <ion-label class="text-size-lg" style="padding-left: 5px;">
+            <ion-badge>
+              Servicios Disponibles
+            </ion-badge>
+          </ion-label>
+        </ion-row>
+        
+        <ion-row  *ngFor="let item of expediente">
+          <ion-col size="12">
+            <ion-list>
+              <ion-item *ngFor="let servicio of serviciosGrua" (click)="selectGruasListType(servicioId.value)">
+                <input #servicioId [value]="servicio.servicioId" hidden>
+                <ion-thumbnail slot="start">
+                  <img src={{servicio.icono}} />
+                </ion-thumbnail>
+                <ion-label>{{servicio.servicio}}</ion-label>
+              </ion-item>
+            </ion-list>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+<ion-modal class="persona" [isOpen]="showPersona">
+  <ng-template>
+    <ion-content>
+      <ion-grid fixed>
+        <ion-row>
+          <!-- Datos del tercero -->  
+          <ion-col size="12">
+            <ion-item  lines="none" style="--background: rgb(0, 124, 220);" class="ion-no-padding  input">
+              <ion-label class="text-size-lg" style="color: white; padding-left: 5px;">Datos {{personaTipo}} </ion-label>
+            </ion-item>
+            <ion-item  class="ion-no-padding transparent input">
+              <ion-grid>
+                <ion-row size="12" style="color: rgb(0, 124, 220);font-size:1rem;">
+                  Nombre
+                    </ion-row>
+                <ion-row>
+                  <ion-col size="12">
+                    <ion-input type="text" [(ngModel)]="persona.Nombre"></ion-input>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+              
+            </ion-item>
+            <ion-item  class="ion-no-padding transparent input">
+              <ion-grid>
+                <ion-row size="12" style="color: rgb(0, 124, 220);font-size:1rem;">
+                  Teléfono
+                    </ion-row>
+                <ion-row>
+                  <ion-col size="12">
+                    <ion-input type="number" [(ngModel)]="persona.Telefono"></ion-input>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+            </ion-item>
+            <ion-item  class="ion-no-padding transparent input">
+              <ion-grid>
+                <ion-row size="12" style="color: rgb(0, 124, 220);font-size:1rem;">
+                  Dirección
+                    </ion-row>
+                <ion-row>
+                  <ion-col size="12">
+                    <ion-input type="text" [(ngModel)]="persona.Direccion"></ion-input>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+            </ion-item>
+          </ion-col>
+
+          <ion-grid>
+            <ion-row>
+              <ion-col size="6">
+                <ion-button style="color: rgb(0, 124, 220);background: white;" (click)="showPersona = false" expand="block" shape="round" fill="outline">
+                  Cancelar
+                </ion-button>
+              </ion-col>
+              <ion-col size="6" *ngIf="guardar">
+                <ion-button style="color: white;" (click)="addPersona()" expand="block" shape="round">
+                  Agregar
+                </ion-button>
+              </ion-col>
+              <ion-col size="6" *ngIf="editar">
+                <ion-button style="color: white;" (click)="updatePersona()" expand="block" shape="round">
+                  Actualizar
+                </ion-button>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-row>
+      </ion-grid>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+<ion-modal class="propiedad" [isOpen]="showPropiedad">
+  <ng-template>
+    <ion-content>
+      <ion-grid fixed>
+        <ion-row>
+          <!-- Datos del tercero -->  
+          <ion-col size="12">
+            <ion-item  lines="none" style="--background: rgb(0, 124, 220);" class="ion-no-padding  input">
+              <ion-label class="text-size-lg" style="color: white; padding-left: 5px;">Datos De Tercero</ion-label>
+            </ion-item>
+            <ion-item  class="ion-no-padding transparent input">
+              <ion-label position="floating" style="font-size: 1rem;color:rgb(0, 124, 220);">
+                Nombre del Bien</ion-label>
+              <ion-input type="text" [(ngModel)]="propiedadPrivada.BienAfectado"></ion-input>
+            </ion-item>
+            <ion-item  class="ion-no-padding transparent input">
+              <ion-label position="floating" style="font-size: 1rem;color:rgb(0, 124, 220);">
+                Nombre Propietario</ion-label>
+              <ion-input type="text" [(ngModel)]="propiedadPrivada.NombrePropietario"></ion-input>
+            </ion-item>
+            <ion-item  class="ion-no-padding transparent input">
+              <ion-label position="floating" style="font-size: 1rem;color:rgb(0, 124, 220);">
+                Telefono</ion-label>
+              <ion-input type="number" [(ngModel)]="propiedadPrivada.Telefono"></ion-input>
+            </ion-item>
+
+            <ion-item  class="ion-no-padding transparent input">
+              <ion-label position="floating" style="font-size: 1rem;color:rgb(0, 124, 220);">
+                Dirección</ion-label>
+              <ion-input type="text" [(ngModel)]="propiedadPrivada.DireeccionPropietario"></ion-input>
+            </ion-item>
+            
+          </ion-col>
+          <!-- Datos del vehiculo -->
+          <ion-col size="12">
+            <ion-item  style="--background: rgb(0, 124, 220);" class="ion-no-padding  input">
+              <ion-label class="text-size-lg" style="color: white; padding-left: 5px;">Datos Daño</ion-label>
+            </ion-item>
+            <ion-item   class="ion-no-padding transparent input">
+              <ion-label position="floating" style="font-size: 1rem;color:rgb(0, 124, 220);">
+                Descripción del Bien</ion-label>
+              <ion-input type="text" [(ngModel)]="propiedadPrivada.DescripcioDelBien"></ion-input>
+            </ion-item>
+            <ion-item   class="ion-no-padding transparent input">
+              <ion-label position="floating" style="font-size: 1rem;color:rgb(0, 124, 220);">
+                Dirección del Bien</ion-label>
+              <ion-input type="text" [(ngModel)]="propiedadPrivada.DireccionDelBien"></ion-input>
+            </ion-item>
+            <ion-item   class="ion-no-padding transparent input">
+              <ion-label position="floating" style="font-size: 1rem;color:rgb(0, 124, 220);">
+                Descripción del Daño</ion-label>
+                <ion-input [(ngModel)]="propiedadPrivada.DescripcionDelDanio" label="input" placeholder="Describa el daño" [autoGrow]="true"></ion-input>
+            </ion-item>
+          </ion-col>
+
+          <ion-grid>
+            <ion-row>
+              <ion-col size="6">
+                <ion-button style="color: rgb(0, 124, 220);background: white;" (click)="showPropiedad = false" expand="block" shape="round" fill="outline">
+                  Cancelar
+                </ion-button>
+              </ion-col>
+              <ion-col size="6" *ngIf="guardar">
+                <ion-button style="color: white;" (click)="addPropiedad()" expand="block" shape="round">
+                  Agregar
+                </ion-button>
+              </ion-col>
+              <ion-col size="6" *ngIf="editar">
+                <ion-button style="color: white;" (click)="updatePropiedad()" expand="block" shape="round">
+                  Actualizar
+                </ion-button>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-row>
+      </ion-grid>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+  
+

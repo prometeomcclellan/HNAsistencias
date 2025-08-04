@@ -1,0 +1,79 @@
+<ion-header [translucent]="true">
+  <div style="display: flex; justify-content: flex-end; padding: 20px 13px">
+    <ion-icon
+      (click)="goBack()"
+      name="arrow-back"
+      color="blackColor"
+      style="font-size: 24px; position: absolute; left: 5px; margin-top: -7px;"
+    ></ion-icon>
+     <div color="blackColor" style="color: black;position:absolute;left:10%;font-size:1.1rem;top:40%;">Configuración de Video</div>
+  </div>
+</ion-header>
+
+<ion-content #videoContent id="videoContent" [fullscreen]="true">
+  <video
+    *ngIf="tipo==2"
+    #horizontalVideo
+    id="videoEdit"
+    width="80%"
+    height="70%"
+    playsinline
+    loop
+    style="object-fit: fill; margin-left: 10%;position: fixed;top: 5%;"
+    class="profile-video"
+  >
+    <source [src]="video.Video" type="video/mp4" />
+  </video>
+
+  <ion-footer style="position: fixed; bottom: 0;left:0;height:auto;">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-subtitle>
+          <ion-input placeholder="Escribe el título del video" class="video-dato" [(ngModel)]="video.Descripcion"
+          (ionChange)="editVideoName($event)">
+          </ion-input>
+        </ion-card-subtitle>
+        <ion-card-subtitle>
+          Título del video
+        </ion-card-subtitle>
+      </ion-card-header>
+    
+      <ion-card-content>
+        <ion-chip (click)="listSeries()">
+          <ion-avatar>
+            <img src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+          </ion-avatar>
+          <ion-label>{{serie}}</ion-label>
+          <ion-icon name="chevron-down" class="dis-icon"></ion-icon>
+        </ion-chip>
+        <br>
+        <ion-chip (click)="goBack()" color="primary" class="button-chip">
+          <!--ion-avatar>
+            <img src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+          </!--ion-avatar -->
+          <ion-label>Guardar</ion-label>
+          <!--ion-icon name="chevron-down" class="dis-icon"></!--ion-icon -->
+        </ion-chip>
+      </ion-card-content>
+    </ion-card>
+  </ion-footer>
+  
+</ion-content>
+
+<ion-content #seriesListContent id="seriesListContent" [fullscreen]="true" style="display: none;" color="light">
+  
+    <ion-list [inset]="true">
+      <ion-item *ngFor="let serie of seriesList; let i = index" (click)="selectSerie(i)">
+        <ion-label>{{serie.nombre}}</ion-label>
+      </ion-item>
+    </ion-list>
+  
+
+  <!--ion-chip (click)="unlistSeries()">
+    <ion-avatar>
+      <img src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+    </ion-avatar>
+    <ion-label>Seleccionar Serie</ion-label>
+    <ion-icon name="chevron-down" class="dis-icon"></ion-icon>
+  </!--ion-chip -->
+</ion-content>

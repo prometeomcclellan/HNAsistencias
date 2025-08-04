@@ -1,0 +1,55 @@
+<ion-content id="ele" style="position: fixed; top: 0;left: 0; height: 99%; width:100%;overflow-y: scroll;" class="ion-no-padding"
+color="light">
+
+<ion-chip color="primary" style="padding-left: 0;
+position: absolute;
+top: 55px;
+left: 2.5%"
+(click)="cancelarSolicitud()"><ion-icon name="arrow-back"></ion-icon>&nbsp;&nbsp;Regresar</ion-chip>
+
+<!--ion-icon-- color="primary" style="font-size: 2rem;    font-size: 2rem;
+      position: absolute;
+      top: 35px;
+      left: 15px;" name="chevron-down" (click)="dismissModal()"></!--ion-icon-->
+
+  <div class="column" style="margin: 20px;
+  margin-top: 50px;
+  z-index: 999;
+  position: absolute;
+  left: 1.5%;
+  top: 10%;">
+    <ion-text class="blackColor16Bold">Servicios cubiertos por póliza</ion-text>
+  </div>
+  <br><br><br><br><br><br>
+  <ion-card>
+    <br><br>
+  <ion-card-content>
+    Para solicitar un servicio de asistencia, es necesario que elijas el servicio requerido.
+  </ion-card-content>
+</ion-card>
+
+  <ion-list [inset]="true">
+    <ion-item *ngFor="let tipo of servicios" style="margin-bottom: 6px;margin-top: 10px;" 
+    (click)="getTipoServicio(tipo.Id)" class="driver-item" 
+    [ngClass]="tipo.EnPlan == 0 ? 'sin-cobertura' : 'con-cobertura'">
+      
+      <ion-label class="asistencia-label" [style.color]="tipo.EnPlan == 0 ? 'gray' : 'white'">{{tipo.Nombre}} </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-card style="height:11%">
+  <ion-card-content>
+    Otras asistencias que no están cubiertas por tus pólizas pero que puedes programar.
+  </ion-card-content>
+</ion-card>
+
+  <ion-list [inset]="true">
+    <ion-item *ngFor="let tipo of serviciosSinCobertura" style="margin-bottom: 6px;margin-top: 10px;" 
+    (click)="getTipoServicio(tipo.Id)" class="driver-item" 
+    [ngClass]="tipo.EnPlan == 0 ? 'sin-cobertura' : 'con-cobertura'">
+      
+      <ion-label class="asistencia-label" [style.color]="tipo.EnPlan == 0 ? 'gray' : 'white'">{{tipo.Nombre}} </ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

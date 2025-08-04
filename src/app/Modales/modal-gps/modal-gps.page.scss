@@ -1,0 +1,15 @@
+ion-chip:not(.chip-confirm){
+    width: 47%;
+    margin-left: 0.3rem;
+    text-align: center;
+    padding-left: 15%;
+    float: left;
+}
+
+.chip-confirm{
+    width: 47%;
+    margin-left: 0.3rem;
+    text-align: center;
+    padding-left: 16%;
+    float: right;
+}

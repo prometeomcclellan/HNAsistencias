@@ -1,0 +1,58 @@
+ion-tab-bar{
+--background: var(--whiteColor);
+  height: 0px;
+  box-shadow: 0 1px 8px rgba(204, 204, 204,0.3);
+}
+
+ion-tab-button{
+  --color:var(--blackColor);
+  --color-selected:var(--blackColor);
+};
+
+ion-text{
+  font-size: 12px;
+  margin-top: 5px;
+  font-weight: 600;
+ }
+
+
+ ion-fab-button:not(.fab-child) {
+  --background: #f14f23;
+  --background-activated: #a8462a;
+  --background-hover: #f66e48;
+  --border-radius: 15px;
+  --box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --color: white;
+}
+
+ion-fab{
+  ion-fab-list{
+    margin-left: -1px;
+    ion-fab-button{
+
+    }
+  }
+}
+.fab-child{
+  --background: #f14f23;
+  --background-activated: #a8462a;
+  --background-hover: #f66e48;
+  --border-radius: 15px;
+  --box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --color: white;
+  width: 50px;
+  height: 50px;
+}
+
+ion-fab-button#notificationCount {
+  --background: red;
+  --background-activated: #a8462a;
+  --background-hover: #f66e48;
+  --border-radius: 50%;
+  --box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --color: white;
+  font-weight: bold;
+  font-size: 1.1rem;
+  width:23px;
+  height:23px;
+}

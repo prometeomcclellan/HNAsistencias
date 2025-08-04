@@ -1,0 +1,11 @@
+::ng-deep {
+    .alert-wrapper {
+    --min-width: 100%;
+    --max-width: 100%;
+    --width: 100%;
+    }
+  }
+    .alert-wrapper{
+    max-width: 100% !important;
+    width: 100%;
+    }

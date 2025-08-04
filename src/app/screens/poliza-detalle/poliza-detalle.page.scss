@@ -1,0 +1,17 @@
+ion-chip:not(.chip-more){
+    //--background: #7da1c4;
+    //--color: #fff;
+    width: 100%;
+    height: 130px;
+    margin-left: 0px;
+    text-align: left;
+    ion-thumbnail{
+      margin-left: 0;
+      margin-top: -15%;
+      border-radius: 15px;
+    }
+    ion-label{
+      position: absolute;
+      left: 40%;
+    }
+  }

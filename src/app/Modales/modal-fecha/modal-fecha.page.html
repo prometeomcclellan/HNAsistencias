@@ -1,0 +1,30 @@
+<ion-content [fullscreen]="true" style="height: auto; width:100%" class="ion-no-padding"
+color="light">
+<ion-icon color="primary" style="font-size: 2rem;    font-size: 2rem;
+      position: absolute;
+      top: 35px;
+      left: 15px;" name="chevron-down" (click)="dismissModal()"></ion-icon>
+
+  <br><br><br>
+  <ion-datetime 
+  [(ngModel)]="selectedDate"
+  (ionChange)="onDateChange()"
+  locale="es-ES">
+    <!--span slot="title">Seleccione Una Nueva Fecha</!--span>
+    <span slot="time-label">Seleccionar Hora</span -->
+  </ion-datetime>
+
+  <br><br><br>
+  <ion-label style="margin-left: 15px;">Fecha Seleccionada</ion-label><br>
+  <ion-chip style="width: 100%;">
+    <ion-avatar>
+      <ion-icon name="calendar" color="primary" style="font-size: 1.3rem;"></ion-icon>
+    </ion-avatar>
+    <ion-label>{{formattedDate}}</ion-label>
+    <ion-icon name="time" style="position: absolute; right:10px; font-size: 1.3rem;"></ion-icon>
+  </ion-chip>
+
+  <br><br><br>
+  <ion-button shape="round" size="small" style="position: absolute; right: 15px"
+  (click)="dismissModal()">Confirmar</ion-button>
+</ion-content>

@@ -1,0 +1,48 @@
+<ion-content [fullscreen]="true">
+  <br><br><br>
+  <ion-chip (click)="goBack()">Volver a Login</ion-chip>
+  <ion-content class="whiteColor">
+    <div class="column" style="margin: 20px; margin-top: 20px">
+      <ion-text class="blackColor16Bold"> Verificación </ion-text>
+      <ion-text class="blackColor16Bold" style="margin-top: 5px;">
+        Introduce el PIN de verificaión
+      </ion-text>
+    </div>
+
+    <ng-otp-input (onInputChange)="onChange($event)" [config]="config">
+    </ng-otp-input>
+
+    <ion-text class="grayColor16Regular" style="margin: 20px">
+      No recibiste el código?
+      <ion-text class="blackColor16Bold"> Reenviar </ion-text>
+    </ion-text>
+
+    <div
+      (click)="onContinue()"
+      class="center margin20"
+      style="margin-top: 40px;background: #10069f;padding: 15px;border-radius: 40px;"
+    >
+      <ion-text class="whiteColor16Bold"> Activar cuenta </ion-text>
+    </div>
+
+    <ion-modal
+      mode="md"
+      [isOpen]="showLoadingDialog"
+      style="--width: 85%; --min-width: 85%;"
+      (didDismiss)="showLoadingDialog = false"
+    >
+      <ng-template>
+        <div class="dialogWrapper">
+          <ion-spinner
+            name="lines-sharp"
+            color="yellowColor"
+            style="transform: scale(1.7); margin-top: 10px"
+          ></ion-spinner>
+          <ion-text class="lightGrayColor16Regular" style="margin-top: 30px">
+            Cargando ...
+          </ion-text>
+        </div>
+      </ng-template>
+    </ion-modal>
+  </ion-content>
+</ion-content>

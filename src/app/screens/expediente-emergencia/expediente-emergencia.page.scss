@@ -1,0 +1,647 @@
+.chip-cancel {
+    position: absolute;
+    top: 8%;
+    left: 3%;
+    width: 30%;
+    height: 30px;
+    padding-left: 1%;
+    z-index: 999;
+  }
+
+  ion-spinner:not(.spinner-button){
+	position: fixed;
+    top: 28%;
+    left: 40%;
+    z-index: 30000;
+    width: 20%;
+    height: 20%;
+}
+
+img.contorno-svg {
+  filter: drop-shadow(0 0 1px var(--primaryColor));
+}
+
+.sin-cobertura{
+  --background: lightgray;
+  --color: gray;
+}
+
+.con-cobertura{
+  --background: #0058CB;
+  --color: white;
+}
+
+ion-input:not(.country-search, .register-data-ipad) {
+  background-color: rgba(255, 255, 255, 0.6);
+  border-width: 0px;
+  padding: 15px 0;
+  outline-style: none;
+  caret-color: var(--primaryColor);
+  flex: 1;
+  border-radius: 30px;
+  border: 1px solid lightgray;
+  color: var(--blackColor);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+
+
+.text-top{
+  position: absolute;top: 80px;left:5%;z-index: 999;width: 86%; box-shadow: none;background: transparent;
+}
+
+.text-top-ipad{
+  position: absolute;top: 100px;left:5%;z-index: 999;width: 86%; box-shadow: none;background: transparent;
+}
+
+.boton-envio{
+  width: 100%;
+  height: 60px;
+}
+
+.boton-envio-ipad{
+  width: 88%;
+  height: 60px;
+  margin-left: 6.6%;
+}
+
+
+
+#spinFooter{
+	position: fixed;
+    background: black;
+    opacity: 0.6;
+    height: 100vh;
+    width: 100vw;
+    z-index: 29900;
+    bottom: 0;
+}
+
+
+/* En tu componente SCSS */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner-wrapper {
+  width: 100px;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+transparent-modal {
+  --background: transparent;
+  --backdrop-opacity: 0.6; // si usas backdrop
+}
+
+  #requestFooter{
+    position: fixed;
+    z-index: 10000;
+    bottom: 0;
+    left: 0;
+    height: 90px;
+    background: white;
+  }
+
+  #categoriesFooter{
+    position: fixed;
+    z-index: 10000;
+    width: 100%;
+    height: 90px;
+    top: 0;
+    left: 0;
+    height: 90px;
+    background: white;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    color: black;
+  }
+
+  .request-button{
+    width: 100%;
+    height: 60px;
+  }
+
+  ion-split-pane {
+    --side-width: 10%;
+    --side-max-width: 10%;
+    --side-min-width: 0;
+    margin-left: -3%;
+    margin-top: -15%;
+  }
+
+  ion-alert {
+    --background: #1e1e1e; /* fondo del cuadro */
+    --ion-text-color: #ffffff; /* texto general */
+    --button-color: #4caf50; /* color del botón OK/cancelar */
+  }
+  
+  /* Estilo de cada opción (radio button) */
+  .alert-radio-group {
+    background: #1e1e1e;
+  }
+  
+  .alert-radio-button {
+    --color: #fff; /* color del texto de la opción */
+    --inner-border-color: #4caf50; /* color del círculo de selección */
+    --color-checked: #4caf50; /* color del texto cuando está seleccionado */
+  }
+  
+  .alert-radio-label {
+    color: #fff !important;
+  }
+
+  
+  
+
+  @keyframes blink {
+    0% { background-color: #44d62c; }
+    50% { background-color: #3ac524; }
+    100% { background-color: #188108; }
+  }
+
+  @keyframes blinkyellow {
+    0% { background-color: #febe4b; }
+    50% { background-color: #d49f3c; }
+    100% { background-color: #72551f; }
+  }
+
+  @keyframes blinkred {
+    0% { background-color: #fe4b4b; }
+    50% { background-color: #d43c3c; }
+    100% { background-color: #721f1f; }
+  }
+
+  @keyframes blinkgray {
+    0% { background-color: #bbb; }
+    50% { background-color: #bbb; }
+    100% { background-color: #bbb; }
+  }
+  
+  .pending {
+    animation: blinkyellow 3s infinite ease-in-out;
+  }
+
+  .active {
+    animation: blink 3s infinite ease-in-out;
+  }
+
+  .error {
+    animation: blinkred 3s infinite ease-in-out;
+  }
+
+  .complete {
+    animation: blinkgray 3s infinite ease-in-out;
+  }
+
+
+  .chip-info-vehiculo {
+    width: 98%;
+    height: 160px;
+    --background: white;
+    --color: black;
+    padding-top: 0px;
+    margin-top: -500px;
+    z-index: 1020;
+    box-shadow: 3px 3px 9px gray;
+  }
+
+  .saludo-in {
+    width: 98%;
+    height: 160px;
+    --background: white;
+    --color: black;
+    padding-top: 0px;
+    z-index: 1020;
+    box-shadow: 3px 3px 9px gray;
+      transform: translate(0px, 500);
+  transition: transform 2s ease-in-out;
+    }
+
+    .saludo-out {
+      width: 98%;
+    height: 160px;
+    --background: white;
+    --color: black;
+    padding-top: 0px;
+    z-index: 999;
+    box-shadow: 3px 3px 9px gray;
+      transform: translate(0px, -500px);
+      transition: transform 2s ease-in-out;
+    }
+
+    .atencion-pendiente{
+  margin-left: -10px;
+}
+
+.chip-view{
+  width: 45%;
+  margin-left: 0.3rem;
+  text-align: center;
+  padding-left: 9%;
+}
+
+.chip-icon-left{
+  color: var(--primaryColor);
+  font-size: 1.7rem;
+}
+
+.chip-select{
+  width: 45%;
+  margin-left: 0.3rem;
+  text-align: center;
+  padding-left: 10%;
+}
+
+#emergencyGrid{
+  background: white;
+  position: absolute;
+  bottom: 4%;
+  width: 100%;
+  left: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.chip-emergency{
+  --background: var(--primaryColor);
+  --color: #fff;
+  width: 98%;
+  height: 50px;
+  border-radius: 30px;
+}
+
+.chip-emergency-right{
+  //float: right;
+}
+
+.chip-emergency-left{
+  border: 2px solid var(--primaryColor);
+  color: var(--primaryColor);
+}
+
+.chip-icon-left{
+  
+  position: absolute;
+  left: 15px;
+}
+
+.chip-icon-right{
+  position: absolute;
+  right: 15px;
+}
+
+.chip-icon-request{
+  --color: white !important;
+    --fill: white !important;
+    background: white;
+    border-radius: 50%;
+    padding: 5px;
+    margin-left: -11px;
+    font-size: 2rem;
+}
+
+.chip-label{
+  font-size: 1.2rem;
+  margin-left: 39%;
+}
+
+.chip-label-left{
+  margin-left: 40%;
+}
+
+.chip-connect {
+  width: 98%;
+  height: 100px;
+  --background: #7da1c4;
+  --color: white;
+}
+
+.atencion-pendiente-no{
+  --background: gray;
+  --color: white;
+  height: 50px;
+  font-size: 1.1rem;
+  width: 100%;
+  border-radius: 30px;
+  margin-left: 0;
+  padding: 0;
+}
+
+.padding-top-atenciones{
+  padding-top: 180px;
+}
+
+::ng-deep {
+  .alert-wrapper {
+  --min-width: 300px;
+  --max-width: 300px;
+  --width: 300px;
+  }
+}
+  .alert-wrapper{
+  max-width: 300px !important;
+  width: 300px;
+  }
+
+
+
+.card-header-image {
+  position: relative;
+  ion-img{
+    height: 55vh;
+  }
+  
+  &::before {
+    content: "";
+    display: none;
+    height: 55vh;
+    width: 100%;
+    top: 0;
+    left: 0;
+    position: absolute;
+    pointer-events: none;
+    mix-blend-mode: var(--cs-mode-image);
+    background: var(--cs-gradient-linear);
+    z-index: 5;
+  }
+
+  img {
+    width: 100% !important;
+    height: 28vh;
+  }
+}
+/* Style component 1
+========================================================*/
+ion-item {
+  ion-thumbnail {
+    width: 140px;
+    height: 200px;
+    margin: 0 10px 0 0;
+    --border-radius: 4px;
+  }
+
+
+
+  ion-card-content {
+    height: 100%;
+    position: relative;
+
+    .social-share {
+      position: absolute;
+      bottom: 0;
+      right: 10px;
+    }
+  }
+}
+
+#profile-toolbar{
+  --background:rgb(244, 242, 242);
+  background: rgb(244, 242, 242);
+}
+
+ion-searchbar{
+  .searchbar-input-container {
+    --placeholder-color: red;
+  }
+  
+}
+
+.card-saludo{
+  background: transparent;
+  color: white;
+  font-size: 1.1rem;
+  box-shadow: none;
+  border: non;
+}
+
+#welcomeAndroid, #welcomeTopIOS {
+  color: black;
+}
+
+ion-badge{
+  font-size: 1rem;
+}
+
+ion-badge.notification-badge{
+  background: #762aa8;
+}
+
+ion-fab-button:not(.fab-child) {
+  --background: var(--primaryColor);//#f14f23;
+  --background-activated: #a8462a;
+  --background-hover: #f66e48;
+  --border-radius: 90px;
+  --box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --color: white;
+}
+
+
+
+ion-fab{
+  ion-fab-list{
+    margin-left: -1px;
+    ion-fab-button{
+
+    }
+  }
+}
+.fab-child{
+  --background: #f14f23;
+  --background-activated: #a8462a;
+  --background-hover: #f66e48;
+  --border-radius: 15px;
+  --box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --color: white;
+  width: 50px;
+  height: 50px;
+}
+
+ion-fab-button#notificationCount {
+  --background: red;
+  --background-activated: #a8462a;
+  --background-hover: #f66e48;
+  --border-radius: 50%;
+  --box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --color: white;
+  font-weight: bold;
+  font-size: 1.1rem;
+  width:23px;
+  height:23px;
+}
+
+ion-datetime{
+  width: 100%;
+  max-width: 100%;
+  height: 69%;
+}
+
+ion-toast {
+    .toast-wrapper{
+      .toast-container{
+        .toast-button-group{
+        button{
+          background-color: #762aa8 !important;
+          color: white;
+        }
+      }
+    }
+  }
+}
+
+ion-toast.custom-toast::part(button) {
+  border-left: 1px solid #d2d2d2;
+  color: #030207;
+  font-size: 15px;
+}
+
+ion-icon.red {
+  color: red; // your red color
+}
+
+.close-search, .close-notifications{
+  --background: #f14f23;
+  --background-activated: #a8462a;
+  --background-hover: #f66e48;
+  --border-radius: 15px;
+  --box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --color: white;
+  height: 30px;
+}
+
+.my-custom-class .modal-wrapper, #modal-localidad {    
+  //--height: 90%;
+  position: absolute; 
+  left: 5%;
+  top: 5%;
+  --width: 90%;
+  border-radius: 25px;
+  display: block;
+  overflow-x: scroll;
+}
+
+
+ion-spinner{
+	position: fixed;
+    top: 28%;
+    left: 40%;
+    z-index: 999;
+    width: 20%;
+    height: 20%;
+}
+
+#spinFooter{
+	position: fixed;
+    background: black;
+    opacity: 0.6;
+    height: 100vh;
+    width: 100vw;
+    z-index: 900;
+    bottom: 0;
+}
+
+
+n-status-1{
+  font-weight: bolder;
+  color: black;
+}
+
+
+
+n-status-2{
+  font-weight: lighter;
+  color: gray;
+}
+
+#spinFooter{
+	position: fixed;
+    background: black;
+    opacity: 0.6;
+    height: 100vh;
+    width: 100vw;
+    z-index: 900;
+    bottom: 0;
+}
+
+.unread{
+  font-weight: bold;
+}
+
+.read{
+  font-weight: inherit;
+}
+
+.etiqueta-dato-requerido{
+  margin-top: 10px;
+}
+
+  ion-split-pane{
+    --side-width: 100%;
+    --side-max-width: 100%;
+  }
+
+  .filter-orange{
+    filter: invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);
+}
+
+ion-accordion {
+  margin: 0 auto;
+  --width: 100% !important;
+}
+
+ion-accordion-group {
+  width: 100%;
+}
+
+ion-accordion.accordion-expanding,
+ion-accordion.accordion-expanded {
+  width: 100%;//calc(100% - 32px);
+
+  margin: 16px auto;
+}
+
+ion-accordion.accordion-collapsing ion-item[slot='header'],
+ion-accordion.accordion-collapsed ion-item[slot='header'] {
+  --background: var(--ion-color-light);
+  --color: var(--ion-color-light-contrast);
+
+}
+
+ion-accordion.accordion-expanding ion-item[slot='header'],
+ion-accordion.accordion-expanded ion-item[slot='header'] {
+  --background: #7da1c4;//var(--ion-color-primary);
+  --color: white;//var(--ion-color-primary-contrast);
+}
+
+ion-item {
+  --padding-start: 0;
+}
+
+.agent-thumbnail{
+  width: 60px;
+    height: 60px;
+    margin: 0 10px 0 0;
+    --border-radius: 4px;
+}
+
+.segment-item-atenciones{
+  padding: 10px;
+  color: #7da1c4;
+}
+
+.home-label{
+  margin-left: 15px;
+}

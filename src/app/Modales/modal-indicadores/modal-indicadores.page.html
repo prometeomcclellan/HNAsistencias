@@ -1,0 +1,48 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons id="backButton">
+      <ion-grid style="width: 100%;">
+        <ion-row style="">
+          <ion-col size="6">
+            <ion-button color="primary" (click)="dismissModal()">
+              <ion-icon style="font-size: 2rem;" name="chevron-back"></ion-icon>
+            </ion-button>
+          </ion-col>
+          <ion-col size="6" style="text-align: right;">
+            <!--ion-button color="primary" (click)="'guardarFoto(fotoTipo)'">
+              <ion-icon style="font-size: 2.3rem;" name="checkmark-circle"></ion-icon>
+            </!--ion-button -->
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-buttons>
+    <ion-title>Estado del Servicio</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <br><br>
+  <ion-chip color="warning" style="text-align: justify; line-height: 1.1rem; height: 120px;">
+    Al seleccionar un estado de servicio se inicializan los procesos correspondientes
+    a ese estado de servicio, incluyendo cálculos de tiempo y estimado de costos. 
+    Selecciona con cuidado y responsabilidad cada uno de ellos.
+  </ion-chip>
+  <br><br><br>
+
+  <ion-chip class="indicador-chip blinking" (click)="setIndicator(0)">
+    <ion-icon src='../../assets/img/arrive0.svg' style="font-size: 1.5rem; color: white; padding: 9px; border-radius: 50%;" class="indicador-boton"></ion-icon>
+    <ion-label>Pendiente</ion-label>
+  </ion-chip>
+  <ion-chip class="indicador-chip" (click)="setIndicator(1)">
+    <ion-icon src='../../assets/img/arrive1.svg' style="font-size: 1.5rem; color: white; padding: 9px; border-radius: 50%;" class="indicador-boton"></ion-icon>
+    <ion-label>En Camino</ion-label>
+  </ion-chip>
+  <ion-chip class="indicador-chip" (click)="setIndicator(2)">
+    <ion-icon src='../../assets/img/arrive2.svg' style="font-size: 1.5rem; color: white; padding: 9px; border-radius: 50%;" class="indicador-boton"></ion-icon>
+    <ion-label>En Arribo</ion-label>
+  </ion-chip>
+  <ion-chip class="indicador-chip" (click)="setIndicator(3)">
+    <ion-icon src='../../assets/img/arrive3.svg' style="font-size: 1.5rem; color: white; padding: 9px; border-radius: 50%;" class="indicador-boton"></ion-icon>
+    <ion-label>En Contacto</ion-label>
+  </ion-chip>
+</ion-content>

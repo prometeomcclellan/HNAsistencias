@@ -1,0 +1,108 @@
+<ion-content [fullscreen]="true" style="height: auto; width:100%" class="ion-no-padding">
+
+  <ion-card id="polizasCard" class="ion-no-padding" style="height: auto;margin: 0;
+  padding: 0;">
+    <ion-icon color="primary" style="font-size: 2rem;    font-size: 2rem;
+      position: absolute;
+      top:30px;
+      left: 15px;" name="chevron-down" (click)="dismissModal()"></ion-icon>
+    <br><br><br><br>
+    <ion-card-header>
+      <ion-card-subtitle>
+        <!--ion-grid class="ion-no-padding">
+          <ion-row>
+            <ion-col size="10">
+              Certificado {{polizaActual.Certificado}}
+            </ion-col>
+            <ion-col size="2">
+              <ion-text [style.color]=polizaActual.LbEstadoColor><small style="text-align: right; float: right;">{{polizaActual.LbEstado}}</small></ion-text>
+            </ion-col>
+          </ion-row>
+        </ion-grid --> 
+      </ion-card-subtitle>
+      
+      <!--ion-card-title>Póliza actual {{polizaActual.Poliza}}</ion-card-title -->
+    </ion-card-header>
+  
+    <ion-card-content style="overflow-y: scroll;" class="ion-no-padding">
+      <ion-grid *ngIf="polizasArray.length > 0" style="width:100%;" class="ion-padding">
+        <ion-row><strong>Polizas Activas</strong></ion-row>
+        <ion-row>
+          
+        </ion-row>
+      </ion-grid>
+
+
+      <ion-list *ngIf="polizasArray.length > 0" [inset]="true" style="width: 100%;margin-left: 0;">
+        <ion-item *ngFor="let poliza of polizasActivas; let i = index; trackBy: trackByFn"  
+        style="padding: 5px;border-radius:10px;">
+          <ion-grid style="width:100%;" class="ion-no-padding">
+            <ion-row class="ion-no-padding">
+              <ion-col size="12" class="nombre-poliza" style="background: var(--primaryColor);color: white;height: 66px;border-radius: 10px;margin-top: 10px;padding: 6px;">{{poliza.LbPlan}} (<small> {{poliza.IdPlan}}</small>)</ion-col>
+              <ion-col size="8"></ion-col>
+              <ion-col size="4" class="icono-contenedor">
+                <ion-text class="poliza-url"></ion-text>
+              </ion-col>
+
+              <ion-col class="atencion-id-head" size="4">Póliza</ion-col>
+              <ion-col size="4">Certificado</ion-col>
+              <ion-col size="4">Expiración</ion-col>
+              <ion-col class="poliza-id" size="4" [style.color]="poliza.LbEstadoColor">{{ poliza.Poliza }}</ion-col>
+              <ion-col size="4" style="font-size: 0.9rem;"><small [hidden]="poliza.IdPlan==23">{{poliza.Certificado}}</small></ion-col>
+              <ion-col size="4" style="text-align: right;" [hidden]="poliza.IdPlan==23">{{poliza.FechaExpiracion}}</ion-col>
+              
+              
+              <ion-chip color="primary" [outline]="true" class="chip-view" (click)="verExpedientePoliza(poliza.Poliza, indexInput.value, tipo, poliza.Id)">
+                <ion-label>Ver</ion-label>
+              </ion-chip>
+              
+              <ion-chip color="primary" class="chip-select" (click)="seleccionarPoliza(poliza.Id)">
+                <ion-label>Seleccionar</ion-label>
+              </ion-chip>
+
+            </ion-row>
+          </ion-grid>
+          <ion-input [hidden]="true" #colorInput [value]="poliza.LbEstadoColor" style="display: none;"></ion-input>
+          <ion-input #indexInput [hidden]="true" [value]="i" class="index-input" style="display: none;"></ion-input>
+        </ion-item>
+        <ion-item style="color: white;">Ajustadores Ficohsa por Porsalud</ion-item>
+      </ion-list>
+
+      <br>
+      <ion-grid *ngIf="polizasExpiradas.length > 0" style="width:100%;">
+        <ion-row><strong>Polizas Expiradas</strong></ion-row>
+        <ion-row>
+          <ion-col class="atencion-id-head" size="4">Número</ion-col>
+          <ion-col size="4">Certificado</ion-col>
+          <ion-col size="4">Fecha/Exp</ion-col>
+        </ion-row>
+      </ion-grid>
+
+
+      <ion-list *ngIf="polizasExpiradas.length > 0" [inset]="true" style="width: 100%;margin-left: 0;">
+        <ion-item *ngFor="let poliza of polizasExpiradas; let i = index;" 
+        (click)="verExpedientePoliza(poliza.Poliza, indexInput.value, tipo, poliza.Id)" 
+        style="padding: 5px;border-radius:10px;">
+          <ion-grid style="width:100%;">
+            <ion-row>
+              <ion-col size="12">Plan : {{poliza.LbPlan}} ({{poliza.IdPlan}})</ion-col>
+              <ion-col class="poliza-id" size="4" [style.color]="poliza.LbEstadoColor">{{ poliza.PolizaExterna }}</ion-col>
+              <ion-col size="4" style="font-size: 0.9rem;"><small>{{poliza.Certificado}}</small></ion-col>
+              <ion-col size="4" style="text-align: right;">{{poliza.FechaExpiracion}}</ion-col>
+              
+            </ion-row>
+          </ion-grid>
+          <ion-input [hidden]="true" #colorInput [value]="poliza.LbEstadoColor" style="display: none;"></ion-input>
+          <ion-input #indexInput [hidden]="true" [value]="i" class="index-input" style="display: none;"></ion-input>
+        </ion-item>
+        <!--ion-item style="color: white;">Ajustadores Ficohsa por Porsalud</!--ion-item -->
+        <br><br><br>
+      </ion-list>
+    </ion-card-content>
+    
+  </ion-card>
+
+  
+
+
+</ion-content>

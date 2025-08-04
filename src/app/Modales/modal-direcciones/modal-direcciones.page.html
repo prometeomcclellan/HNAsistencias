@@ -1,0 +1,49 @@
+<ion-content [fullscreen]="true" style="height: auto; width:100%" class="ion-no-padding">
+
+  <ion-card id="direccionesCard" class="ion-no-padding" style="height: auto;">
+    <ion-icon color="primary" style="font-size: 2rem;    font-size: 2rem;
+      position: absolute;
+      top: 15px;
+      left: 15px;" name="chevron-down" (click)="dismissModal()"></ion-icon>
+    <br><br><br><br>
+    <ion-card-header>
+      <!--ion-card-subtitle>
+        {{direccionActual.Direccion}}
+      </!--ion-card-subtitle -->
+      
+      <ion-card-title>Direcciones Registradas</ion-card-title>
+    </ion-card-header>
+  
+    <ion-card-content style="overflow-y: scroll;" class="ion-no-padding">
+      <!--ion-grid *ngIf="direcciones && direcciones.length > 0" style="width:100%;">
+        <ion-row><strong>Direcciones Registradas</strong></ion-row>
+        <ion-row>
+          <ion-col class="atencion-id-head" size="12">Dirección</ion-col>
+        </ion-row>
+      </!--ion-grid -->
+
+
+      <ion-list *ngIf="direcciones.length > 0" [inset]="true" style="width: 100%;margin-left: 0;">
+        <ion-item *ngFor="let direccion of direcciones; let i = index;"  
+        style="padding: 5px;border-radius:10px;" (click)="seleccionarDireccion(direccion.Id)">
+          <ion-grid style="width:100%;">
+            <ion-row>
+              <ion-col class="direccion-id" size="12">{{ direccion.Ciudad }}, {{ direccion.Colonia }}, {{ direccion.Direccion }}</ion-col>
+            </ion-row>
+          </ion-grid>
+          <ion-input [hidden]="true" #direccionIdInput [value]="direccion.Id" style="display: none;"></ion-input>
+          <ion-input #indexInput [hidden]="true" [value]="i" class="index-input" style="display: none;"></ion-input>
+        </ion-item>
+        <ion-item style="color: white;">Ajustadores Ficohsa por Porsalud</ion-item>
+      </ion-list>
+
+      <br>
+      
+    </ion-card-content>
+    
+  </ion-card>
+
+  
+
+
+</ion-content>

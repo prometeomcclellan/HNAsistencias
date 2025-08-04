@@ -1,0 +1,25 @@
+<ion-app>
+
+  <ion-grid id="connectIndicator" style="background: transparent; height: 53px;padding: 0; display: none; position: absolute;left: 0; top: 0; z-index: 1000;
+  width: 100%;">
+    <ion-row style="width: 100%;">
+      <ion-col size="12">
+        <ion-chip class="chip-connect">
+          <ion-label>
+            Estado de conectividad : {{conectividadStat}}
+          </ion-label>
+          <ion-icon 
+          src="../../assets/iconos/no-wifi.svg"
+          style="font-size: 5rem;
+          position: absolute;
+          right: 15px;
+          color: white;
+          font-size: 1.6rem;"
+          (click)="'collapseConnectIndicator()'"></ion-icon>
+        </ion-chip>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-router-outlet></ion-router-outlet>
+</ion-app>

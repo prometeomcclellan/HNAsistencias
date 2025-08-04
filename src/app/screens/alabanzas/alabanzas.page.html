@@ -1,0 +1,92 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <div style="display: flex; justify-content: flex-end; padding: 20px 13px">
+      <ion-icon
+        (click)="goBack()"
+        name="arrow-back"
+        color="blackColor"
+        style="font-size: 24px; position: absolute; left: 5px"
+      ></ion-icon>
+       <div color="blackColor" style="color: black;position:absolute;left:10%;font-size:1.1rem;top:40%;">Música Celestial</div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" id="elem" style="overflow-y: scroll;height:100%">
+  <div style="width: 100%;margin-top: 20px">
+    <swiper-container
+      #horizontalSwiper
+      id="horizontalSwiper"
+      class="trendy"
+      initial-slide="0"
+      slides-per-view="1.35"
+      centered-slides="true"
+      space-between="30"
+      lazy-preload-prev-next="2"
+      (slidechange)="horizontalSlideChangeCall()"
+    >
+      <swiper-slide *ngFor="let item of listaAlabanzas;let i=index;" (click)="handleSeries(1, i)">
+        <div class="horizontalSwiperWrapper">
+          <video
+          controls
+            #horizontalVideo
+            id="horizontalVideo{{i}}"
+            width="100%"
+            height="100%"
+            playsinline
+            loop
+            style="object-fit: fill; height: 100%"
+            class="profile-video"
+          >
+            <source [src]="urlBase + item.videoFolder +item.videoUrl" type="video/mp4" />
+          </video>
+          
+          <div style="position: absolute; bottom: 10px;left: 0; right: 0;">
+            <!--div class="columnAlignCenter">
+              <ion-img
+                [src]="item.thumbnail"
+                class="imageOverflow"
+                style="width: 60px; height: 60px; border-radius: 30px"
+              >
+              </ion-img>
+              <ion-text class="whiteColor16Regular" style="margin: 5px 0">
+                Algo Aca
+              </ion-text>
+              <ion-text class="whiteColor15Regular"> Por: Autor </ion-text>
+            </!--div>
+            <div class="center followButton">
+              <ion-text class="whiteColor16Bold"> <small> Duración : Algo </small> </ion-text>
+            </div -->
+          </div>
+          <!--ion-icon
+            name="close"
+            color="whiteColor"
+            class="closeIcon"
+          ></!--ion-icon -->
+
+          <ion-card class="ion-no-padding" style="    padding: 0; margin: 0; height: 150px;">
+            <ion-card-header>
+              <ion-card-title>{{item.artistPlayListName}}</ion-card-title>
+              <ion-card-subtitle>Por {{item.artistName}}</ion-card-subtitle>
+            </ion-card-header>
+          
+            <ion-button *ngIf="i != 0" fill="clear">Anterior</ion-button>
+            <ion-button fill="clear" style="float: right;">Siguiente</ion-button>
+          </ion-card>
+        </div>
+      </swiper-slide>
+    </swiper-container>
+  </div>
+
+  <ion-footer style="position: absolute; bottom:0; left:0; background: white;height: 60px;">
+    <ion-chip (click)="openYoutube()">
+      <ion-avatar>
+        <img alt="Silhouette of a person's head" src="../../../assets/images/youtube.svg" />
+      </ion-avatar>
+      <ion-label>Más en Youtube</ion-label>
+      <ion-icon name="chevron-forward" style="position: absolute; right:10px"></ion-icon>
+    </ion-chip>
+    
+  </ion-footer>
+
+</ion-content>

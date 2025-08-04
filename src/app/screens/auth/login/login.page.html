@@ -1,0 +1,150 @@
+<ion-content style="position: absolute;bottom:0;left:0">
+  <ion-spinner color="primary" name="lines" *ngIf="isLoading == true"></ion-spinner>
+  <ion-footer *ngIf="isLoading == true"></ion-footer>
+
+  <ion-chip #registerUser id="registerUser" color="tertiary" [outline]="true" (click)="marcarEsRegistro(1); goTo('/auth/register')"
+  [ngClass]="isIPAD == true ? 'register-user-ipad' : 'register-user'">
+    Registrar Nuevo Usuario
+  </ion-chip>
+  <!--ion-chip #recoverPass id="recoverPass" color="tertiary" [outline]="true" (click)="recoveryPassword()" style="
+  ">Recuperar Contraseña</!--ion-chip -->
+  <ion-footer #isoFooter id="isoFooter" style="position:fixed; top: 4%; left: 0; height: 90px; box-shadow: none;">
+    <ion-grid>
+      <ion-row justify-content-center align-items-end >
+        <ion-col size="12">
+          <ion-img id="loginLogo" src="../../../assets/logos/ficohsa_seguros_logo.png"
+          [ngClass]="isIPAD == true ? 'login-logo-ipad' : 'login-logo'"></ion-img>
+        </ion-col>
+      </ion-row>
+      <br><br><br><br><br>
+      <ion-row id="loginSaludo" class="login-saludo">
+        Asistencias HN
+      </ion-row>
+    </ion-grid>
+  </ion-footer>
+
+  <ion-footer style="position: fixed; bottom: 0; left: 0; width: 100%; margin: 0; padding: 0; height: 86%; box-shadow: none; border: none;">
+    <ion-grid id="someGrid">
+      <ion-row [ngClass]="isIPAD == true ? 'login-inputs-ipad' : 'login-inputs'">
+        <ion-col size="12" style="background: white;">
+  
+          <form (ngSubmit)="login()" [formGroup]="credenciales" style="width: 100%;">
+
+            <ion-grid>
+              <ion-row>
+                <ion-col size="12">
+                  <ion-icon id="arlequin" [name]="isVisible ? 'eye-off' : 'eye'"
+                  aria-hidden="true"
+                  color="primary"
+                  (click)="toggleVisual($event)"
+                  style="
+                    position: absolute;
+                    right: 40%;
+                    top: -25px;
+                    font-size: 1.3rem;
+                    z-index: 5000;
+                    background: transparent;
+                    padding: 12px;
+                    width: 32px;
+                    height: 32px;
+                    border-top-left-radius: 0;
+                    border-bottom-left-radius: 0;
+                    border-top-right-radius: 20px;
+                    border-bottom-right-radius: 20px;
+                    display: none;
+                    justify-content: center;
+                    align-items: center;
+                  ">
+                </ion-icon>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+
+            <ion-chip class="chip-input">
+              <ion-input style="color: var(--primaryColor);" mode="ios" #userinput id="userinput" label="Usuario " placeholder="Identidad, Celular o Correo Electronico" required formControlName="user" [(ngModel)]="item.user"
+            (click)="hideRegister()" class="login-dato" type="email"></ion-input>
+            </ion-chip>
+            
+            <ion-chip class="chip-input">
+              <ion-input #passwordInput id="passwordInput" mode="ios" label="Contraseña&nbsp;" placeholder="Contraseña de Acceso" required [type]="isVisible ? 'text' : 'password'" formControlName="password" (ionChange)="validatePassword()" [(ngModel)]="item.password"
+              class="login-dato login-password" (click)="hideRegister()">
+                <ion-icon #daEye id="daEye" [name]="isVisible ? 'eye-off' : 'eye'"
+                  aria-hidden="true"
+                  color="primary"
+                  (click)="toggleVisual($event)"
+                  style="
+                    position: absolute;
+                    right: -46px;
+                    top: -5px;
+                    font-size: 1.3rem;
+                    z-index: 5000;
+                    background: var(--quaterniaryColor);
+                    padding: 12px;
+                    width: 20px;
+                    height: 24px;
+                    border-top-left-radius: 0;
+                    border-bottom-left-radius: 0;
+                    border-top-right-radius: 20px;
+                    border-bottom-right-radius: 20px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                  ">
+                </ion-icon>
+
+                
+              </ion-input>
+              
+            </ion-chip>
+            <!--ion-input #arlequinInput id="arlequinInput" value="" placeholder="Kikiriki"></ion-input -->
+            
+            <small [ngClass]="isIPAD == true ? 'password-forget-ipad' : 'password-forget'"
+            (click)="marcarEsRegistro(0); goTo('recovery')">¿Olvidó su contraseña?</small>
+            <br>
+            <ion-button class="button-round ion-text-capitalize login-button" expand="full" shape="round" type="submit" color="primary"> 
+              Iniciar Sesion
+            </ion-button>
+            <br>
+            
+          </form>
+
+          
+
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-footer>
+
+  
+
+  
+
+  <ion-footer #isoFooter id="isoFooterWaves" 
+  [ngClass]="isIPAD == true ? 'footer-login-ipad' : 'footer-login'">
+    <ion-card>
+      <img src="../../../assets/materiales/ficohsa_waves.svg" />
+      <ion-card-header>
+        <ion-card-title></ion-card-title>
+        <ion-card-subtitle style="color: aliceblue;">{{versionApp}}</ion-card-subtitle>
+      </ion-card-header>
+    
+      <ion-card-content>
+        
+      </ion-card-content>
+    </ion-card>
+  </ion-footer>
+
+  <ion-footer style="position: fixed; bottom: 0%; left: 0; height: auto; background: transparent;z-index: 1000;box-shadow: none;">
+    <ion-grid>
+      <ion-row justify-content-center align-items-end >
+        <ion-col size="12">
+          <strong style="position: absolute; right:15px; bottom:15px; color:white"><small>Versión {{versionApp}}</small></strong>
+          <!--ion-img id="loginLogo_bottom" src="../../../assets/logos/help-white.png"></!--ion-img -->
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-footer>
+
+ 
+                
+</ion-content>

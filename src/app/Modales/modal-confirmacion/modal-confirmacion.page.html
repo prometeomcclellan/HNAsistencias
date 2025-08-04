@@ -1,0 +1,37 @@
+<ion-content [fullscreen]="true">
+  <ion-card id="confirmCardOrigen" class="ion-no-padding" style="height: 500px;">
+    <ion-card-header>
+      <ion-icon color="primary" name="close-circle" style="font-size: 2rem;position:absolute; top:15px;right:15px; z-index: 999;"
+      (click)="dismissModal()"></ion-icon>
+      <ion-card-subtitle>{{estaDireccion}}</ion-card-subtitle>
+      <ion-card-title>{{titulo}}</ion-card-title>
+    </ion-card-header>
+  
+    <ion-card-content style="text-align: justify;">
+      {{contenido}}
+    </ion-card-content>
+  
+    <ion-grid>
+      <ion-row>
+        <ion-col size="12">
+          <!--ion-icon style="font-size: 5rem;
+          color: aliceblue;
+          margin-right: 2%;
+          float: right;" [src]=icono></!--ion-icon -->
+        </ion-col>
+        <ion-col size="5">
+          <ion-button id="botonRutaNueva" class="ruta" style="float: left;width: 100%;" (click)="cancelConfirm()">
+            Otra Ubicación
+          </ion-button>
+          
+        </ion-col>
+        <ion-col offset="2" size="5">
+          
+          <ion-button id="botonRuta" class="ruta" style="float: right;width: 100%;" (click)="goSolicitud()">
+            Confirmar
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card>
+</ion-content>

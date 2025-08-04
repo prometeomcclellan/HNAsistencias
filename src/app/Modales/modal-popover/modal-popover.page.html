@@ -1,0 +1,80 @@
+<ion-content [fullscreen]="true">
+  <ng-template>
+    <div
+      class="column margin20"
+      style="background-color: var(--whiteColor)"
+    >
+      <div
+        
+        class="rowAlignCenter"
+        style="margin-bottom: 25px;"
+      >
+        <span
+          class="material-icons"
+          style="
+            font-size: 20px;
+            color: var(--blackColor);
+            margin-right: 10px;
+          "
+        >
+          person_outline
+        </span>
+        <ion-text class="blackColor14Bold"> Ajustes de Perfil </ion-text>
+      </div>
+
+      
+
+      <div
+        
+        class="rowAlignCenter"
+      >
+        <span
+          class="material-icons"
+          style="
+            font-size: 20px;
+            color: var(--blackColor);
+            margin-right: 10px;
+          "
+        >
+          vpn_key
+        </span>
+        <ion-text class="blackColor14Bold"> Términos de Uso </ion-text>
+      </div>
+
+      <div
+        
+        class="rowAlignCenter"
+        style="margin: 25px 0"
+      >
+        <span
+          class="material-icons"
+          style="
+            font-size: 20px;
+            color: var(--blackColor);
+            margin-right: 10px;
+          "
+        >
+          star
+        </span>
+        <ion-text class="blackColor14Bold"> Califícanos </ion-text>
+      </div>
+
+      <div
+      (click)="'popover.dismiss();showLogoutDialog=true; showLogoutDialog=false; cerrarSesion();'"
+        class="rowAlignCenter"
+      >
+        <span
+          class="material-icons"
+          style="
+            font-size: 20px;
+            color: var(--blackColor);
+            margin-right: 10px;
+          "
+        >
+          logout
+        </span>
+        <ion-text class="blackColor14Bold"> Cerrar Sesión </ion-text>
+      </div>
+    </div>
+  </ng-template>
+</ion-content>

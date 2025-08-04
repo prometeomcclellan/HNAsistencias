@@ -1,0 +1,223 @@
+ion-content::part(background) {
+    /*
+    background: url("../../../../assets/images/bg.jpg") no-repeat center center /
+      cover;
+      */
+  }
+  
+  .shadow::part(background) {
+    /*
+    background: linear-gradient(
+      rgba(0, 0, 0, 0.1),
+      rgba(0, 0.1, 0, 0.7),
+      var(--blackColor)
+    );
+    */
+  }
+
+  .subtitle-inner{
+    padding: 0;
+    margin: 0 -10px;
+  }
+  .inner-card{
+    margin: 10px 0;
+  }
+
+  .inner-card-after{
+    margin: 10px 0;
+    height: 145px;
+  }
+  
+  .txtField {
+    --placeholder-color: var(--grayColor);
+    --placeholder-opacity: 0.7;
+    --padding-start: 15px;
+    --padding-end: 15px;
+    --padding-top: 15px;
+    --padding-bottom: 15px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 25px;
+  }
+  
+  ion-input:not(.country-search) {
+    background-color: rgba(255, 255, 255, 0.6);
+    border-width: 0px;
+    padding: 15px 0;
+    outline-style: none;
+    caret-color: var(--primaryColor);
+    flex: 1;
+    border-radius: 30px;
+    border: 1px solid lightgray;
+    color: var(--blackColor);
+    font-size: 15px;
+    font-weight: 700;
+  }
+  
+  ion-input::placeholder {
+    color: var(--blackColor);
+    font-size: 10px;
+    font-weight: 700;
+  }
+  
+  ion-chip:not(.dis-chip, .chip-cancel, .chip-view, .chip-select, .chip-request,
+  .chip-driver-client){
+    height: 130px;
+    padding: 0;
+    width: 100%;
+      z-index: 999;
+      margin-left: 0px;
+  }
+
+.chip-view{
+    width: 47%;
+    margin-left: 0.3rem;
+    text-align: center;
+    padding-left: 6%;
+}
+
+.chip-select{
+    width: 47%;
+    margin-left: 0.3rem;
+    text-align: center;
+    padding-left: 9%;
+    float: right;
+}
+
+.chip-driver-client{
+  height: 50px;
+  padding: 0;
+  width: 80%;
+  z-index: 999;
+  margin-left: 0px;
+  text-align: right;
+}
+
+ion-checkbox {
+  text-align: right;
+    float: right;
+  label{
+    text-align: right;
+    float: right;
+  }
+}
+
+.chip-request{
+  height: 50px;
+  padding: 0;
+  width: 94%;
+  z-index: 999;
+  margin-left: 3.5%;
+  margin-bottom: 3%;
+  text-align: center;
+}
+
+#requestText{
+  padding-left: 24%;
+  font-size: 1.1rem;
+}
+
+  .chip-cancel {
+    position: absolute;
+    top: 7%;
+    right: 0;
+    width: 30%;
+    height: 47px;
+    padding-left: 8.5%;
+  }
+
+  
+  
+  .dis-chip{
+    //--background: #7da1c4;
+    //--color: #fff;
+    width: 100%;
+    height: auto;
+    margin-left: 0px;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+
+
+  ion-textarea.custom {
+    --background: white;
+    --color: black;
+    --padding-end: 10px;
+    --padding-start: 10px;
+    --placeholder-color: gray;
+    --placeholder-opacity: 0.8;
+    border : 1px solid gray;
+    border-radius : 9px;
+    font-size: 1.1rem;
+    font-weight: bold;
+  }
+
+  ion-spinner{
+	position: fixed;
+    top: 28%;
+    left: 40%;
+    z-index: 999;
+    width: 20%;
+    height: 20%;
+}
+
+#spinFooter{
+	position: fixed;
+    background: black;
+    opacity: 0.6;
+    height: 100vh;
+    width: 100vw;
+    z-index: 900;
+    bottom: 0;
+}
+  
+
+  //////////////////////////////////////@at-root
+  /// 
+  /// /* HTML: <div class="loader"></div> */
+  /// 
+
+.loader-text{
+  position: absolute;
+  top: 55%;
+  left: 30%;
+}
+
+.loader {
+  position: absolute;
+  top: 40%;
+  width: 20px;
+  aspect-ratio: 1;
+  background: #10069f;
+  box-shadow: 0 0 60px 15px #1e177e;
+  transform: translate(-80px);
+  clip-path: inset(0);
+  animation:
+    l4-1 0.75s ease-in-out infinite alternate,
+    l4-2 1.5s   ease-in-out infinite;
+}
+@keyframes l4-1 {
+  100% {transform: translateX(370px)}
+}
+@keyframes l4-2 {
+   33% {clip-path: inset(0 0 0 -100px)}
+   50% {clip-path: inset(0 0 0 0)     }
+   83% {clip-path: inset(0 -100px 0 0)}
+}
+
+
+// inputs
+ion-input.custom-placeholder::part(native)::-webkit-input-placeholder {
+  font-size: 10px;
+}
+
+ion-input.custom-placeholder::part(native)::-moz-placeholder {
+  font-size: 10px;
+}
+
+ion-input.custom-placeholder::part(native):-ms-input-placeholder {
+  font-size: 10px;
+}
+
+ion-input.custom-placeholder::part(native)::placeholder {
+  font-size: 10px;
+}

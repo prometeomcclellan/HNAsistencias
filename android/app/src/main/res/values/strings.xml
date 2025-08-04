@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Asistencias HN</string>
+    <string name="title_activity_main">Asistencias HN</string>
+    <string name="package_name">com.asistencias.hn</string>
+    <string name="custom_url_scheme">com.asistencias.hn</string>
+</resources>

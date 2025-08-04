@@ -1,0 +1,135 @@
+.close-search, .close-notifications{
+    --background: #f14f23;
+    --background-activated: #a8462a;
+    --background-hover: #f66e48;
+    --border-radius: 15px;
+    --box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+    --color: white;
+    height: 30px;
+  }
+  
+  .my-custom-class .modal-wrapper, #modal-localidad {    
+    //--height: 90%;
+    position: absolute; 
+    left: 5%;
+    top: 5%;
+    --width: 90%;
+    border-radius: 25px;
+    display: block;
+    overflow-x: scroll;
+  }
+  
+  ion-spinner{
+      position: fixed;
+      top: 28%;
+      left: 40%;
+      z-index: 999;
+      width: 20%;
+      height: 20%;
+      //background-color: #00213f;
+  }
+  
+  n-status-1{
+    font-weight: bolder;
+    color: black;
+  }
+  
+  .atencion-id{
+    color: white;
+    padding: 10px;
+    border-radius: 30px;
+    margin-bottom: 5px;
+    text-align: center;
+  }
+  
+  n-status-2{
+    font-weight: lighter;
+    color: gray;
+  }
+  
+  #spinFooter{
+      position: fixed;
+      background: black;
+      opacity: 0.6;
+      height: 100vh;
+      width: 100vw;
+      z-index: 900;
+      bottom: 0;
+  }
+  
+  .unread{
+    font-weight: bold;
+  }
+  
+  .read{
+    font-weight: inherit;
+  }
+  
+  ion-avatar {
+    //    --border-radius: 4px;
+        filter:none !important;
+    
+        ion-icon{
+            //font-size: 2rem;
+            //position: absolute;
+            //top: 8vh;
+        }
+    }
+  
+    ion-split-pane{
+      --side-width: 100%;
+      --side-max-width: 100%;
+    }
+  
+    .filter-orange{
+      filter: invert(48%) sepia(79%) saturate(2476%) hue-rotate(86deg) brightness(118%) contrast(119%);
+  }
+  
+  ion-accordion {
+    margin: 0 auto;
+    --width: 100% !important;
+  }
+  
+  ion-accordion-group {
+    width: 100%;
+  }
+  
+  ion-accordion.accordion-expanding,
+  ion-accordion.accordion-expanded {
+    width: 100%;//calc(100% - 32px);
+  
+    margin: 16px auto;
+  }
+  
+  ion-accordion.accordion-collapsing ion-item[slot='header'],
+  ion-accordion.accordion-collapsed ion-item[slot='header'] {
+    --background: var(--ion-color-light);
+    --color: var(--ion-color-light-contrast);
+  
+  }
+  
+  ion-accordion.accordion-expanding ion-item[slot='header'],
+  ion-accordion.accordion-expanded ion-item[slot='header'] {
+    --background: #7da1c4;//var(--ion-color-primary);
+    --color: white;//var(--ion-color-primary-contrast);
+  }
+  
+  ion-item {
+    --padding-start: 0;
+  }
+  
+  .agent-thumbnail{
+    width: 60px;
+      height: 60px;
+      margin: 0 10px 0 0;
+      --border-radius: 4px;
+  }
+  
+  .segment-item-atenciones{
+    padding: 10px;
+    color: #7da1c4;
+  }
+  
+  .home-label{
+    margin-left: 15px;
+  }

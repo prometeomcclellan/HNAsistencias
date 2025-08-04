@@ -1,0 +1,447 @@
+<ion-header [translucent]="false">
+  <ion-toolbar id="profile-toolbar" color="primary" style="color: white;">
+    <div style="display: flex; justify-content: flex-end; padding: 20px 13px">
+      <ion-icon
+        (click)="goBack()"
+        name="arrow-back"
+        color="whiteColor"
+        style="font-size: 24px; position: absolute; left: 5px"
+      ></ion-icon>
+       <div color="whiteColor" style="position:absolute;left:10%;font-size:1.1rem;top:38%;">Perfil</div>
+      <ion-icon
+        id="openMenuAgente"
+        name="ellipsis-vertical"
+        color="whiteColor"
+        style="font-size: 20px"
+      ></ion-icon>
+      <ion-popover
+        mode="md"
+        #popover
+        trigger="openMenuAgente"
+        alignment="left"
+        class="menu"
+      >
+        <ng-template>
+          <div
+            class="column margin20"
+            style="background-color: var(--whiteColor)"
+          >
+            <div
+              (click)="popover.dismiss();goTo('profile-settings')"
+              class="rowAlignCenter"
+              style="margin-bottom: 25px;"
+            >
+              <span
+                class="material-icons"
+                style="
+                  font-size: 20px;
+                  color: var(--blackColor);
+                  margin-right: 10px;
+                "
+              >
+                person_outline
+              </span>
+              <ion-text class="blackColor14Bold"> Ajustes de Perfil </ion-text>
+            </div>
+
+            
+
+            <div
+              (click)="popover.dismiss();goTo('terms-of-use')"
+              class="rowAlignCenter"
+            >
+              <span
+                class="material-icons"
+                style="
+                  font-size: 20px;
+                  color: var(--blackColor);
+                  margin-right: 10px;
+                "
+              >
+                vpn_key
+              </span>
+              <ion-text class="blackColor14Bold"> Términos de Uso </ion-text>
+            </div>
+
+            <div
+              (click)="popover.dismiss(); goRate()"
+              class="rowAlignCenter"
+              style="margin: 25px 0"
+            >
+              <span
+                class="material-icons"
+                style="
+                  font-size: 20px;
+                  color: var(--blackColor);
+                  margin-right: 10px;
+                "
+              >
+                star
+              </span>
+              <ion-text class="blackColor14Bold"> Califícanos </ion-text>
+            </div>
+
+            <div
+              (click)="popover.dismiss();showLogoutDialog=true"
+              class="rowAlignCenter"
+            >
+              <span
+                class="material-icons"
+                style="
+                  font-size: 20px;
+                  color: var(--blackColor);
+                  margin-right: 10px;
+                "
+              >
+                logout
+              </span>
+              <ion-text class="blackColor14Bold"> Cerrar Sesión </ion-text>
+            </div>
+          </div>
+        </ng-template>
+      </ion-popover>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <br>
+  <ion-grid id="eleP" style="height: 100%; overflow-y: scroll; width: 100%; padding: 0; margin: 0;">
+    <ion-row>
+      <ion-accordion-group #accordionGroup id="accordionGroup" [multiple]="true" [value]="['first']" class="ion-no-padding"
+      style="width:100%;margin:0">
+      <ion-accordion (click)="openAccordionData('first')" value="first" class="ion-no-padding"
+      style="margin:0;width:100%; overflow-y: scroll;">
+        <ion-item slot="header">
+          <ion-label>Datos de Usuario</ion-label>
+        </ion-item>
+        <div class="ion-no-padding" slot="content" style="height: 460px;">
+          <ion-card *ngIf="isAgentLoaded == true" style="height: 100%;">
+              
+            <ion-card-subtitle style="margin-left: 0px;">
+              <ion-grid>
+                <ion-row>
+
+                  <ion-col size="12">
+                    <ion-chip color="primary" class="dis-chip">
+                      <ion-thumbnail id="avatarPerfilAgente" style="filter: none;"> 
+                        <img id="profilePhotoAgente"  [src]="user.Fotografia" alt="" style="width: 100px;
+                        height: 100px;
+                        max-width: 100px;
+                        border-radius: 15px;
+                        "
+                        onerror="this.src='../../assets/img/usuario.svg'">
+                        
+                      </ion-thumbnail>
+                      <ion-icon name="eye" 
+                        style="
+                        position: absolute;
+                        bottom: 5%;
+                        right: 3%;
+                        background: #10069f;
+                        border-radius: 50%;
+                        padding: 9px;
+                        border: 1px solid #10069f;
+                        color: white;
+                        font-size: 1.2rem;"
+                        (click)="openModalImagen(user.Fotografia.split(',')[1], 0)">
+                      </ion-icon>
+                      <ion-label>{{user.NombreAgente}}</ion-label>
+                    </ion-chip>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+              
+            </ion-card-subtitle>
+            
+            <ion-card-subtitle style="margin-left: 15px;margin-top: 1%;">
+              <ion-grid>
+                <ion-row>
+                  <ion-col size="4"><strong> Proveedor : </strong></ion-col>
+                  <ion-col size="8">{{user.NombreAgente}}</ion-col>
+                </ion-row>
+              </ion-grid>
+            </ion-card-subtitle>
+            <ion-card-subtitle style="margin-left: 15px;margin-top: 1%;">
+              <ion-grid>
+                <ion-row>
+                  <ion-col size="4"><strong> Teléfono : </strong></ion-col>
+                  <ion-col size="8">{{user.MovilServicio}}</ion-col>
+                </ion-row>
+              </ion-grid>
+            </ion-card-subtitle>
+            <ion-card-subtitle style="margin-left: 15px;">
+              <ion-grid>
+                <ion-row>
+                  <ion-col size="4"><strong> Correo : </strong></ion-col>
+                  <ion-col size="8">{{user.Usuario}}</ion-col>
+                </ion-row>
+              </ion-grid>
+              <ion-grid style="position: absolute; width: 96%;">
+                <ion-row>
+                  <ion-col size="6" (click)="openSelect()" style="border-bottom-left-radius: 9px;border: 1px solid lightgray;">
+                    
+                    <!--ion-item>
+                      <ion-label id="miLabelX">Razón de Rechazo</ion-label -->
+                      <ion-select #estadoSelectAgent id="estadoSelectAgent" class="text-size-xs" [(ngModel)]="elEstado" multiple="false" 
+                        style="float: right; color: white;display: none;" (ionChange)="handleSelect()" ok-text="Seleccionar" cancel-text="Cancelar"
+                        (ionCancel)="'handleCancel()'">
+                        <ion-select-option  *ngFor="let razon of razonesAsignacion; let i = index;" [value]="razon.Id"
+                        [hidden]="razon.Id == 6">
+                          {{razon.Estado}}
+                        </ion-select-option>
+                      </ion-select>
+                    <!--/ion-item -->
+  
+                    <ion-grid>
+                      <ion-row>
+                        <ion-col size="9">
+                          <ion-card-subtitle>
+                            <ion-label><strong>Ausente</strong></ion-label>
+                          </ion-card-subtitle>
+                        </ion-col>
+                        <ion-col size="3">
+                          <ion-toggle [enableOnOffLabels]="true" [checked]="agentStatus">Habilitar Unidad</ion-toggle>
+                        </ion-col>
+                      </ion-row>
+                    </ion-grid>
+                  </ion-col>
+                  <ion-col size="6" (click)="setStatusAgent(1)" style="background: #10069f;border-bottom-right-radius: 9px;">
+                    <ion-grid>
+                      <ion-row>
+                        <ion-col size="12">
+                          <ion-card-subtitle style="text-align: right; color: white; margin-right: 13px;">
+                            <ion-label><strong>Disponible</strong></ion-label>
+                          </ion-card-subtitle>
+                        </ion-col>
+                      </ion-row>
+                    </ion-grid>
+                    
+                  </ion-col>
+                </ion-row>
+              </ion-grid><br>
+            </ion-card-subtitle>
+            
+          </ion-card>
+        </div>
+      </ion-accordion>
+      <ion-accordion (click)="openAccordionData('second')" value="second"
+        style="margin:0;width:100%">
+          <ion-item slot="header">
+            <ion-label>Datos de Unidad</ion-label>
+          </ion-item>
+          <div class="ion-no-padding" slot="content" style="height: 60%;">
+            <ion-card>
+              <ion-card-subtitle style="margin-left: 0px;margin-top: 1%;">
+                <ion-grid>
+                  <ion-row>
+
+                    <ion-col size="12">
+                      <ion-chip color="primary" class="dis-chip">
+                        <ion-thumbnail id="avatarUnidadAgente" style="filter: none;"> 
+                          <img id="unidadPhotoAgente"  [src]="miUnidad.unidadFoto" alt="" style="width: 100px; height: 100px; max-width: 100px;border-radius: 15px; border: 6px solid #10069f;"
+                          onerror="this.src='../../assets/iconos/asegurado.svg'">
+                          
+                        </ion-thumbnail>
+                        <ion-icon name="eye" style="position: absolute;
+                        bottom: 5%;
+                        right: 3%;
+                        background: #10069f;
+                        border-radius: 50%;
+                        padding: 9px;
+                        border: 1px solid #10069f;
+                        color: white;
+                        font-size: 1.2rem;"
+
+                          (click)="openModalImagen(miUnidad.unidadFoto.split(',')[1], 1)"></ion-icon>
+                        <ion-label>{{miUnidad.unidadNombre}}</ion-label>
+                      </ion-chip>
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </ion-card-subtitle>
+
+              <ion-card-subtitle style="margin-left: 15px;margin-top: 1%;">
+                <ion-grid>
+                  <ion-row>
+                    <ion-col size="4"><strong> Placa : </strong></ion-col>
+                    <ion-col size="8">{{miUnidad.unidadPlaca}}</ion-col>
+                  </ion-row>
+                </ion-grid>
+              </ion-card-subtitle>
+              <ion-card-subtitle style="margin-left: 15px;margin-top: 1%;">
+                <ion-grid>
+                  <ion-row>
+                    <ion-col size="4"><strong> Tipo : </strong></ion-col>
+                    <ion-col size="8">{{miUnidad.unidadTipo}}</ion-col>
+                  </ion-row>
+                </ion-grid>
+              </ion-card-subtitle>
+              <ion-card-subtitle style="margin-left: 15px;margin-top: 1%;">
+                <ion-grid>
+                  <ion-row>
+                    <ion-col size="4"><strong> Subtipo : </strong></ion-col>
+                    <ion-col size="8">{{miUnidad.unidadSubTipo}}</ion-col>
+                  </ion-row>
+                </ion-grid>
+              </ion-card-subtitle>
+              <!--ion-card-subtitle style="margin-left: 15px;margin-top: 1%;">
+                <img alt="Unidad de asistencia tipo grua" [src]="miUnidad.unidadFoto" />
+              </!--ion-card-subtitle -->
+
+              <ion-card-subtitle style="margin-left: 15px;margin-top: 1%;">
+                <ion-grid>
+                  <ion-row>
+                    <ion-col size="6" (click)="openSelectUnit()" style="border-bottom-left-radius: 9px;border: 1px solid lightgray;">
+                      
+                      <!--ion-item>
+                        <ion-label id="miLabel">Razón de Rechazo</ion-label -->
+                        <ion-select #estadoSelectUnitAgent id="estadoSelectUnitAgent" class="text-size-xs" [(ngModel)]="elEstadoUnidad" multiple="false" 
+                          style="float: right; color: white;display: none;" (ionChange)="handleSelectUnit()" ok-text="Seleccionar" cancel-text="Cancelar"
+                          (ionCancel)="'handleCancel()'">
+                          <ion-select-option  *ngFor="let razon of razonesAsignacionUnidad; let i = index;" [value]="razon.Id"
+                          [hidden]="razon.Id == 6">
+                            {{razon.Estado}}
+                          </ion-select-option>
+                        </ion-select>
+                      <!--/ion-item -->
+      
+                      <ion-grid>
+                        <ion-row>
+                          <ion-col size="9">
+                            <ion-card-subtitle>
+                              <ion-label><strong>Inactiva</strong></ion-label>
+                            </ion-card-subtitle>
+                          </ion-col>
+                          <ion-col size="3">
+                            <ion-toggle [enableOnOffLabels]="true" [checked]="unitStatus">Habilitar Unidad</ion-toggle>
+                          </ion-col>
+                        </ion-row>
+                      </ion-grid>
+                    </ion-col>
+                    <ion-col size="6" (click)="'setStatusUnit(1)'" style="background: #10069f;border-bottom-right-radius: 9px;">
+                      <ion-grid>
+                        <ion-row>
+                          <ion-col size="12">
+                            <ion-card-subtitle style="text-align: right; color: white; margin-right: 13px;">
+                              <ion-label><strong>Disponible</strong></ion-label>
+                            </ion-card-subtitle>
+                          </ion-col>
+                        </ion-row>
+                      </ion-grid>
+                      
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </ion-card-subtitle>
+
+              
+              <!--ion-card-header>
+                <ion-card-title>{{miUnidad.unidadNombre}}</ion-card-title>
+                <ion-card-subtitle>Placa {{miUnidad.unidadPlaca}}</ion-card-subtitle>
+              </!--ion-card-header -->
+            
+            </ion-card>
+          </div>
+        </ion-accordion>
+
+        <ion-accordion (click)="openAccordionData('third')" value="third"
+        style="margin:0;width:100%">
+          <ion-item slot="header">
+            <ion-label>Datos de Atenciones</ion-label>
+          </ion-item>
+          <div class="ion-no-padding" slot="content" style="height: 60%;">
+
+            <ion-list [inset]="true" style="width: 100%;margin-left: 0;">
+              <ion-item *ngFor="let atencion of results; let i = index;" (click)="verExpedienteBusqueda(atencion.IdAtencion, indexInput.value)" style="padding: 5px;border-radius:10px;">
+                <ion-grid style="width:100%;">
+                  <ion-row>
+                    <ion-col class="atencion-id-agent" size="2" [style.--color]="atencion.ColorEstado">{{ atencion.IdAtencion }}</ion-col>
+                    <ion-col size="6" style="font-size: 0.9rem;">{{atencion.Cliente}}</ion-col>
+                    <ion-col size="4" style="text-align: right;">{{atencion.Fecha}} <small style="color: gray;">{{atencion.Hora}}</small></ion-col>
+                    <ion-col size="12" style="font-size: 0.7rem;">{{atencion.Servicio}}</ion-col>
+                    
+                  </ion-row>
+                </ion-grid>
+                <ion-input [hidden]="true" #colorInput [value]="atencion.ColorEstado" style="display: none;"></ion-input>
+                <ion-input #indexInput [hidden]="true" [value]="i" class="index-input" style="display: none;"></ion-input>
+              </ion-item>
+              <ion-item style="color: white;">Ajustadores Ficohsa por Porsalud</ion-item>
+              <br><br><br><br><br>
+            </ion-list>
+
+          </div>
+        </ion-accordion>
+    </ion-accordion-group>
+    </ion-row>
+  </ion-grid>
+</ion-content>
+
+
+<ion-modal #modal class="Img" #appointmentAlert [isOpen]="openFoto" [canDismiss]="canDismiss">
+	<ng-template>
+		<ion-content (click)="openFoto=false">
+      <br><br><br><br><br>
+      <ion-img [src]="'data:image/jpeg;base64,'+foto"></ion-img>
+      <ion-buttons style="position:absolute; top:3%; width: 100%;">
+        <ion-grid style="width: 100%;">
+          <ion-row style="">
+            <ion-col size="6">
+              <ion-button color="primary" (click)="cancelEdit()">
+                <ion-icon style="font-size: 2rem;" name="chevron-back"></ion-icon>
+              </ion-button>
+            </ion-col>
+            <ion-col size="6" style="text-align: right;">
+              <!--ion-button color="primary" (click)="'guardarFoto(fotoTipo)'">
+                <ion-icon style="font-size: 2.3rem;" name="checkmark-circle"></ion-icon>
+              </!--ion-button -->
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+        
+        
+      </ion-buttons>
+
+      
+			
+      <ion-footer #fotoFooter id="fotoFooter">
+        <ion-chip color="warning" style="text-align: justify; line-height: 1.1rem;">
+          La fotografía agregada a tu perfil es la que se registró a través del canal oficial
+          facilitado a tu proveedor. Si por alguna razón no aparece o la que aparece no es 
+          tu imagen, deberás agregarla o actualizarla a través del canal oficial de tu proveedor.
+        </ion-chip>
+
+        <!--ion-grid style="position: absolute; width: 100%;">
+          <ion-row>
+            <ion-col size="6" (click)="abrirGaleria()" style="border-bottom-left-radius: 9px;border: 1px solid lightgray;background: white;">
+             <ion-grid>
+                <ion-row>
+                  <ion-col size="9">
+                    <ion-card-subtitle>
+                      <ion-label><strong>Galería</strong></ion-label>
+                    </ion-card-subtitle>
+                  </ion-col>
+                  <ion-col size="3">
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+            </ion-col>
+            <ion-col size="6" (click)="abrirCamara()" style="background: #10069f;border-bottom-right-radius: 9px;">
+              <ion-grid>
+                <ion-row>
+                  <ion-col size="12">
+                    <ion-card-subtitle style="text-align: right; color: white; margin-right: 13px;">
+                      <ion-label><strong>Fotografía</strong></ion-label>
+                    </ion-card-subtitle>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+              
+            </ion-col>
+          </ion-row>
+        </!--ion-grid -->
+      </ion-footer>
+      
+		</ion-content>
+	</ng-template>
+</ion-modal>

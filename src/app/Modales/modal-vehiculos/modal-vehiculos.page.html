@@ -1,0 +1,25 @@
+<ion-content [fullscreen]="true" style="height: auto; width:100%" class="ion-no-padding"
+color="light">
+<ion-icon color="primary" style="font-size: 2rem;    font-size: 2rem;
+      position: absolute;
+      top: 35px;
+      left: 15px;" name="chevron-down" (click)="dismissModal()"></ion-icon>
+
+  <br><br><br>
+  <ion-list [inset]="true">
+    <ion-item *ngFor="let vehiculo of filtroVehiculos" style="margin-bottom: 6px;margin-top: 10px;" 
+    (click)="getVehiculoId(vehiculo.Id)" class="driver-item">
+      <ion-thumbnail  slot="start" class="country-thumbnail" style="width: 60px;
+      height: 60px;
+      margin: 0 10px 0 0;
+      --border-radius: 4px;
+      filter: none;">
+        <img class="country-pic" src={{vehiculo.Fotografia}} onerror="this.src='../../assets/iconos/coche.svg'"/>
+      </ion-thumbnail>
+      <ion-label class="vehicle-label" style="color: gray;">{{vehiculo.Marca}} {{vehiculo.Modelo}} {{vehiculo.Year}}, {{vehiculo.Chasis}} 
+        {{vehiculo.NumeroPlaca}}
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

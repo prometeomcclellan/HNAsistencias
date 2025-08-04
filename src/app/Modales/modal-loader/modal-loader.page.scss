@@ -1,0 +1,33 @@
+ion-spinner:not(.spinner-button){
+	position: fixed;
+    top: 40%;
+    left: 30%;
+    z-index: 30000;
+    width: 20%;
+    height: 20%;
+}
+
+
+
+#spinFooter{
+	position: fixed;
+    background: black;
+    opacity: 0.6;
+    height: 100vh;
+    width: 100vw;
+    z-index: 29900;
+    bottom: 0;
+}
+
+:host {
+  ion-content {
+    --background: rgba(0, 0, 0, 0.6); /* Fondo negro semitransparente */
+  }
+
+  .spinner-container {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+ }
+}

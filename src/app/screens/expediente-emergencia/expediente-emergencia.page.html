@@ -1,0 +1,424 @@
+ 
+<ion-content 
+  class="whiteColor"
+  [fullscreen]="true"
+  [scrollEvents]="true"
+  (ionScroll)="handleScroll($any($event))"
+  
+  >
+    
+ <ion-grid id="saludoInicial" style="background: transparent; height: 100%;padding: 0; display: inherit; position: fixed;left: 0; top: 0; z-index: 1000;
+  width: 100%;">
+    <ion-row style="    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1020;">
+      <ion-col size="12">
+        <ion-chip id="chipInfoVehiculo" class="chip-info-vehiculo">
+          <ion-label>
+            <ion-card class="card-saludo ion-no-padding">
+            <ion-card-header style="width: 300px;">
+                    <ion-thumbnail  class="country-thumbnail" style="width: 60px;
+    height: 60px;
+    margin: 0 10px 0 0;
+    --border-radius: 4px;
+    filter: none;
+    position: absolute;
+    right: 0;
+    z-index: 1124;
+    top: 40px;">
+        <img class="country-pic" src=some onerror="this.src='../../assets/iconos/coche.svg'"/>
+      </ion-thumbnail>
+
+                <ion-card-title *ngIf="isAndroid == true" style="padding-top: 40px;" id="welcomeAndroid">{{vehiculoActual.Marca}} {{vehiculoActual.Modelo}} {{vehiculoActual.Year}}</ion-card-title>
+                <ion-card-subtitle><br></ion-card-subtitle>
+                <ion-card-title *ngIf="isAndroid == false" style="padding-top: 40px;" id="welcomeTopIOS">{{vehiculoActual.Marca}} {{vehiculoActual.Modelo}} {{vehiculoActual.Year}}</ion-card-title>
+
+              </ion-card-header>
+              <ion-card-content style="text-align: justify;">  
+                
+              </ion-card-content>
+            </ion-card>
+          </ion-label>
+          <ion-icon 
+          (click)="cerrarSaludo()"
+          name="close-circle"
+          style="    position: absolute;
+          right: 5%;
+          color: white;
+          font-size: 3rem;
+          top: 5%;"
+          ></ion-icon>
+        </ion-chip>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  
+    <ion-split-pane when="xs" contentId="mainEmergency">
+      <ion-menu contentId="mainEmergency">
+        <ion-header>
+          <ion-toolbar color="tertiary">
+            <ion-title></ion-title>
+          </ion-toolbar>
+        </ion-header>
+        <!--ion-content class="ion-padding"> Menu Content </!--ion-content -->
+      </ion-menu>
+    
+      <div class="ion-page" id="mainEmergency">
+        <ion-header>
+          <ion-toolbar>
+            <ion-title></ion-title>
+          </ion-toolbar>
+        </ion-header>
+        <ion-content class="ion-padding" style="overflow-y: scroll; height: 100%;"
+        id="ele"> 
+          <div id="loaderViewSubmit" class="loader" style="display:none;
+          top: 70px;
+          z-index: 999;
+          display: none;"></div>
+          <br>
+        </ion-content>
+
+        
+      </div>
+    </ion-split-pane>
+  
+    <ion-footer id="requestFooter" style="display: none;">
+      <ion-button expand="block" shape="round" color="primary" class="request-button"
+      (click)="validateForm()">
+        Enviar Solicitud
+      </ion-button>
+    </ion-footer>
+
+    <ion-chip color="primary" class="chip-cancel" (click)="cancelarSolicitud()">
+      <ion-label><ion-icon name="arrow-back"></ion-icon>&nbsp;&nbsp;Regresar</ion-label>
+    </ion-chip>
+  
+    <ion-card [ngClass]="isIPAD == true ? 'text-top-ipad' : 'text-top'">
+      <ion-card-content>
+        Para solicitar un servicio de asistencia, es necesario que elijas el servicio requerido.
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="solicitud-dato" style="border-radius: 30px; position: absolute;left:0;z-index: 999;width: 94.5%;    height: 17%;"
+    [style.top]="isIPAD == true ? '15%' : '23%'">
+      <ion-card-header style="width:100%; padding:0;padding-left: 10px;padding-top: 60px;">
+        <ion-card-title style=" position: absolute;left: 0;top: 0;width: 100%;height: 60px;background: var(--primaryColor);">
+          <ion-avatar style="position: absolute;
+              position: absolute;
+              top: 3%;
+              left: 0.5%;
+              width: 60px;
+              height: 60px;
+              z-index: 1000;">
+          <img src="../../assets/iconos/help_usuario.svg  "/>
+        </ion-avatar>
+        <ion-card-title style="margin-top: 13px;
+          color: white;
+          padding-left: 18%;
+          padding-top: 13px;"><small>Datos de Usuario</small></ion-card-title>
+        </ion-card-title>
+        
+        <ion-card-subtitle>
+
+          <div>
+          Nombre: {{datosGenerales.Nombre}}<br>
+          Identidad : {{identidades.NumeroIdentificacion}}<br>
+          Teléfono : {{datosClienteApp.Celular}}<br>
+          Correo : {{datosClienteApp.Correo}}
+          </div>
+        </ion-card-subtitle>
+      </ion-card-header>
+    
+    </ion-card>
+
+    <ion-card class="solicitud-dato" style="border-radius: 30px; position: absolute;top: 42.5%;left:0;z-index: 999;width: 94.5%;    height: 20%;">
+      <ion-card-header style="width:100%; padding:0;padding-left: 10px;padding-top: 60px;">
+        <ion-card-title style=" position: absolute;left: 0;top: 0;width: 100%;height: 60px;background: var(--primaryColor);">
+          <ion-avatar style="position: absolute;
+          top: 13%;
+          left: 2.5%;
+          z-index: 1000;
+          background: var(--tertiaryColor);
+          width: 45px;
+          height: 45px;
+          border-radius: 10px;">
+          <img src="../../assets/iconos/help_Servicio.svg  " class="contorno-svg"/>
+        </ion-avatar>
+        <ion-card-title style="margin-top: 13px;
+          color: white;
+          padding-left: 18%;
+          padding-top: 13px;"><small>Servicio Seleccionado</small></ion-card-title>
+        </ion-card-title>
+        <br>
+        <ion-card-subtitle id="etiquetaTipoServicio" color="danger" class="etiqueta-dato-requerido" style="display: none;">Esta selección es requerida</ion-card-subtitle>
+        {{servicioSeleccionado}}
+        <ion-card-subtitle><br>
+          <ion-list class="categoria-list-item" style="margin-top: -13px;
+    background: transparent;">
+            <!--ion-item>
+              <small style="width: 100%;">
+                <ion-select placeholder="Seleccionar Servicio" (ionChange)="setServicio($event)" [(ngModel)]="servvId"
+                (click)="setServiceStyle()">
+                  <div slot="label">
+                    Servicio
+                  </div>
+                  <ion-select-option id="servicioId" *ngFor="let servicio of servicios" [value]="servicio.Id">
+                    {{servicio.Nombre}}
+                </ion-select-option>
+                </ion-select>
+              </small>
+            </ion-item -->
+          </ion-list>
+        </ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-button id="modalServiciosBoton" shape="round" style="position: absolute; right: 10px; bottom:1%" size="small"
+      (click)="openModalTipoServicio(servicios, categoriaSeleccionada)"
+      >Seleccionar Servicio</ion-button>
+    </ion-card>
+    
+    <ion-card id="vehiculoSeleccionado" class="solicitud-dato" style="    border-radius: 30px;
+    position: absolute;
+    top: 65%;
+    left: 0px;
+    z-index: 999;
+    width: 94.5%;
+    height: 260px;
+    ">
+      <ion-card-header style="width:100%; padding:0;padding-left: 10px;padding-top: 0px;">
+        <ion-card-title style=" position: absolute;left: 0;top: 0;width: 100%;height: 60px;background: var(--primaryColor);">
+          <ion-avatar style="position: absolute;
+          top: 13%;
+          left: 2.5%;
+          z-index: 1000;
+          background: var(--tertiaryColor);
+           width: 45px;
+          height: 45px;
+          border-radius: 10px;">
+          <img src="../../assets/iconos/help_auto.svg  "/>
+        </ion-avatar>
+        <ion-card-title style="margin-top: 13px;
+          color: white;
+          padding-left: 18%;
+          padding-top: 13px;"><small>Vehículo Seleccionado</small></ion-card-title>
+          <ion-card-subtitle><br>
+            &nbsp;&nbsp;Seleccione el vehículo afiliado a su plan <br>(Haz click sobre él)
+          
+        </ion-card-subtitle>
+        </ion-card-title>
+      </ion-card-header>
+      <br>
+        <ion-card-content style="width: 100%;margin-top: -10px;">
+        <ion-grid class="ion-no-padding">
+          <ion-row class="ion-no-padding" style="width: 100%;">
+            
+            
+
+            <ion-col size="12" style="text-align: center; padding:0; margin-bottom: 10px;">
+              
+              <ion-card id="vehiculoSeleccionadoInner" class="card-vehiculo ion-no-padding" style="width: 100%;
+    padding: 0;
+    margin: 0;
+    display: inherit;
+    box-shadow: none;">
+                <ion-card-header style="width: 100%;">
+                  <ion-list id="vehiculosArreglo" [inset]="true" style="padding: 0; padding-top: 10px; overflow-y: scroll;
+                  height: 200px;
+                  margin: 0;
+                  margin-top: 60px;
+                  display: none;">
+                    <ion-item *ngFor="let vehiculo of vehiculosArray; let i = index" style="margin-bottom: 6px;margin-top: 10px; border-radius: 30px;" 
+                    (click)="getVehiculo(vehiculo, i)" class="driver-item" class="dato-vehiculo">
+                      <ion-thumbnail  slot="start" class="country-thumbnail" style="width: 60px;
+                      height: 60px;
+                      margin: 0 20px 0 0;
+                      --border-radius: 4px;
+                      filter: none;">
+                        <img src='../../assets/iconos/coche.svg' style="width: 40px; height:auto"/>
+                      </ion-thumbnail>
+                      <ion-text class="vehicle-label" style="color: gray;">{{vehiculo.Marca}} {{vehiculo.Modelo}} {{vehiculo.Year}}</ion-text>
+                    </ion-item>
+                  </ion-list>
+                    <!--ion-card-title *ngIf="isAndroid == true" style="padding-top: 40px;    padding-top: 40px;
+    padding-left: 0;
+    margin-left: -90px;" id="welcomeAndroid"><small>{{elVehiculo}}</small></!--ion-card-title>
+                    <ion-card-subtitle><br></ion-card-subtitle>
+                    <ion-card-title *ngIf="isAndroid == false" style="padding-top: 40px;    padding-top: 40px;
+    padding-left: 0;
+    margin-left: -90px;" id="welcomeTopIOS"><small>{{elVehiculo}}</small></ion-card-title -->
+
+                  </ion-card-header>
+                  <ion-card-content style="text-align: justify;">  
+                    
+                  </ion-card-content>
+                </ion-card>
+            </ion-col>
+
+          </ion-row>
+        </ion-grid>
+        <br><br><br><br>
+      </ion-card-content>
+  
+      <!--ion-button shape="round" style="position: absolute; right: 10px; bottom:1%" size="small"
+      (click)="openModalVehiculos(vehiculosArray.Vehiculos)"
+      >Cambiar Vehículo</!--ion-button -->
+    </ion-card>
+
+
+    <ion-card class="solicitud-dato" style="    position: absolute;
+    top: 101.5%;
+    left: 0;
+    z-index: 999;
+    width: 94.5%;
+    height: auto;
+    min-height: 25%;
+    border-radius: 30px;">
+      <ion-card-header style="width:100%; padding:0;padding-left: 10px;padding-top: 60px;">
+        <ion-card-title style=" position: absolute;left: 0;top: 0;width: 100%;height: 60px;background: var(--primaryColor);">
+          <ion-avatar style="position: absolute;
+          top: 13%;
+          left: 2.5%;
+          z-index: 1000;
+          background: var(--tertiaryColor);
+           width: 45px;
+          height: 45px;
+          border-radius: 10px;">
+          <img src="../../assets/iconos/help_mundo.svg  "/>
+        </ion-avatar>
+        <ion-card-title style="margin-top: 13px;
+          color: white;
+          padding-left: 18%;
+          padding-top: 13px;"><small>Ubicación De Servicio</small></ion-card-title>
+          <ion-card-subtitle><br>
+          &nbsp;&nbsp;El servicio se brindará en esta ubicación
+          <!--ion-icon name="trending-down" style="font-weight: bolder;
+          font-size: 3.3rem;
+          color: blueviolet;
+          position: absolute;
+          top: 10px;
+          margin-left: -80px;
+          rotate: 90deg;"></ion-icon -->
+        </ion-card-subtitle>
+        </ion-card-title>
+        
+        <ion-card-subtitle *ngIf="actualDireccion">
+          <br><br><br>
+         {{actualDireccion}}
+        </ion-card-subtitle>
+      </ion-card-header>
+    
+      <ion-button shape="round" style="position: absolute; right: 10px; bottom:1%" size="small"
+      (click)="goMap()"
+      >Seleccionar Ubicación</ion-button>
+    </ion-card>
+
+    <ion-card class="solicitud-dato" style="border-radius: 30px; position: absolute;top: 129%;left:0;z-index: 999;width: 94.5%;    height: auto;">
+      <ion-card-header style="width:100%; padding:0;padding-left: 10px;padding-top: 60px;">
+        <ion-card-title style=" position: absolute;left: 0;top: 0;width: 100%;height: 60px;background: var(--primaryColor);">
+          <ion-avatar style="position: absolute;
+          top: 13%;
+          left: 2.5%;
+          z-index: 1000;
+          background: var(--tertiaryColor);
+           width: 45px;
+          height: 45px;
+          border-radius: 10px;">
+          <img src="../../assets/iconos/help_camara.svg  "/>
+        </ion-avatar>
+        <ion-card-title style="margin-top: 13px;
+          color: white;
+          padding-left: 18%;
+          padding-top: 13px;"><small>Fotografías</small></ion-card-title>
+          <ion-card-subtitle><br>
+            <br>
+            &nbsp;&nbsp;(Opcional) Agrega imágenes desde tu<br> 
+            &nbsp;&nbsp;galería
+          
+        </ion-card-subtitle>
+        </ion-card-title>
+      </ion-card-header>
+      <br><br><br>
+        <ion-card-content style="width: 100%;margin-top: 0px;">
+        <ion-grid class="ion-no-padding">
+
+          <ion-row id="loaderContainer" class="ion-no-padding" style="width: 100%; display: none;">
+            <ion-col size="4">
+              <ion-spinner name="circular" color="primary" style="margin-top: 15%;"></ion-spinner>
+            </ion-col>
+          </ion-row>
+          
+          <ion-row id="loaderContainerNo" class="ion-no-padding" style="width: 100%; display: none;">
+
+            <ion-col class="foto-render" *ngFor="let foto of fotos; let i = index" size="4" style="text-align: center; padding:0; margin-bottom: 10px;">
+              
+              <ion-card *ngIf="i<9" style="margin:0; background-image: url('{{foto.Foto}}');
+              background-position: center; background-repeat: no-repeat;background-size: cover;width: 80px; height: 80px;
+              margin-left: 8px;"
+              (click)="handleModalImagen(i, foto.Foto, false)">
+                <ion-icon
+                (click)="handleModalImagen(i, foto.Foto, true)"
+                src="../../../assets/iconos/borrar.svg"
+                style="    position: absolute;
+                top: -20px;
+                right: -3px;
+                background: var(--pantoneRedColor);
+                color: white;
+                border-radius: 15px;
+                font-size: 1.5rem;
+                padding: 6px;
+                padding-right: 10px;
+                z-index: 999;
+                rotate: -45deg;
+                height: 60px;"
+              ></ion-icon>
+              </ion-card>
+            </ion-col>
+
+          </ion-row>
+        </ion-grid>
+        <br><br><br><br>
+      </ion-card-content>
+  
+      <ion-button shape="round" style="position: absolute; right: 10px; bottom:1%" size="small"
+      (click)="goPhotos()"
+      >Abrir Galería</ion-button>
+    </ion-card>
+
+    
+
+    <ion-card style="border-radius: 30px; position: absolute;top: 290%;left:0;z-index: 999;;width:926%; height: auto;box-shadow: none;">
+      <ion-card-content style="width: 100%; padding-left: 30px;background: transparent;color: white;">
+        Envío de Datos
+      </ion-card-content>
+      <ion-button shape="round" color="medium" style="position: absolute; right: 10px; bottom:1%; height: 50px;
+      display: none;"
+      *ngIf="haySinPlan.length > 0"
+      [ngClass]="isIPAD == true ? 'boton-envio-ipad' : 'boton-envio'"
+      >Enviar Solicitud</ion-button>
+
+      <ion-button #botonEnvio id="botonEnvio" shape="round" color="primary" style="position: absolute; right: 10px; bottom:1%; height: 50px;
+      display: none;"
+      (click)="validateForm()"
+      *ngIf="haySinPlan.length == 0"
+      [ngClass]="isIPAD == true ? 'boton-envio-ipad' : 'boton-envio'"
+      >Enviar Solicitud</ion-button>
+    </ion-card>
+  
+    
+    <br><br><br><br><br><br><br><br><br>
+    <ion-label></ion-label>
+    <ion-label></ion-label>
+    <ion-label style="position: absolute; bottom:10%"></ion-label>
+
+    <!--ion-thumbnail style="position: fixed; bottom:20%;right:3%; z-index: 1000;">
+      <img src="../../../assets/iconos/cam-pantone.svg" style="fill: blue;"/>
+    </!--ion-thumbnail -->
+
+    <div *ngIf="isLoading" class="loading-overlay">
+      <div class="spinner-wrapper">
+        <ion-spinner name="lines" color="light"></ion-spinner>
+      </div>
+    </div>
+</ion-content>

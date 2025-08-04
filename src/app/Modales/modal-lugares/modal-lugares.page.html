@@ -1,0 +1,42 @@
+<ion-content [fullscreen]="true" style="height: auto; width:100%" class="ion-no-padding">
+
+  <ion-card id="lugaresCard" class="ion-no-padding" style="height: 80%;">
+    <ion-icon color="primary" style="font-size: 2rem;    font-size: 2rem;
+      position: absolute;
+      top: 15px;
+      left: 15px;" name="chevron-down" (click)="dismissModal()"></ion-icon>
+    <br><br><br><br>
+    <ion-card-header>
+      <ion-card-subtitle>
+        <strong>Lugares conocidos</strong>
+      </ion-card-subtitle>
+      
+    </ion-card-header>
+  
+    <ion-card-content style="overflow-y: scroll;height: 100%;" class="ion-no-padding">
+      <ion-list *ngIf="lugares.length > 0" [inset]="true" style="width: 100%;margin-left: 0; overflow-y: scroll;">
+        <ion-item *ngFor="let lugar of lugares; let i = index;"  
+        style="padding: 5px;border-radius:10px;height: 100%;"
+        (click)="getLugar(lugar.description, lugar.place_id)">
+          <ion-grid style="width:100%; height: 100%;">
+            <ion-row>
+              <ion-col size="12">{{lugar.description}}</ion-col>
+
+              
+
+            </ion-row>
+          </ion-grid>
+          <!--ion-input [hidden]="true" #colorInput [value]="poliza.LbEstadoColor" style="display: none;"></!--ion-input>
+          <ion-input #indexInput [hidden]="true" [value]="i" class="index-input" style="display: none;"></ion-input -->
+        </ion-item>
+        <ion-item style="color: white;">Ajustadores Ficohsa por Porsalud</ion-item>
+      </ion-list>
+
+    </ion-card-content>
+    
+  </ion-card>
+
+  
+
+
+</ion-content>

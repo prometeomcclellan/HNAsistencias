@@ -1,0 +1,18 @@
+ion-chip{
+    width: 94%;
+    margin-left: 3%;
+    margin-top: 5%;
+    height: 60px;
+    border-radius: 30px;
+}
+
+.chip-icon{
+    position: absolute;
+    right: 15px;
+}
+
+.chip-label{
+    margin-top: 13px;
+    font-size: 1rem;
+    text-transform: capitalize;
+}

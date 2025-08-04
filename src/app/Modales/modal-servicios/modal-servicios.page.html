@@ -1,0 +1,32 @@
+<ion-content [fullscreen]="true" style="height: auto; width:100%" class="ion-no-padding">
+
+  <ion-card id="serviciosCard" class="ion-no-padding" style="height: auto;">
+    <ion-icon color="primary" style="font-size: 2rem;    font-size: 2rem;
+      position: absolute;
+      top: 15px;
+      left: 15px;" name="chevron-down" (click)="dismissModal()"></ion-icon>
+    <br><br><br><br>
+    <ion-card-header>
+      
+      <ion-card-title>Categorías Disponibles</ion-card-title>
+    </ion-card-header>
+  
+    <ion-card-content style="overflow-y: scroll;" class="ion-no-padding">
+      <ion-radio-group [(ngModel)]="selectedOption" (ionChange)="selectServicio()">
+        <ion-item *ngFor="let servicio of servicios; let i = index">
+          <ion-label>
+            <small>{{servicio.Nombre}}</small>
+          </ion-label>
+          <ion-radio slot="start" [value]=servicio.Id></ion-radio>
+        </ion-item>
+      </ion-radio-group>
+
+      <br>
+    </ion-card-content>
+    
+  </ion-card>
+
+  
+
+
+</ion-content>

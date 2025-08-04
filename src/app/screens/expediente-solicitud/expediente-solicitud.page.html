@@ -1,0 +1,501 @@
+<ion-content [fullscreen]="true">
+  <ion-spinner color="tertiary" name="lines" id="loaderSpinner"></ion-spinner>
+  <ion-footer id="spinFooter"></ion-footer>
+  
+  <div id="loaderViewSubmit" class="loader" style="display:none;
+  top: 70px;
+  z-index: 999;
+  display: none;"></div>
+  <br>
+  <div style="display: flex; justify-content: flex-end; padding: 20px 13px">
+    <ion-icon
+      id="backButton"
+      (click)="goBack()"
+      name="arrow-back"
+      color="blackColor14Bold"
+      style="font-size: 24px; position: absolute; left: 5px; position: absolute; top: 10px; left: 10px"
+    ></ion-icon>
+  </div>
+  <!--ion-chip (click)="goBack()">Volver a Inicio</!--ion-chip -->
+  <ion-content 
+  class="whiteColor"
+  [fullscreen]="true"
+  [scrollEvents]="true"
+  (ionScroll)="handleScroll($any($event))"
+  >
+    <div class="column" style="margin: 20px; margin-top: 20px">
+      <ion-text class="blackColor16Bold"> Solicitud de Servicio</ion-text>
+      <ion-text class="--blackColor" style="margin-top: 5px;"> Crea un expediente </ion-text>
+    </div>
+
+    <ion-chip color="danger" class="chip-cancel" (click)="cancelarSolicitud()">
+      <ion-label>Cancelar</ion-label>
+    </ion-chip>
+
+    <ion-card style="height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    margin-right: 0;">
+              
+      <ion-card-subtitle style="margin-left: 0px;">
+        <ion-grid>
+          <ion-row>
+            <ion-col size="12">
+              <ion-chip color="primary">
+                <!--ion-thumbnail id="avatarPerfil" style="filter: none;position: absolute; top: 10px; left: 10px;"> 
+                  <img  [src]="datosGenerales.Fotografia" alt="" style="width: 100px; height: 100px; max-width: 100px;border-radius: 15px;"
+                  onerror="this.src='../../assets/img/usuario.svg'">
+                  
+                </!--ion-thumbnail>
+                <ion-icon name="camera" style="position: absolute;
+                bottom: 5%;
+                right: 3%;
+                background: #10069f;
+                border-radius: 50%;
+                padding: 9px;
+                border: 1px solid #10069f;
+                color: white;
+                font-size: 1.2rem;"
+                  ></ion-icon -->
+                <ion-label style="position: absolute; top: 15%; left: 15px;">{{datosGenerales.Nombre}}</ion-label>
+                <ion-label style="position: absolute; top: 30%; left: 15px;">Identidad : {{identidades.NumeroIdentificacion}}</ion-label>
+                <ion-label style="position: absolute; top: 45%; left: 15px;">Teléfono : {{datosClienteApp.Celular}}</ion-label>
+                <ion-label style="position: absolute; top: 60%; left: 15px;">Correo : {{datosClienteApp.Correo}}</ion-label>
+              </ion-chip>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-card-subtitle>
+
+      <div style="width: 100%;margin-top: 20px">
+        <swiper-container
+          #horizontalSwiper
+          id="horizontalSwiper"
+          class="trendy"
+          initial-slide="0"
+          slides-per-view="1.35"
+          centered-slides="true"
+          space-between="30"
+          lazy-preload-prev-next="2"
+          (slidechange)="horizontalSlideChangeCall()"
+        >
+          <swiper-slide>
+            <div class="horizontalSwiperWrapper">
+
+              <ion-card-subtitle class="subtitle-inner">
+                <ion-chip class="" style="height: 50px;">
+                  <ion-checkbox style="text-align: right;float: right;position: absolute; right: 15px;
+                    padding: 0;z-index: 999;" [checked]="clientIsDriver" (ionChange)="setDriver($event)">
+                    <small style="float: right;">El cliente es quien conduce? </small>
+                  </ion-checkbox>
+                </ion-chip>
+              </ion-card-subtitle>
+
+              <ion-card-subtitle class="subtitle-inner">
+                <ion-card class="inner-card">
+                  <ion-card-header>
+                    <ion-card-subtitle>Póliza Actual : {{polizaPredeterminada.Poliza}}</ion-card-subtitle>
+                    <ion-text [style.color]=polizaPredeterminada.LbEstadoColor><small style="text-align: right; float: right;">{{polizaPredeterminada.LbEstado}}</small></ion-text>
+                  </ion-card-header>
+                
+                  <ion-card-content>            
+                    <small id="categoriaActual" style="display: inherit;">
+                      Plan : {{polizaPredeterminada.LbPlan}}<br>
+                      Expiración : {{polizaPredeterminada.FechaExpiracion}}<br>
+                    </small>
+                  </ion-card-content>
+                  
+                  <ion-chip color="primary" class="chip-select" (click)="openModalPolizas(polizas, 2)">
+                    <ion-label><small>Mis Pólizas</small></ion-label>
+                  </ion-chip>
+                </ion-card>
+              </ion-card-subtitle>
+        
+              <ion-card-subtitle style="" class="subtitle-inner">
+                <ion-card class="inner-card">
+                  <ion-card-header>
+                    <ion-card-subtitle>Categoría Actual : </ion-card-subtitle>
+                  </ion-card-header>
+                
+                  <ion-card-content>            
+                    <small id="categoriaActual" style="display: inherit;">{{categoriaPredeterminada.Categoria}}</small>
+                  </ion-card-content>
+                  
+                  <ion-chip color="primary" class="chip-select" (click)="openModalCategorias()">
+                    <ion-label><small>Más Categorías</small></ion-label>
+                  </ion-chip>
+                </ion-card>
+              </ion-card-subtitle>
+
+              <ion-card-subtitle style="" class="subtitle-inner">
+                <ion-card class="inner-card">
+                  <ion-card-header>
+                    <ion-card-subtitle>Servicio Actual : </ion-card-subtitle>
+                  </ion-card-header>
+                
+                  <ion-card-content>            
+                    <small *ngIf="servicioActual" id="categoriaActual" style="display: inherit;">{{servicioActual.Nombre}}</small>
+                    <small *ngIf="!servicioActual" id="categoriaActual" style="display: inherit;color: red;">
+                      Fuera de póliza. Para solicitar este servicio favor contactar al 
+                      <strong style="color: #10069f;" (click)="llamarCabina()">
+                        (504)2280-2886 <ion-chip style="height: 30px;
+                                          width: 28%;
+                                          padding-left: 3%;
+                                          --background: #10069f;
+                                          --color: #7da1c4;">
+                                          Llamar
+                                        </ion-chip>
+                      </strong> 
+                    </small>
+                  </ion-card-content>
+                  
+                  <ion-chip color="primary" class="chip-select" (click)="openModalServicios(servicios)">
+                    <ion-label><small>Más Servicios</small></ion-label>
+                  </ion-chip>
+                </ion-card>
+              </ion-card-subtitle>
+        
+              
+            </div>
+          </swiper-slide>
+
+          <swiper-slide style="margin-top: 15%;">
+            
+            <ion-card-subtitle class="subtitle-inner">
+              <ion-chip class="" style="height: 50px;">
+                <ion-checkbox style="text-align: right;float: right;position: absolute; right: 15px;
+                  padding: 0;z-index: 999;" [checked]="reporterIsDriver" (ionChange)="setReporter($event)">
+                  <small style="float: right;">El cliente es quien reporta? </small>
+                </ion-checkbox>
+              </ion-chip>
+            </ion-card-subtitle>
+
+            <ion-card class="inner-card-after">
+
+             
+
+              <ion-card-header *ngIf="isSelectCountry==true">
+
+                
+                <ion-card-subtitle>País : {{paisSeleccionado}}</ion-card-subtitle>
+                <ion-thumbnail class="country-thumbnail" style="width: 30px;
+                  height: 30px;
+                  margin: 0 10px 0 0;
+                  --border-radius: 4px;
+                  filter: none;
+                  position: absolute;
+                  right: 0px;
+                  top: 10px;">
+                    <img class="country-pic" [src]=banderasPaisesHelp[indexSeleccionado].iconoBandera onerror="this.src='../../assets/banderas/mundo.svg'"/>
+                  </ion-thumbnail>
+              </ion-card-header>
+              <ion-chip color="primary" class="chip-select" (click)="openModalPaises()"
+              style="position: absolute; bottom:1%; right: 1%">
+                <ion-label><small>Seleccionar País</small></ion-label>
+              </ion-chip>
+            </ion-card>
+
+            <ion-card class="inner-card-after">
+              <ion-card-header *ngIf="isSelectCountry==true">
+                <ion-card-subtitle>Departamento : {{deptSeleccionado}}</ion-card-subtitle>
+              </ion-card-header>
+              <ion-chip color="primary" class="chip-select" (click)="openModalDepartamentos()"
+              style="position: absolute; bottom:1%; right: 1%">
+                <ion-label><small>Seleccionar Departamento</small></ion-label>
+              </ion-chip>
+            </ion-card>
+
+            <ion-card class="inner-card-after">
+              <ion-card-header *ngIf="isSelectCountry==true">
+                <ion-card-subtitle>Ciudad : {{ciudadSeleccionada}}</ion-card-subtitle>
+              </ion-card-header>
+              <ion-chip color="primary" class="chip-select" (click)="openModalCiudades()"
+              style="position: absolute; bottom:1%; right: 1%">
+                <ion-label><small>Seleccionar Ciudad</small></ion-label>
+              </ion-chip>
+            </ion-card>
+
+            <!--ion-card class="inner-card-after">
+              <ion-card-header *ngIf="isSelectCountry==true">
+                <ion-card-subtitle>Colonia/Barrio : {{coloniaSeleccionada}}</ion-card-subtitle>
+              </ion-card-header>
+              <ion-chip color="primary" class="chip-select" (click)="openModalColonias()">
+                <ion-label><small>Seleccionar Colonia</small></ion-label>
+              </ion-chip>
+            </!--ion-card -->
+
+          </swiper-slide>
+
+          <swiper-slide>
+            <div class="horizontalSwiperWrapper">
+
+              
+
+
+              <ion-card-subtitle class="subtitle-inner">
+                <ion-card class="inner-card">
+                  <!--div id="loaderView" class="loader"></!--div -->
+                  <ion-card-header>
+                    <ion-card-subtitle>Fecha Siniestro : </ion-card-subtitle>
+                  </ion-card-header>
+                
+                  <ion-card-content>            
+                    <small id="fechaActual" style="display: inherit;">{{fechaLocal}}</small>
+                  </ion-card-content>
+                
+                  <!--ion-chip color="warning" class="chip-view" (click)="openModalVehiculoAgregar()">
+                    <ion-label><small>Agregar Vehículo</small></ion-label>
+                  </!--ion-chip -->
+                  
+                  <ion-chip color="primary" class="chip-select" (click)="openModalFecha(fechaLocal)">
+                    <ion-label><small>Cambiar Fecha</small></ion-label>
+                  </ion-chip>
+                </ion-card>
+              </ion-card-subtitle>
+
+              
+
+              <ion-card-subtitle style="" class="subtitle-inner">
+                <ion-card class="inner-card">
+                  <!--div id="loaderView" class="loader"></!--div -->
+                  <ion-card-header>
+                    <ion-card-subtitle>Vehículo Actual : </ion-card-subtitle>
+                  </ion-card-header>
+                
+                  <ion-card-content>            
+                    <small id="vehiculoActual" style="display: none;">{{vehiculoActual.AutomovilMarca}} {{vehiculoActual.AutomovilModelo}} {{vehiculoActual.Color}} {{vehiculoActual.Year}}</small>
+                  </ion-card-content>
+                
+                  <ion-chip color="warning" class="chip-view" (click)="openModalVehiculoAgregar()">
+                    <ion-label><small>Agregar Vehículo</small></ion-label>
+                  </ion-chip>
+                  
+                  <ion-chip color="primary" class="chip-select" (click)="openModalVehiculos(vehiculosArray)">
+                    <ion-label><small>Mis Vehículos</small></ion-label>
+                  </ion-chip>
+                </ion-card>
+              </ion-card-subtitle>
+
+              
+              <!--ion-card-subtitle style="" class="subtitle-inner" *ngIf="categoriasConDireccion.includes(categoriaPredeterminada.Id)"></!--ion-card-subtitle -->
+              <ion-card-subtitle style="" class="subtitle-inner">
+                <ion-card class="inner-card">
+                  <small id="loaderText" class="loader-text">Cargando datos ...</small><br>
+                  <div id="loaderView" class="loader"></div>
+                  <ion-card-header>
+                    <ion-card-subtitle>Dirección Actual : </ion-card-subtitle>
+                  </ion-card-header>
+                
+                  <ion-card-content>            
+                    <small id="direccionActual" style="display: none;">{{direccionActual.Direccion}}</small>
+                  </ion-card-content>
+                
+                  <ion-chip color="warning" class="chip-view" (click)="goRequest()">
+                    <ion-label><small>Ubicación Mapa</small></ion-label>
+                  </ion-chip>
+                  
+                  <ion-chip color="primary" class="chip-select" (click)="openModalDirecciones()">
+                    <ion-label><small>Mis Direcciones</small></ion-label>
+                  </ion-chip>
+                </ion-card>
+              </ion-card-subtitle>
+              
+
+            </div>
+          </swiper-slide>
+          
+          <swiper-slide>
+
+            <ion-card-subtitle class="subtitle-inner">
+              <ion-card class="inner-card">
+                <ion-card-header>
+                  <ion-card-subtitle>Observaciones : </ion-card-subtitle>
+                </ion-card-header>
+              
+                <ion-card-content>            
+                  <ion-textarea style="border: 1px solid lightgray; border-radius: 15px; background: white;"
+                  id="obsText"  
+                  fill="solid"
+                    rows="6"
+                    helperText="Déjanos tus comentarios"
+                    errorText="..."
+                    [(ngModel)]="observaciones"
+                  ></ion-textarea>
+                </ion-card-content>
+              </ion-card>
+            </ion-card-subtitle>
+            
+            <ion-card-subtitle class="subtitle-inner">
+              <ion-card class="inner-card">
+                <ion-card-header>
+                  <ion-card-subtitle>Tel. reportante (Ej. 99999999) : </ion-card-subtitle>
+                </ion-card-header>
+              
+                <ion-card-content>            
+                  <ion-input
+                    type="tel"
+                      mode="ios"
+                      placeholder="Teléfono"
+                      class="txtField whiteColor14Bold custom-placeholder"
+                      color="primaryColor"
+                      [(ngModel)]="telefonoReportante"
+                      (ionChange)="setTelefonoRFeportante(telefonoReportante)"
+                    ></ion-input>
+                </ion-card-content>
+              </ion-card>
+            </ion-card-subtitle>
+
+            <ion-card-subtitle class="subtitle-inner">
+              <ion-card class="inner-card">
+                <ion-card-header>
+                  <ion-card-subtitle>Taller Destino : </ion-card-subtitle>
+                </ion-card-header>
+              
+                <ion-card-content>            
+                  <ion-input
+                    mode="ios"
+                    placeholder="Taller Destino"
+                    class="txtField whiteColor14Bold custom-placeholder"
+                    color="primaryColor"
+                    [(ngModel)]="taller"
+                  ></ion-input>
+                </ion-card-content>
+              </ion-card>
+            </ion-card-subtitle>
+
+            
+          </swiper-slide>
+
+          <swiper-slide>
+            <ion-card-subtitle *ngIf="reporterIsDriver == false" class="subtitle-inner">
+              <ion-card class="inner-card-after">
+                <ion-card-header>
+                  <ion-card-subtitle>Nombre del Reportante : </ion-card-subtitle>
+                </ion-card-header>
+              
+                <ion-card-content>            
+                  <ion-input
+                    mode="ios"
+                    placeholder="Reportante Nombre"
+                    class="txtField whiteColor14Bold custom-placeholder"
+                    color="primaryColor"
+                    [(ngModel)]="reportanteNombre"
+                  ></ion-input>
+                </ion-card-content>
+              </ion-card>
+            </ion-card-subtitle>
+
+            <ion-card-subtitle class="subtitle-inner" *ngIf="clientIsDriver == false">
+              <ion-card class="inner-card-after">
+                <ion-card-header>
+                  <ion-card-subtitle>Nombre del Conductor : </ion-card-subtitle>
+                </ion-card-header>
+              
+                <ion-card-content>            
+                  <ion-input
+                    mode="ios"
+                    placeholder="Conductor Nombre"
+                    class="txtField whiteColor14Bold custom-placeholder"
+                    color="primaryColor"
+                    [(ngModel)]="conductorNombre"
+                  ></ion-input>
+                </ion-card-content>
+              </ion-card>
+            </ion-card-subtitle>
+
+          </swiper-slide>
+
+          
+
+        </swiper-container>
+        
+      </div>
+
+      
+
+      
+      <br><br><br><br><br>
+    </ion-card>
+
+    
+
+    
+
+    
+    <!--div style="margin:20px; overflow: hidden">
+      <ion-input
+        mode="ios"
+        placeholder="Nombre y Apellido"
+        class="txtField whiteColor14Bold"
+        color="primaryColor"
+        [(ngModel)]="registrarNombreApellido"
+      ></ion-input>
+    </!--div>
+
+    <div style="margin:20px; overflow: hidden">
+      <ion-input
+        mode="ios"
+        placeholder="Número telefónico"
+        type="tel"
+        class="txtField whiteColor14Bold"
+        color="primaryColor"
+        [(ngModel)]="registrarTelefono"
+      ></ion-input>
+    </div>
+
+    <div style="margin:20px; overflow: hidden">
+      <ion-input
+        mode="ios"
+        placeholder="Email"
+        type="email"
+        class="txtField whiteColor14Bold"
+        color="primaryColor"
+        [(ngModel)]="registrarEmail"
+      ></ion-input>
+    </div>
+
+    <div style="margin: 20px; overflow: hidden">
+      <ion-input
+        mode="ios"
+        placeholder="Contraseña"
+        type="password"
+        class="txtField whiteColor14Bold"
+        color="primaryColor"
+        [(ngModel)]="registrarPassword"
+      ></ion-input>
+    </div>
+
+    <div style="margin:20px; overflow: hidden">
+      <ion-input
+        mode="ios"
+        placeholder="Confirma la contraseña"
+        type="password"
+        class="txtField whiteColor14Bold"
+        color="primaryColor"
+        [(ngModel)]="registrarConfirmarPassword"
+      ></ion-input>
+    </div -->
+
+    <!--ion-button id="requestButton" style="visibility: hidden;" href="{{urlWP}}"></!--ion-button -->
+
+
+
+    <!--div
+      (click)="solicitarServicio()"
+      class="center margin20"
+      style="margin-top: 40px;background: #10069f;padding: 15px;border-radius: 40px;"
+    >
+      <ion-text class="whiteColor16Bold"> Solicitar Servicio </ion-text>
+    </!--div -->
+  </ion-content>
+
+  <ion-footer style="position: fixed; bottom:0; left:0; background: white;">
+    <ion-chip class="chip-request" [color]=requestStatusColor (click)="validateForm()">
+      <ion-icon name="chevron-back" [color]=requestStatusColor></ion-icon>
+      <ion-label #requestText id="requestText">{{requestTexto}}</ion-label>
+      <ion-icon name="chevron-forward" style="position:absolute; right:10px"
+      [color]=requestStatusColor></ion-icon>
+    </ion-chip>
+  </ion-footer>
+</ion-content>

@@ -1,0 +1,76 @@
+<ion-card class="ion-no-padding">
+  <ion-card-header>
+    <ion-card-title>
+    <!--ion-grid class="ion-no-padding">
+        <ion-row>
+          <ion-col size="6">
+            <ion-button color="secondary" style="width: 100%;">Ver Perfil</ion-button>
+          </ion-col>
+          <ion-col size="6">
+            <ion-button color="secondary" style="width: 100%;">Buscar en Mapa</ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid -->
+      
+      
+    </ion-card-title>
+    <ion-card-subtitle></ion-card-subtitle>
+  </ion-card-header>
+  <ion-card-content style="overflow-y: scroll;">
+    <ion-list>
+      <ion-item *ngFor="let comment of commentsThisPost">
+        <ion-avatar slot="start">
+          <ion-img src='{{comment.clientPhoto}}'></ion-img>
+        </ion-avatar>
+        <ion-label>
+          <h2>{{comment.clientName}}</h2>
+          <p>{{comment.commentText}}</p>
+        </ion-label>
+      </ion-item>
+      <ion-item>
+        <ion-toolbar>
+          <ion-list>
+            <ion-item>
+              <br>
+              <ion-label>
+                <h2 style="color: white;">Meg User</h2>
+                <p style="color: white;">CEO</p>
+              </ion-label>
+            </ion-item>
+          </ion-list>
+        </ion-toolbar>
+      </ion-item>
+      <ion-item>
+        <ion-chip style="width: 98%;height: 40px;">
+          <ion-avatar>
+            <img alt="Silhouette of a person's head" src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+          </ion-avatar>
+          <ion-label>Avatar Chip</ion-label>
+          <ion-icon name="close-circle" style="position: absolute; right: 3%;height: 40px;"></ion-icon>
+        </ion-chip>
+      </ion-item>
+      
+      <ion-item>
+        <br>
+        <ion-label>
+          <h2 style="color: white;">Meg User</h2>
+          <p style="color: white;">CEO</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+
+    
+  </ion-card-content>
+</ion-card>
+
+<ion-toolbar>
+  <ion-list>
+    <ion-item>
+      <br>
+      <ion-label>
+        <h2 style="color: white;">Meg User</h2>
+        <p style="color: white;">CEO</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-toolbar>

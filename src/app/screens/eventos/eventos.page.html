@@ -1,0 +1,65 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="whiteColor" style="color: black;">
+    <div style="display: flex; justify-content: flex-end; padding: 20px 13px">
+      <ion-icon
+        (click)="goBack()"
+        name="arrow-back"
+        color="blackColor"
+        style="font-size: 24px; position: absolute; left: 5px"
+      ></ion-icon>
+       <div color="blackColor" style="color: black;position:absolute;left:10%;font-size:1.1rem;top:40%;">{{dEvento}}</div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  
+  <ion-card class="ion-no-padding" style="height: 100%;">
+    <img style="width: 100%; height: 390px; max-height: 390px; background-image: url({{dImagen}}); background-position: center center; background-repeat: no-repeat; background-size: cover;" />
+    <ion-card-header>
+      <ion-card-title>{{elEvento.evento}}</ion-card-title>
+      <ion-card-subtitle>{{elEvento.lugar}} - {{elEvento.fecha}}<small> {{elEvento.hora}}</small></ion-card-subtitle>
+      
+    </ion-card-header>
+    <ion-card-content style="overflow-y: scroll; height:180px; border: 1px solid lightgray;margin: 6px;border-radius: 9px;text-align: justify;">
+      <strong>A cargo de : {{elEvento.encargado}}</strong> 
+      <ion-button 
+        shape="round" size="small" 
+        style="width: 90px; position: absolute; right: 15px;top:8%; --background: #25d366;"
+        (click)="whatsapp(elEvento.telefono)">Whatsapp
+      </ion-button>
+      <!--ion-button 
+        shape="round" size="small" 
+        style="width: 90px; position: absolute; right: 110px;top:8%"
+        (click)="openContactModal()">Llamar
+      </!--ion-button -->
+      <br><br><br>
+      {{elEvento.contenido}}
+    </ion-card-content>
+
+    <ion-grid style="position: absolute;bottom:0;width:100%; background: white;">
+      <ion-row style="width: 100%;">
+        <ion-col size="6">
+          <ion-chip (click)="openShare()">
+            <ion-avatar>
+              <img src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+            </ion-avatar>
+            <ion-label>Compartir</ion-label>
+            <ion-icon style="position: absolute; right:15px" name="share-social"></ion-icon>
+          </ion-chip>
+        </ion-col>
+        <ion-col size="6">
+          <ion-chip (click)="eventToggler()">
+            <ion-icon name="thumbs-up" color="primary"></ion-icon>
+            <ion-label>Confirmar</ion-label>
+            <ion-toggle #eventTogglerButton id="eventTogglerButton" style="position: absolute; right:0" (ionChange)="toggleEventConfirm($event)"></ion-toggle>
+            <!--ion-icon style="position: absolute; right:15px" name="checkmark-done"></!--ion-icon -->
+          </ion-chip>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+    
+    
+    
+  </ion-card>
+</ion-content>

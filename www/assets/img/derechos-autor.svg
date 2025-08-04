@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" version="1.1" id="svg3057" width="682.66669" height="682.66669" viewBox="0 0 682.66669 682.66669">
+  <defs id="defs3061">
+    <clipPath clipPathUnits="userSpaceOnUse" id="clipPath3071">
+      <path d="M 0,512 H 512 V 0 H 0 Z" id="path3069"/>
+    </clipPath>
+  </defs>
+  <mask id="custom"><rect id="bg" x="0" y="0" width="100%" height="100%" fill="white"/><g transform="matrix(1.3333333,0,0,-1.3333333,0,682.66667)"/></mask><g mask="url(#custom)"><g id="g3063" transform="matrix(1.3333333,0,0,-1.3333333,0,682.66667)">
+    <g id="g3065">
+      <g id="g3067" clip-path="url(#clipPath3071)">
+        <g id="g3073" transform="translate(20,256)">
+          <path d="M 0,0 C 0,130.339 105.661,236 236,236 366.339,236 472,130.339 472,0 472,-130.339 366.339,-236 236,-236 105.661,-236 0,-130.339 0,0 Z" style="fill:none;stroke:#000000;stroke-width:40;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1" id="path3075"/>
+        </g>
+        <g id="g3077" transform="translate(347.2168,164.7832)">
+          <path d="m 0,0 c -50.378,-50.378 -132.056,-50.378 -182.434,0 -50.378,50.378 -50.378,132.056 0,182.434 50.378,50.378 132.056,50.378 182.434,0" style="fill:none;stroke:#000000;stroke-width:40;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1" id="path3079"/>
+        </g>
+      </g>
+    </g>
+  </g></g>
+</svg>

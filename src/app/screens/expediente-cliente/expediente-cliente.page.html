@@ -1,0 +1,158 @@
+<ion-content [fullscreen]="true">
+  <ion-split-pane when="xs" contentId="main">
+    <ion-menu contentId="main">
+      <ion-header>
+        <ion-toolbar color="tertiary">
+          <ion-title></ion-title>
+        </ion-toolbar>
+      </ion-header>
+    </ion-menu>
+  
+    <div class="ion-page" id="main">
+      <ion-header>
+        <ion-toolbar>
+          <ion-title></ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding"> 
+        
+      </ion-content>
+    </div>
+  </ion-split-pane>
+
+  <br><br><br>
+  <ion-chip (click)="goBack()">Volver a Login</ion-chip>
+
+  <div class="column" style="color: var(--blackColor);
+  font-size: 16px;
+  font-weight: 700;
+  position: absolute;
+  left: 9%;
+  top: 9.5%;">
+    <ion-text class="blackColor16Bold"> Atención # {{idAtencion}}</ion-text>
+
+  </div>
+
+  <ion-card style="position: absolute;top: 15%;left:5%;z-index: 999;width: 86%;    height: 23%;">
+      <ion-card-header style="width:100%; padding:0;padding-left: 10px;padding-top: 60px;">
+        <ion-card-title style="position: absolute;left: 0;top: 0;width: 100%;height: 50px;background: var(--primaryColor);">
+          <ion-avatar style="position: absolute;
+          top: -13%;
+          left: -2%;
+          z-index: 1000;">
+          <img src="../../assets/iconos/help_usuario.svg  "/>
+        </ion-avatar>
+        <ion-card-title style="margin-top: 10px;
+          color: white;
+          padding-left: 18%;
+          padding-top: 10px;"><small>Datos de la Solicitud</small></ion-card-title>
+        </ion-card-title>
+        <ion-card-subtitle><small>Inicio : {{fechaSolicitud}} {{horaSolicitud}}</small></ion-card-subtitle>
+      </ion-card-header>
+
+      
+      <ion-card-content style="margin-left: -6px;margin-top: 10px;">
+        {{atencionExpediente.Servicio}}
+      </ion-card-content>
+    </ion-card>
+
+<ion-card style="position: absolute;top: 40%;left:5%;z-index: 999;width: 86%;    height: 30%;">
+      <ion-card-header style="width:100%; padding:0;padding-left: 10px;padding-top: 60px;">
+        <ion-card-title style="position: absolute;left: 0;top: 0;width: 100%;height: 50px;background: var(--primaryColor);">
+          <ion-avatar style="position: absolute;
+          top: 4%;
+          left: 1%;
+          z-index: 1000;
+          background: var(--tertiaryColor);
+           width: 45px;
+          height: 45px;
+          border-radius: 10px;">
+          <img src="../../assets/iconos/help_mundo.svg  " fill="red" style="fill: red;color:blueviolet"/>
+        </ion-avatar>
+        <ion-card-title style="margin-top: 10px;
+          color: white;
+          padding-left: 18%;
+          padding-top: 10px;"><small>Ubicación De Servicio</small></ion-card-title>
+        </ion-card-title>
+        <ion-card-subtitle><small>{{latNlng}}</small></ion-card-subtitle>
+      </ion-card-header>
+    
+      <ion-card-content style="margin-left: -6px;margin-top: 10px;">
+        {{atencionExpediente.Direccion}}
+      </ion-card-content>
+
+      <ion-button shape="round" style="position: absolute; right: 10px; bottom:1%" size="small"
+      (click)="goMap()"
+      >Ver Mapa</ion-button>
+    </ion-card>
+
+
+
+    <ion-card style="position: absolute;top: 73%;left:5%;z-index: 999;width: 86%;    height: 50%;">
+      <ion-card-header style="width:100%; padding:0;padding-left: 10px;padding-top: 60px;">
+        <ion-card-title style="position: absolute;left: 0;top: 0;width: 100%;height: 50px;background: var(--primaryColor);">
+          <ion-avatar style="position: absolute;
+          top: -13%;
+          left: -2%;
+          z-index: 1000;">
+          <img src="../../assets/iconos/help_usuario.svg  " fill="red" style="fill: red;color:blueviolet"/>
+        </ion-avatar>
+        <ion-card-title style="margin-top: 10px;
+          color: white;
+          padding-left: 18%;
+          padding-top: 10px;"><small>Estados de Seguimiento</small></ion-card-title>
+
+        </ion-card-title>
+        <ion-icon src='../../assets/iconos/recargar.svg' style="font-size: 2rem;
+    position: absolute;
+    right: 3%;
+    padding: 9px;
+    border-radius: 50%;
+    margin-top: 5px;
+    color: white;
+    fill: var(--primaryColor);
+    bottom: -50%;
+    z-index: 100000;" class="indicator"
+    (click)="SeguimientoAtencion()"></ion-icon>
+        <ion-card-subtitle><small>{{fechaAsignacion}} {{horaAsignacion}}</small></ion-card-subtitle>
+      </ion-card-header>
+    
+<ion-card-content *ngIf="agente">
+      Agente : {{agente}}<br>
+      Proveedor : {{proveedor}}
+    </ion-card-content>
+
+    <ion-card-content *ngIf="!agente">
+      Agente : pendiente<br>
+      Proveedor : pendiente
+    </ion-card-content>
+    <ion-content color="light">
+  <ion-list [inset]="true" style="overflow-y: scroll;
+    height: 600px;">
+    <ion-item *ngFor="let estado of seguimientosArray">
+      <ion-label class="seguimiento-label">
+        <small>Fecha : {{estado.FechaHoraRegistro.split('T')[0]}} Hora : {{estado.FechaHoraRegistro.split('T')[1]}}</small><br>
+        <strong>{{estado.LbTipoSeguimiento}}</strong>
+      </ion-label>
+      
+    </ion-item>
+  </ion-list>
+</ion-content>
+
+    </ion-card>
+
+
+    <ion-footer style="position: absolute; top:122%; left:0; width:100%;height:40px;background: white; z-index: 1000;">
+      <ion-thumbnail style="position: absolute; left:9%;top:1%; z-index: 1000; width: 90px; height: auto;">
+        <img src="../../../assets/logos/ficohsa_seguros_logo.png"/>
+      </ion-thumbnail>
+    </ion-footer>
+
+  
+  
+  <br><br><br><br><br><br><br><br><br>
+  <ion-label style="color: white;">Usuarios Porsalud</ion-label>
+  <ion-label style="color: white;">Usuarios Porsalud</ion-label>
+  <ion-label style="position: absolute; bottom:10%;color: white;">Usuarios Porsalud</ion-label>
+</ion-content>
+<br><br><br><br><br><br><br><br><br>

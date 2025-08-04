@@ -1,0 +1,146 @@
+.textfield {
+  --placeholder-color: var(--grayColor);
+  --placeholder-opacity: 1;
+  flex: 1;
+  margin-left: 10px;
+}
+
+.bannerOverlay {
+  background-color: rgba(0, 0, 0, 0.45);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding: 20px 10px;
+}
+
+.createNowButton {
+  background-color: var(--yellowColor);
+  padding: 8px 20px;
+  border-radius: 30px;
+  align-self: flex-start;
+}
+
+.pagination {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 100;
+}
+
+.circle40 {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+}
+
+.poster {
+  margin: 0 5px;
+  width: 80px;
+  height: 100px;
+  border-radius: 10px;
+}
+
+.searchFieldWrapper {
+  background-color: var(--purpleColor);
+  border: 1px solid --purpleColor;
+  border-radius: 25px;
+  padding: 3px 15px;
+  margin: 15px 10px;
+  color: white;
+}
+
+ion-searchbar.custom {
+  --background: black;
+  --color: #fff;
+  --placeholder-color: #fff;
+  --icon-color: #fff;
+  --clear-button-color: #fff;
+
+  --border-radius: 4px;
+}
+
+ion-accordion {
+  margin: 0 auto;
+}
+
+ion-accordion.accordion-expanding,
+ion-accordion.accordion-expanded {
+  width: 100%;//calc(100% - 32px);
+
+  //margin: 16px auto;
+}
+
+ion-accordion.accordion-collapsing ion-item[slot='header'],
+ion-accordion.accordion-collapsed ion-item[slot='header'] {
+  --background: var(--ion-color-light);
+  --color: var(--ion-color-light-contrast);
+}
+
+ion-accordion.accordion-expanding ion-item[slot='header'],
+ion-accordion.accordion-expanded ion-item[slot='header'] {
+  --background: var(--yellowColor);
+  --color: white;//var(--ion-color-primary-contrast);
+}
+
+ion-avatar {
+  //--border-radius: 4px;
+  width : 50px;
+  height: 50px;
+}
+
+ion-fab{
+  position: absolute;  top: 9%;  right: 2%;  z-index: 999;
+}
+
+ion-fab-button {
+  --background: --yellowColor;
+  --background-activated: --yellowColor;
+  --background-hover: --yellowColor;
+  --border: none;
+  --ion-color-base: #ff9800 !important;
+  //--border-radius: 15px;
+  --box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --color: white;
+}
+
+ion-chip:not(.video-chip) {
+  
+  padding: 6px;
+  padding-left: 15px;
+  height: auto;
+  width: 100%;
+}
+
+.video-chip{
+  --background: #00213f;
+  --color: #adefd1;
+  padding: 6px;
+  padding-left: 15px;
+  height: auto;
+  width: 30%;
+}
+
+.video-button{
+  position: absolute;
+  top: 10px;
+  right: 8px;
+}
+
+.horizontalSwiperWrapper {
+  height: 100%;
+  width: 100%;
+  border-radius: 10px;
+  background-color: var(--bodyBackColor);
+  overflow: hidden;
+  position: relative;
+}
+
+ion-button {
+  --background: #ff9800;
+  border-radius: 15px;
+  --color: white;
+}

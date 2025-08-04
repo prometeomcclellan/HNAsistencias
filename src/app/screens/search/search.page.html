@@ -1,0 +1,277 @@
+<ion-header mode="ios" [translucent]="false" class="ion-no-border">
+  <ion-toolbar color="whiteColor" class="custom">
+    <div class="rowAlignCenter searchFieldWrapper">
+      <ion-searchbar #resultsSearch animated="true" placeholder="Títulodel Video/Serie" show-clear-button="focus"
+      show-cancel-button="focus" style="padding: 0;margin: 0;color: white;"
+      [debounce]="1000" (ionInput)="handleInput($event)" (click)="'hideSlider()'" (ionBlur)="'showSlider()'"
+      (ionChange)="validateSearch($event)" (ionCancel)="showSlider()"></ion-searchbar>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" id="ele" style="overflow-y: hidden;height:100%">
+  <ion-card>
+    <div class="scroll-container" style="margin-top: 20px">
+      <div
+        class="rowAlignCenter"
+        style="justify-content: space-between; margin: 10px"
+      >
+        <div class="rowAlignCenter" style="flex: 1">
+          <div
+            class="center circle40"
+            style="background-color: var(--blackColor)"
+          >
+            <span
+              class="material-icons"
+              style="font-size: 20px; color: var(--yellowColor)"
+            >
+              tag
+            </span>
+          </div>
+          <div class="column" style="flex: 1; margin: 0 10px">
+            <ion-text
+              class=" ellipseText"
+              style="-webkit-line-clamp: 1; color:#ff9800"
+            >
+              <strong>Serie actual : </strong> {{serieNombre}}
+            </ion-text>
+            <ion-text class="blackColor" style="margin-top: 3px">
+              Duración: {{serieDuracion}}
+            </ion-text>
+          </div>
+        </div>
+      </div>
+      <div class="horizontalScroll" style="padding: 0 10px"></div>
+    </div>
+  </ion-card>
+
+    <div style="width: 100%;margin-top: 20px">
+      <swiper-container
+        #horizontalSwiper
+        id="horizontalSwiper"
+        class="trendy"
+        initial-slide="0"
+        slides-per-view="1.35"
+        centered-slides="true"
+        space-between="30"
+        lazy-preload-prev-next="2"
+        (slidechange)="horizontalSlideChangeCall()"
+      >
+        <swiper-slide *ngFor="let item of chapters;let i=index;">
+          <div class="horizontalSwiperWrapper">
+            <video
+              controls
+              #horizontalVideo
+              id="horizontalVideo{{i}}"
+              width="100%"
+              height="100%"
+              playsinline
+              loop
+              style="object-fit: fill; height: 100%"
+              class="profile-video"
+              preload="none"
+            >
+              <input #indexInput value="{{i}}">
+              <input #fileInputVs id="fileInputVs{{i}}" type="file" value="urlBase + item.serieUrl + item.videoUrl">
+              <source [src]="urlBase + item.serieUrl + item.videoUrl" type="video/mp4"  autostart="false"/>
+            </video>
+            <a #videoDonwload class="video-download" href="{{urlBase + item.serieUrl + item.videoUrl}}" download hidden>Download video</a>
+          </div>
+          <div class="video-button" (click)="handleDownload(i, urlBase + item.serieUrl + item.videoUrl)">
+            <ion-button shape="round" size="small">
+              <ion-icon
+                name="chevron-down"
+                color="whiteColor"
+                style="font-size: 16px; margin-left:  q0px"
+              ></ion-icon>
+            </ion-button>
+          </div>
+          <div class="video-button-no" style="width: 100%;">
+            <ion-button shape="round" size="small" style="width: 100%; background: #ff9800;">
+              <span style="float: left; position:absolute;left:0">{{item.capituloId}}. {{item.postShortUserName}}</span>
+            </ion-button>
+          </div>
+        </swiper-slide>
+      </swiper-container>
+
+      <ion-card style="height: 500px;">
+        <ion-card-header>
+          <ion-card-subtitle>Todas las Series</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content style="height: 100%;">
+          <ion-list style="height: 50%; overflow-y:scroll;  border: 1px solid lightgray; border-radius: 15px;">
+            <ion-item *ngFor="let serie of listadoDeSeries; let i = index" class="serie-item" (click)="marcarSerieActual(i)">
+              <ion-label>{{serie.serieId}}. {{serie.serieNombre}}</ion-label>
+            </ion-item>
+          </ion-list>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+  <div class="result-container" style="margin: 20px 0;display: none;">
+    <div
+      class="rowAlignCenter"
+      style="justify-content: space-between; margin: 10px"
+    >
+      <div class="rowAlignCenter" style="flex: 1">
+        <div
+          class="center circle40"
+          style="background-color: var(--blackColor)"
+        >
+          <span
+            class="material-icons"
+            style="font-size: 20px; color: var(--yellowColor)"
+          >
+            tag
+          </span>
+        </div>
+        <div class="column" style="flex: 1; margin: 0 10px">
+          <ion-text
+            class=" ellipseText"
+            style="-webkit-line-clamp: 1"
+          >
+            Resultados
+          </ion-text>
+          <ion-text class="grayColor12Regular" style="margin-top: 3px">
+            ...
+          </ion-text>
+        </div>
+      </div>
+      <div class="rowAlignCenter">
+        <ion-text class="grayColor14Regular"> View todas </ion-text>
+        <ion-icon
+          name="chevron-forward"
+          color="grayColor"
+          style="font-size: 16px; margin-left: 10px"
+        ></ion-icon>
+      </div>
+    </div>
+    <div class="" style="padding: 0px;width: 99%;">
+      <ion-grid class="ion-no-padding">
+        <ion-row style="width: 100%;">
+          <ion-col *ngFor="let item of results" size="6">
+            <div style="display: inline-block">
+              <ion-card  [ngStyle]="{'background-image': 'url(' + item.image + ')'}" 
+              style="background-size: cover;background-position: center center;background-repeat: no-repeat;width: 160px;height: 270px;">
+                <ion-input #seachTag [hidden]="true" value="{{item.searchTag}}"
+                style="visibility: hidden;"></ion-input>
+                <ion-card-header style="width: 100%;
+                padding: 0;
+                bottom: 0;
+                position: absolute;
+                background: black;color: white;">
+                  <ion-card-title style="font-size: 1.1rem; color: white;padding: 3px;opacity: 1;text-align: center;">{{item.name}}</ion-card-title>
+                </ion-card-header>
+              </ion-card>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+      
+    </div>
+  </div>
+
+  <div class="result-container" style="margin: 20px 0;display: none;">
+    <ion-accordion-group [multiple]="false" [value]="['third']" class="ion-no-padding">
+      <ion-accordion value="third">
+        Este es el contenedor de búsqueda
+      </ion-accordion>
+      <!--ion-accordion *ngFor="let plan of planes; let i = index" [value]=plan.posicion>
+        <ion-item slot="header">
+          <ion-label>{{plan.planName}}</ion-label>
+        </ion-item>
+        <div class="ion-padding grayColor" style="color: gray; text-align: justify;" slot="content">
+          <ion-card style="margin: 0;">
+            <ion-card-header>
+              <ion-card-title>${{plan.planPriceIndividual}}/{{plan.planPriceFrequence}}</ion-card-title>
+              <ion-card-subtitle>{{plan.planSlogan}}</ion-card-subtitle>
+            </ion-card-header>
+
+            <ion-card-content style="margin: 0;
+            padding: 0;">
+              <ion-list>
+                <ion-item *ngFor="let benefit of plan.Benefits">
+                  <ion-chip>
+                    <ion-icon [name]=benefit.benefitIcon></ion-icon>
+                    <ion-label>{{benefit.benefitName}} : {{benefit.benefitDescription}}</ion-label>
+                  </ion-chip>
+
+                </ion-item>
+
+              </ion-list>
+            </ion-card-content>
+
+            <ion-button color="purpleColor" style="float: right; color: #4418b5;" fill="clear">Comprar</ion-button>
+            <ion-button color="purpleColor" style="float: right; color: #4418b5;" fill="clear">Ver más</ion-button>
+          </ion-card>
+        </div>
+      </ion-accordion -->
+    </ion-accordion-group>
+  </div>
+
+</ion-content>
+
+<ion-content [fullscreen]="true" id="resultado" style="overflow-y: hidden;height:100%; display: none;">
+  <div style="width: 100%;margin-top: 20px">
+    <swiper-container
+      #horizontalSwiper
+      id="horizontalSwiper"
+      class="trendy"
+      initial-slide="0"
+      slides-per-view="1.35"
+      centered-slides="true"
+      space-between="30"
+      lazy-preload-prev-next="2"
+      (slidechange)="horizontalSlideChangeCall()"
+    >
+      <swiper-slide *ngFor="let item of results;let i=index;">
+        <div class="horizontalSwiperWrapper">
+          <video
+            controls
+            #horizontalVideo
+            id="horizontalVideo{{i}}"
+            width="100%"
+            height="100%"
+            playsinline
+            loop
+            style="object-fit: fill; height: 100%"
+            class="profile-video"
+            preload="none"
+          >
+            <input #indexInput value="{{i}}">
+            <input #fileInputVs id="fileInputVs{{i}}" type="file" value="urlBase + item.serieUrl + item.videoUrl">
+            <source [src]="urlBase + item.serieUrl + item.videoUrl" type="video/mp4"  autostart="false"/>
+          </video>
+          <a #videoDonwload class="video-download" href="{{urlBase + item.serieUrl + item.videoUrl}}" download hidden>Download video</a>
+        </div>
+        <div class="video-button" (click)="handleDownload(i, urlBase + item.serieUrl + item.videoUrl)">
+          <ion-button shape="round" size="small">
+            <ion-icon
+              name="chevron-down"
+              color="whiteColor"
+              style="font-size: 16px; margin-left:  q0px"
+            ></ion-icon>
+          </ion-button>
+        </div>
+        <div class="video-button-no" style="width: 100%;">
+          <ion-button shape="round" size="small" style="width: 100%; background: #ff9800;">
+            <span style="float: left; position:absolute;left:0">{{item.capituloId}}. {{item.postShortUserName}}</span>
+          </ion-button>
+        </div>
+      </swiper-slide>
+    </swiper-container>
+
+    <ion-card style="height: 500px;">
+      <ion-card-header>
+        <ion-card-subtitle>Resultados de la Búsqueda</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content style="height: 100%;">
+        <ion-list style="height: 50%; overflow-y:scroll;  border: 1px solid lightgray; border-radius: 15px;">
+          <ion-item *ngFor="let capitulo of results; let i = index" class="serie-item" (click)="marcarSerieActual(i)">
+            <ion-label>{{capitulo.postShortUserName}}</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
